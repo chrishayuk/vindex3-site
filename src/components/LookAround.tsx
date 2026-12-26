@@ -20,7 +20,7 @@ const ART = {
 const PLACES: Door[] = [
 	{ href: "/models", title: "Models", text: "Pick one to run.", art: ART.models },
 	{ href: "/how-it-works", title: "How it works", text: "Six pictures.", art: ART.works },
-	{ href: "/record", title: "Watch it think", text: "One answer, layer by layer.", art: ART.watch },
+	{ href: "/under-the-hood", title: "Under the hood", text: "Ten commands, one real model.", art: ART.layers },
 	{ href: "/explorer", title: "Look inside", text: "Question a model here.", art: ART.look },
 	{ href: "/ask", title: "Ask", text: "Type a question.", art: ART.ask },
 	{ href: "/get-started", title: "Get started", text: "Two steps.", art: ART.start },

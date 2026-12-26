@@ -10,6 +10,7 @@ import { ChapterPicture } from "@/components/ChapterOpening";
 import { AnatomyPicture } from "@/components/ChapterPictures";
 import { FullDetail } from "@/components/FullDetail";
 import { Idea } from "@/components/Idea";
+import { sightings } from "@/data/underHood";
 
 /** The words for what happens after looking back. */
 const WORK = new Set(["feed-forward", "gate", "up", "down", "gate-up", "router", "expert", "moe"]);
@@ -42,6 +43,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ slug: 
 		.map((r) => ({ rel: r.rel, target: ENTITIES.find((x) => x.id === r.to) }))
 		.filter((r): r is { rel: string; target: NonNullable<(typeof ENTITIES)[number]> } => Boolean(r.target));
 	const plain = PLAIN_WORDS[e.id];
+	const seen = sightings(e.id).slice(0, 2);
 	const next = [...new Set(related.map((r) => r.target))].slice(0, 3);
 	const inLayer = e.group.startsWith("attention") || e.href === "/anatomy";
 	const picture = inLayer ? <AnatomyPicture start={WORK.has(e.id) ? 2 : e.id === "embedding" ? 0 : 1} /> : <ChapterPicture path={e.href ?? "/container"} />;
@@ -64,6 +66,19 @@ export default async function ConceptPage({ params }: { params: Promise<{ slug: 
 				])}
 			/>
 			<Idea first title={plain.name} text={plain.says} more={["/concepts", "All the words"]}>{picture}</Idea>
+			{seen.length > 0 && (
+				<section className="hause-grid border-t py-14" style={{ borderColor: "var(--color-mist)" }}>
+					<h2 className="col-span-12 lg:col-span-4 voice-editorial text-3xl sm:text-4xl">Where you’ll see it</h2>
+					<ul className="col-span-12 lg:col-start-6 lg:col-span-7 min-w-0 list-none p-0 m-0 mt-8 lg:mt-0 grid gap-12">
+						{seen.map((s) => <li key={s.cmd + s.line} className="min-w-0">
+							<p className="voice-evidence text-sm break-words opacity-75">$ {s.cmd}</p>
+							<p className="voice-evidence text-sm break-words mt-3 border-l-[3px] pl-3 whitespace-pre-wrap" style={{ borderColor: "var(--color-accent)" }}>{s.line}</p>
+							<p className="voice-system text-lg leading-relaxed mt-4">{s.note.says}</p>
+							<Link href={s.href} className="voice-system text-base inline-block underline underline-offset-4 mt-3">See the whole output</Link>
+						</li>)}
+					</ul>
+				</section>
+			)}
 			{next.length > 0 && (
 				<nav aria-label="Read next" className="hause-grid border-t py-10" style={{ borderColor: "var(--color-mist)" }}>
 					<p className="col-span-12 lg:col-span-3 voice-system text-lg opacity-75">Next</p>

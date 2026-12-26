@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { CHAPTER_HOODS } from "@/data/underHood";
+import { HoodSource, UnderHood } from "./UnderHood";
 import type { ReactNode } from "react";
 import { CHAPTERS_PLAIN, chapterTitle, type ChapterPath } from "@/data/chapters";
 import paris from "@/data/parisRecording.json";
@@ -33,6 +35,8 @@ export function ChapterOpening({ path }: { path: ChapterPath }) {
 	return (
 		<>
 			<Idea first title={c.title} text={c.text} more={["/how-it-works", "How it works"]}>{PICTURES[path]()}</Idea>
+			{CHAPTER_HOODS[path].map((id) => <UnderHood key={id} id={id} />)}
+			<HoodSource />
 			<nav aria-label="Read next" className="hause-grid border-t py-10" style={{ borderColor: "var(--color-mist)" }}>
 				<p className="col-span-12 lg:col-span-3 voice-system text-lg opacity-75">Next</p>
 				<ul className="col-span-12 lg:col-span-9 list-none p-0 m-0 flex flex-wrap gap-x-10 gap-y-4">

@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 		"/3.0",
 		"/models",
 		"/how-it-works",
+		"/under-the-hood",
 		"/status",
 		"/record",
 		"/why",

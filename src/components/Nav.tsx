@@ -6,7 +6,8 @@ const START = "START HERE", WORKS = "HOW IT WORKS", SMALL = "SMALLER COPIES", PR
 const LINKS: NavLink[] = [
 	{ href: "/models", label: "Models", group: START },
 	{ href: "/how-it-works", label: "How it works", hide: "sm", group: WORKS },
-	{ href: "/record", label: "Watch it think", hide: "md", group: START },
+	{ href: "/under-the-hood", label: "Under the hood", hide: "md", group: START },
+	{ href: "/record", label: "Watch it think", panelOnly: true, group: START },
 	{ href: "/explorer", label: "Explorer", hide: "md", group: START },
 	{ href: "/ask", label: "Ask", accent: true, group: START },
 	{ href: "/get-started", label: "Get started", boxed: true, group: START },

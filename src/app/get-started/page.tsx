@@ -187,7 +187,7 @@ tensors        280 re-encoded · 80 carried verbatim
 bytes          6291456000 → 1769882720 (3.55× smaller)
 preserved      target.embedding — wholly at BF16
 preserved      target.output_head — wholly at BF16`}
-				aside="Nothing destroyed, the canonical bytes untouched — and the compiled pack's own precision row shows the honest figure: four-bit codes costing 4.5008 bits per weight, because the scales are never free."
+				aside="Recorded in August. LARQL 0.8.0 will not run a container made this way: use larql vindex3 represent instead. Nothing destroyed, the canonical bytes untouched — and the compiled pack's own precision row shows the honest figure: four-bit codes costing 4.5008 bits per weight, because the scales are never free."
 			/>
 
 			<Snippet

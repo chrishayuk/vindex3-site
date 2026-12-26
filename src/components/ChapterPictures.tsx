@@ -29,10 +29,10 @@ export function PartsPicture({ parts, label, note, start = 0 }: { parts: Part[];
 }
 
 export const AnatomyPicture = ({ start = 1 }: { start?: number }) => <PartsPicture label="The parts of a model" start={start} note="A drawing. Real models repeat the middle two many times. Gemma 3 4B does it 34 times." parts={[
-	{ name: "Words in", says: "Each word becomes a row of numbers." },
-	{ name: "Look back", says: "Which earlier words matter here? This step is called attention.", size: 96 },
-	{ name: "Work it out", says: "It works on what it found. Most of a model’s numbers are here.", size: 150 },
-	{ name: "Next word", says: "The model picks a word. Then it starts again for the one after." },
+	{ name: "Embedding", says: "Words in. Each word becomes a row of numbers." },
+	{ name: "Attention", says: "Look back. Which earlier words matter here?", size: 96 },
+	{ name: "Feed-forward", says: "Work on what attention found. Most of a model’s numbers are here.", size: 150 },
+	{ name: "Output head", says: "Next word out. The model picks one, then starts again for the one after." },
 ]} />;
 
 export const LifecyclePicture = () => <PartsPicture label="Things you can do" parts={[
@@ -63,7 +63,7 @@ export const StatusPicture = () => <PartsPicture label="What the tools can do" s
 	{ name: "Convert a model", says: "Bring one in from Hugging Face.", code: "vindex encode" },
 	{ name: "Run it", says: "Ask it something.", code: "larql run" },
 	{ name: "Check it", says: "Make sure nothing has changed.", code: "larql vindex3 inspect --verify" },
-	{ name: "Shrink it", says: "Add a smaller copy beside the original.", code: "vindex represent" },
+	{ name: "Shrink it", says: "Add a smaller copy beside the original.", code: "larql vindex3 represent" },
 	{ name: "Share it", says: "Let other programs use it.", code: "larql serve" },
 ]} />;
 

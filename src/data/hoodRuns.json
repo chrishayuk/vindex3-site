@@ -1,0 +1,85 @@
+{
+	"model": "larql/smollm2-360m-instruct",
+	"recorded": "2026-12-26",
+	"larql": "0.8.0",
+	"vindex": "0.8.0",
+	"machine": "Apple M3 Max",
+	"runs": {
+		"files": {
+			"cmd": "ls -R smollm2",
+			"out": "generation_config.json\nindex.json\nLICENSE\nPROVENANCE.md\nREADME.md\nsegments\nspecial_tokens_map.json\nsystem_graph.json\ntokenizer_config.json\ntokenizer.json\n\nsmollm2/segments:\ntarget.decoder_stack.bin\ntarget.embedding.bin\ntarget.final_norm.bin"
+		},
+		"index": {
+			"cmd": "cat smollm2/index.json",
+			"out": "{\n  \"version\": 4,\n  \"model\": \"smollm2-360m-instruct\",\n  \"family\": \"llama\",\n  \"hidden_size\": 960,\n  \"num_layers\": 32,\n  \"system_graph\": \"system_graph.json\",\n  \"system_graph_sha256\": \"d7335583e27190dc4c7625dfcf044a6601c1d1ef70677e7c1cac58ddb5ef40bd\",\n  \"representations\": {\n    \"target.decoder_stack@BF16\": {\n      \"object\": \"target.decoder_stack\",\n      \"encoding\": \"BF16\",\n      \"segment\": \"segments/target.decoder_stack.bin\",\n      \"tensor_count\": 288,\n      \"payload_bytes\": 629268480,\n      \"payload_sha256\": \"5983d2131f353ece92566ed0fc31ea9fe54e7affa96ee016b7a3b8d3ae677d14\",\n      \"segment_sha256\": \"04dc560769d970ec5213b958b4eb03ece9209c4d4a5643e762da365f2d5eeb09\"\n    },\n…\n  \"profiles\": [\n    {\n      \"name\": \"exact\"\n    }\n  ],\n  \"segments\": {\n    \"segments/target.decoder_stack\": 1,\n    \"segments/target.embedding\": 1,\n    \"segments/target.final_norm\": 1\n  }\n}"
+		},
+		"inspect": {
+			"cmd": "vindex inspect smollm2",
+			"out": "model          smollm2-360m-instruct\nfamily         llama\ngeneration     3\ngeometry       32 layers · hidden 960\nauthority      canonical\n\nCOMPONENT              ROLE              LAYERS   HIDDEN\ntarget                 primarytext           32      960\n\ngraph          3 object(s) · 0 edge(s) · coherent"
+		},
+		"describe": {
+			"cmd": "vindex describe smollm2 decoder_stack --values 9",
+			"out": "object         target.decoder_stack\nkind           decoder_stack\ncomponent      target\nrepresentation BF16 · canonical\n\nstored as      segments/target.decoder_stack.bin — 629268480 bytes, 288 tensors\n  0.input_layernorm.weight                 BF16     [960]\n  0.mlp.down_proj.weight                   BF16     [960,2560]\n  0.mlp.gate_proj.weight                   BF16     [2560,960]\n  0.mlp.up_proj.weight                     BF16     [2560,960]\n  0.post_attention_layernorm.weight        BF16     [960]\n  0.self_attn.k_proj.weight                BF16     [320,960]\n  0.self_attn.o_proj.weight                BF16     [960,960]\n  0.self_attn.q_proj.weight                BF16     [960,960]\n  0.self_attn.v_proj.weight                BF16     [320,960]"
+		},
+		"layer": {
+			"cmd": "larql vindex3 ops smollm2 --layer 0",
+			"out": "embedding: target.embedding vocab 49152 scale absent\ntarget.layer[0]\n  RmsNorm(pre_attention, eps 9.999999747378752e-6)\n  Attention\n    geometry: 15q / 5kv, head_dim 64\n    query_scale absent score_scale 0.125\n    span Full\n    position Rope { theta: 100000.0 }\n    q = target.decoder_stack/0.self_attn.q_proj.weight [960, 960]\n    k = target.decoder_stack/0.self_attn.k_proj.weight [320, 960]\n    v = target.decoder_stack/0.self_attn.v_proj.weight [320, 960]\n    o = target.decoder_stack/0.self_attn.o_proj.weight [960, 960]\n  residual\n  RmsNorm(pre_ffn, eps 9.999999747378752e-6)\n  GatedFFN(Silu, 2560)\n  residual\noutput: target.embedding multiplier absent\nplan closed: 32 layer(s), every executable operand accounted"
+		},
+		"plan": {
+			"cmd": "larql vindex3 ops smollm2 --realizations",
+			"out": "planned operands: 226\nbudget: 128.00 GiB physical; no throughput limit\npinned: 226 of 226 planned operands (0 re-selected for the budget)\nrealizations:\n  BF16       → cpu:decode-f32+gather               1 operand(s)     47185920 weights  (table decoded whole, gathered per token)\n  BF16       → cpu:decode-f32+BlasF32            224 operand(s)    314572800 weights  (size policy over a float source)\n  BF16       → cpu:requantise/FusedQ8              1 operand(s)     47185920 weights  (size policy over a float source)\nresources, from tensor tables (no payload read):\n  stored footprint            0.72 GB  once per object (225 distinct operands)\n  mapped address space        0.00 GB  once per mapping; resident only as touched\n  persistent resident         1.50 GB  committed allocations, summed\n  transient peak              0.19 GB  largest overlapping staging, not the total\n  execution touch             1.50 GB per token  (0.82 GB stored bytes read once at load)\n  expected page-in           0.000 GB per token  cold, from the mappings\n  device memory               0.00 GB\n  physical working set        1.57 GiB  (resident + transient peak + page-in per token)\n  verdict               WITHIN BUDGET"
+		},
+		"observe": {
+			"cmd": "larql vindex3 observe smollm2 --prompt \"The capital of France is\" --record run.jsonl",
+			"out": "observe smollm2-360m-instruct (llama) component target backend Production\n  prompt ids: 504,3575,282,4649,314\n  record: run.jsonl (145358 bytes), 975 events over 5 positions, 320 carrier writes (64 per position), complete true\n  stepping: 128.662ms over 5 positions (25.7324ms per position)\n  provenance fingerprint: cb63ce67ef92d966e588f77ea84288e0a6a2a2be4e803ef9c60db01943eea7d1\n  log sha256: d7fed32e99330db3525f9a9dd7450bd8651c8729ea13df5c4abf687e83a18abd\n  final position, top 10:\n        7042  logp -0.0929 \" Paris\"\n        3807  logp -3.3985 \" located\"\n         253  logp -4.8851 \" a\"\n         260  logp -5.0910 \" the\"\n        1672  logp -5.3062 \" *\"\n         597  logp -5.3681 \" also\"\n        1343  logp -5.6499 \" known\"\n        1903  logp -5.8137 \" **\"\n         441  logp -5.8896 \" not\"\n        1217  logp -5.9720 \" called\""
+		},
+		"lens": {
+			"cmd": "larql lql 'USE \"smollm2\"; LET p = \"The capital of France is\"; LENS p LAYERS (0,8,16,20,24,26,28,30,31) TOP 3;'",
+			"out": "lens at 4 \" is\" (final norm + output head, head-v1):\n  L0    \"nt\" 0.302  \" theolog\" 0.057  \" not\" 0.051\n  L8    \"nt\" 0.817  \" postdocs\" 0.076  \" theolog\" 0.010\n  L16   \"ptious\" 0.136  \" psychiat\" 0.071  \" theolog\" 0.057\n  L20   \"nt\" 0.071  \"ptious\" 0.056  \" physiothe\" 0.020\n  L24   \" called\" 0.222  \" also\" 0.055  \" named\" 0.035\n  L26   \" Paris\" 0.540  \" located\" 0.179  \" city\" 0.130\n  L28   \" Paris\" 0.990  \" *\" 0.004  \" located\" 0.001\n  L30   \" Paris\" 0.938  \" a\" 0.011  \" located\" 0.006\n  L31   \" Paris\" 0.911  \" located\" 0.033  \" a\" 0.008"
+		},
+		"attention": {
+			"cmd": "larql lql 'USE \"smollm2\"; LET p = \"The capital of France is\"; ATTENTION p HEAD L24H3 TOP 5;'",
+			"out": "L24H3 at position 4 \" is\", top 5 of 5 sources:\n      0  \"The\"                0.861\n      4  \" is\"                0.081\n      2  \" of\"                0.032\n      3  \" France\"            0.017\n      1  \" capital\"           0.009"
+		},
+		"represent": {
+			"cmd": "larql vindex3 represent smollm2 --output small",
+			"out": "== represent NVFP4 (archival container) ==\n  in     : smollm2\n  out    : small\n\n── compiled ──\n  object                                   source     compiled    ratio   tensors\n  --------------------------------------------------------------------------------\n  target.decoder_stack                   600.0 MB     168.9 MB    3.55x  224 +64  \n  --------------------------------------------------------------------------------\n  TOTAL                                  600.0 MB     168.9 MB    3.55x\n  target.embedding                        90.0 MB         BF16   preserved whole [embedding x1]\n  target.final_norm                        1.9 KB         BF16   preserved whole [small-vector x1]\n\n  preserved at source precision (conservative default):\n    small-vector     64 tensor(s)\n\n  3 segment(s) carried unchanged; canonical bytes are untouched.\n  wall time: 4.0s\n\n→ small"
+		},
+		"copies": {
+			"cmd": "vindex representations small",
+			"out": "REPRESENTATION                     ENCODING     FIDELITY                TENSORS          BYTES\ntarget.decoder_stack@BF16          BF16         canonical                   288      629268480\ntarget.decoder_stack@NVFP4         NVFP4        approximate                 288      177070976\ntarget.embedding@BF16              BF16         canonical                     1       94371840\ntarget.final_norm@BF16             BF16         canonical                     1           1920"
+		},
+		"bits": {
+			"cmd": "vindex precision small",
+			"out": "REPRESENTATION                     ENCODING            WEIGHTS          BYTES     BITS/W\ntarget.decoder_stack@BF16          BF16              314634240      629268480    16.0000\ntarget.decoder_stack@NVFP4         NVFP4             314634240      177070976     4.5023\ntarget.embedding@BF16              BF16               47185920       94371840    16.0000\ntarget.final_norm@BF16             BF16                    960           1920    16.0000"
+		},
+		"matrix": {
+			"cmd": "vindex precision small --matrix",
+			"out": "SOFTMAX ATTENTION · 32 layer(s)\nLAYER        gate     up   down      q      k      v      o\n0–31         4.50   4.50   4.50   4.50   4.50   4.50   4.50\n\nMODEL SURFACES\ntarget.embedding                   BF16      16.0000 bits/weight\ntarget.final_norm                  BF16      16.0000 bits/weight"
+		},
+		"diff": {
+			"cmd": "vindex diff small BF16 NVFP4 decoder_stack --tensor 0.mlp.down_proj.weight --values 6",
+			"out": "object         target.decoder_stack\ncomparing      BF16 against NVFP4\n\nTENSOR                                    WEIGHTS    CHANGED           RMS           MAX\n0.input_layernorm.weight                      960          0      0.000000      0.000000\n…\n9.self_attn.o_proj.weight                  921600     921600      0.014619      0.223958\n9.self_attn.q_proj.weight                  921600     909590      0.018088      0.175781\n9.self_attn.v_proj.weight                  307200     306933      0.015322      0.101190\n\n0.mlp.down_proj.weight — first values\n            A             B         ERROR\n    -0.117188     -0.111537      0.005650\n    -0.165039     -0.148717      0.016323\n    -0.001663     -0.000000      0.001663\n     0.148438      0.148717      0.000279\n    -0.090820     -0.074358      0.016462\n    -0.018188     -0.018590     -0.000401\n\nresult         313685415 of 314634240 values differ · rms 0.016907 · max 0.833333"
+		},
+		"observeSmall": {
+			"cmd": "larql vindex3 observe small --backend production-nvfp4 --prompt \"The capital of France is\" --record run2.jsonl",
+			"out": "observe smollm2-360m-instruct (llama) component target backend ProductionNvfp4\n  prompt ids: 504,3575,282,4649,314\n  record: run2.jsonl (145437 bytes), 975 events over 5 positions, 320 carrier writes (64 per position), complete true\n  stepping: 152.014875ms over 5 positions (30.402975ms per position)\n  provenance fingerprint: a06e1597c9a4f497b5e582043738ff9e4d8f58512e9d61d74df5b721a642144c\n  log sha256: 546c8485c183a8948ef64d3740d098cabac775726d690ce8b3a82471013f6fdf\n  final position, top 10:\n        7042  logp -0.2228 \" Paris\"\n        3807  logp -2.4392 \" located\"\n         260  logp -3.9391 \" the\"\n        1217  logp -4.1162 \" called\"\n         281  logp -4.5397 \" in\"\n         253  logp -4.6242 \" a\"\n        1672  logp -4.9437 \" *\"\n        1343  logp -4.9936 \" known\"\n         441  logp -5.2020 \" not\"\n         597  logp -5.2998 \" also\""
+		},
+		"full": {
+			"cmd": "larql vindex3 inspect smollm2 --verify --execution-complete",
+			"out": "components:\n  target   primarytext  32 layers, hidden 960, 0 sliding / 32 full, 0 NoPE, window None\nobjects:\n  target.decoder_stack@BF16                   0.629 GB  288 tensors  sha256 5983d2131f35…\n  target.embedding@BF16                       0.094 GB  1 tensors  sha256 bc8a09d622a8…\n  target.final_norm@BF16                      0.000 GB  1 tensors  sha256 da0b559bcdc1…\nedges:\nexecution surfaces:\n  target   attention 15q/5kv head 64 q-scale abse s-scale 0.1250, ffn Silu Gated Some(2560), norm RmsNorm eps 9.999999747378752e-6, head vocab 49152\nexecutable: yes\ncontainer coherent (payloads verified)"
+		},
+		"broken": {
+			"cmd": "vindex verify broken",
+			"out": "target.decoder_stack@BF16          ok\ntarget.embedding@BF16              MISMATCH\ntarget.final_norm@BF16             ok\n\nverified       NO\nscope          self — recorded hashes re-derived from the artifact alone; source faithfulness is the reference implementation's G4\n[exit 1]"
+		},
+		"header": {
+			"cmd": "head -c 144 smollm2/segments/target.final_norm.bin | strings",
+			"out": "{\"schema\":1,\"representation\":\"target.final_norm@BF16\",\"tensors\":[{\"name\":\"weight\",\"dtype\":\"BF16\",\"shape\":[960],\"offset\":0,\"len\":1920}]}"
+		},
+		"tools": {
+			"cmd": "vindex --help",
+			"out": "The format-native VINDEX3 tool: inspect, describe, representations, diff, represent, precision, verify.\n\nUsage: vindex [OPTIONS] <COMMAND>\n\nCommands:\n  encode           Encode a checkpoint into a VINDEX3 container\n  plan             What VINDEX understands about a model, before moving its weights\n  inspect          The container, reconstructed from itself: identity, census, coherence\n  describe         One logical object, in full — identity, bindings, representations, tensor-table head\n  representations  The physical directory: what exists as bytes, with recorded fidelity\n  layers           Every layer's token-mixer programme, from the operation plan\n  diff             One object under two of the container's representations, decoded and compared value by value — the error derived, never asserted\n  represent        Compile a representation through the reference compiler into a new container beside the original. Nothing is destroyed\n  export           Compile the selected representation to a GGUF for an independent runtime, verified against the plan before the command returns\n  precision        Bits per weight — derived from stored bytes over tensor elements, never asserted\n  verify           The container against its own recorded hashes, re-derived from the artifact alone\n  update           Install the latest release of this tool. Only ever runs when you ask: no verb checks for updates on its own, and nothing phones home\n  help             Print this message or the help of the given subcommand(s)\n\nOptions:\n      --json     Emit the structured result instead of text\n  -h, --help     Print help\n  -V, --version  Print version"
+		}
+	}
+}

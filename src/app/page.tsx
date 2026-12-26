@@ -19,8 +19,8 @@ export default function Home() {
 				<ContainerPicture />
 			</Idea>
 			<Idea title="Most model files can't explain themselves."
-				text="They hold names and sizes, but not what each part does. VINDEX3 writes that down too."
-				more={["/graph", "How it knows"]}>
+				text="They hold names and sizes, but not what each part does. VINDEX3 writes that down too, in a file called the system graph."
+				more={["/under-the-hood", "Take a model apart"]}>
 				<ProblemPicture />
 			</Idea>
 			<Idea id="models" title={`${MODELS.length} models, ready to run.`}
@@ -29,7 +29,7 @@ export default function Home() {
 				<ModelPicker />
 			</Idea>
 			<Idea title="Change one bit and it knows."
-				text="We flipped a single bit in a 724 MB model. LARQL found the damaged file and refused it."
+				text="We flipped a single bit in a 724 MB model. LARQL’s check found the damaged file and said which one it was."
 				more={["/authority", "How a model proves itself"]}>
 				<DamagePicture />
 			</Idea>

@@ -86,3 +86,22 @@ main { --color-status-open: var(--fg); }
 .full-detail > summary span::before { content: "+"; display: inline-block; width: 1.4em; color: var(--color-accent); }
 .full-detail[open] > summary span::before { content: "–"; }
 main:has(> .full-detail:last-child) + footer { margin-top: 0; }
+
+/* Recorded output with marked lines: terminal on the left, the word for it on the right. */
+.hood-run { display: grid; gap: 2rem; border-block: 1px solid var(--color-mist); padding-block: 1.5rem; }
+.hood-run > * { min-width: 0; }
+.hood-output { overflow-x: auto; font-family: var(--font-evidence, ui-monospace, monospace); font-size: .8125rem; line-height: 1.65; white-space: pre; }
+.hood-output > * { display: block; width: max-content; min-width: 100%; padding: 0 .75rem; }
+.hood-output > span { opacity: .75; }
+.hood-cmd { margin-bottom: 1rem; color: var(--color-accent); }
+.hood-output button { font: inherit; white-space: pre; text-align: left; cursor: pointer; padding-block: .2rem; box-shadow: inset 3px 0 var(--color-accent); }
+.hood-output button:hover { background: color-mix(in srgb, var(--color-accent) 18%, transparent); }
+.hood-output button[aria-pressed="true"] { background: var(--color-accent); color: var(--color-ink); }
+.hood-step { min-width: 2.75rem; min-height: 2.75rem; border: 1px solid var(--color-mist); cursor: pointer; }
+@media (max-width: 1023px) {
+	.hood-note { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--color-mist); padding-block: 1.25rem; }
+}
+@media (min-width: 1024px) {
+	.hood-run { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 3rem; }
+	.hood-note { position: sticky; top: 6rem; align-self: start; }
+}
