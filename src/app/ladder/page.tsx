@@ -4,7 +4,8 @@ import { CiteThis } from "@/components/CiteThis";
 import { citeMeta } from "@/data/citation";
 import { JsonLd } from "@chrishayuk/hause/components/JsonLd";
 import { breadcrumbLd, techArticleLd } from "@chrishayuk/hause/seo";
-import { Hero } from "@chrishayuk/hause/components/forms/Hero";
+import { ChapterOpening } from "@/components/ChapterOpening";
+import { FullDetail } from "@/components/FullDetail";
 import { Answer } from "@chrishayuk/hause/components/forms/Answer";
 import { Ladder } from "@chrishayuk/hause/components/forms/Ladder";
 import { Question } from "@chrishayuk/hause/components/forms/Question";
@@ -52,18 +53,15 @@ export default function LadderPage() {
 					{ name: "The Record", url: "https://vindex3.org/ladder" },
 				])}
 			/>
-			<Hero
-				kicker="CONFORMANCE · CANDIDATE SPEC §0, §13–§21 · LIVING SPEC §2"
-				title="THE RECORD"
-				dek="Where this site keeps its honesty: what a VINDEX3 implementation guarantees, the gate ladders behind those guarantees, the measured evidence, the history, and the questions still open. Every claim on every other page answers to something here."
-			/>
+			<ChapterOpening path="/ladder" />
+		<FullDetail>
 
 			<CurrentStatus />
 
 			<Answer
 				id="is-vindex3-production-ready"
 				question="Is VINDEX3 production ready?"
-				answer="VINDEX3 remains a 3.0 Candidate Specification, with graph schema 6. The reviewed checkout adds observation, intervention, plugins, sealed-bank measurement and scoped distributed execution. ADR-0027 has chosen the normative graph shape and legacy bank recognition; overall convergence execution is still pending. The required/optional freeze, independent reader, held-out architecture test, default flip and remaining graph-shape evidence are still open. The measurements below retain their original model, backend and date."
+				answer="VINDEX3 remains a 3.0 Candidate Specification, with graph schema 6. The reviewed checkout adds observation, intervention, plugins, sealed-bank measurement and scoped distributed execution. ADR-0027 has chosen the normative graph shape and legacy bank recognition; overall convergence execution is still pending. The required/optional freeze, independent reader, held-out architecture test and remaining graph-shape evidence are still open. The measurements below retain their original model, backend and date."
 				cite="derived from the gate ladders below — not asserted"
 			/>
 
@@ -224,7 +222,7 @@ export default function LadderPage() {
 					{
 						id: "M1",
 						question: "The seam: an extraction-generation policy with a pinned default.",
-						gate: "policy type + a test pinning that auto-extraction resolves to V2 until the flip is decided",
+						gate: "policy type + a test pinning which generation auto-extraction resolves to",
 						status: "PASSED",
 					},
 					{
@@ -242,7 +240,8 @@ export default function LadderPage() {
 						id: "M4",
 						question: "The flip: new extraction writes VINDEX3 by default.",
 						gate: "DEFAULT_EXTRACTION_GENERATION = V3, changed together with its pinned test, in one commit",
-						status: "OPEN",
+						status: "PASSED",
+						detail: "Flipped on 6 November 2026. New extraction writes VINDEX3; existing VINDEX2 containers still open and run.",
 					},
 				]}
 				caption="The flip is a named decision, made in exactly one place — never a side effect of a CLI default or a recipe template. After it, VINDEX2 receives no architectural expansion: compatibility, indefinitely; expansion, never."
@@ -533,14 +532,8 @@ HYBRID 2.7B   mamba2attn-2.7b    430/430   0 schema changes`}
 
 			<Question
 				status="OPEN"
-				text="If production models already round-trip through VINDEX3 byte-identical, why does the default extractor still write VINDEX2?"
-				detail="Because the flip is a decision, not a drift. VINDEX3 is the named candidate to become the primary generation, and the migration to it is nearly complete — M1 through M3 have passed. But making it the default is a single, deliberate change, made in exactly one place — and it has not been made yet. The format works. It just isn't yet what you get without asking."
-			/>
-
-			<Question
-				status="OPEN"
 				text="Is the ABI frozen?"
-				detail="No — and it says so itself. Candidate means the model is settled, not that the bytes are frozen. The format already works: production models encode, verify, and execute byte-identically to their sources; containers serve real inference; representations compile beside their originals and a selection really does change which bytes load. What remains is named in the candidate itself: completing the graph-only convergence decision in ADR-0027, the required/optional freeze, an independent reader that no longer links the writer's own tree, the held-out architecture test, the default flip, and the remaining shape-independent evidence rows re-homed on the graph container under ADR-0027. The ontology lift is no longer among them: the four-architecture drill ran on 30 August, every schema gap fell inside the two lifts, graph schema 6 shipped the same day with a live pure-SSM witness, and the state-schema half — declared KDA precision, MLA latent-cache geometry, the per-operator norm epsilon — landed on 31 August, additive within that same span. Until the remaining gates pass, candidate it stays."
+				detail="No — and it says so itself. Candidate means the model is settled, not that the bytes are frozen. The format already works: production models encode, verify, and execute byte-identically to their sources; containers serve real inference; representations compile beside their originals and a selection really does change which bytes load. What remains is named in the candidate itself: completing the graph-only convergence decision in ADR-0027, the required/optional freeze, an independent reader that no longer links the writer's own tree, the held-out architecture test, and the remaining shape-independent evidence rows re-homed on the graph container under ADR-0027. The ontology lift is no longer among them: the four-architecture drill ran on 30 August, every schema gap fell inside the two lifts, graph schema 6 shipped the same day with a live pure-SSM witness, and the state-schema half — declared KDA precision, MLA latent-cache geometry, the per-operator norm epsilon — landed on 31 August, additive within that same span. Until the remaining gates pass, candidate it stays."
 			/>
 
 			<Observation
@@ -605,6 +598,7 @@ HYBRID 2.7B   mamba2attn-2.7b    430/430   0 schema changes`}
 					</ul>
 				</div>
 			</section>
-		</main>
+		</FullDetail>
+	</main>
 	);
 }

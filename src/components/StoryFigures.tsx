@@ -248,8 +248,8 @@ export function EdgeResolution() {
 	return (
 		<section className="hause-grid py-10 sm:py-14">
 			<div ref={ref} className="col-span-12 md:col-start-2 md:col-span-10 lg:col-span-9">
-				<div key={idx} aria-hidden="true" className="graph-pulse flex items-center justify-center gap-8 sm:gap-14" style={{ minHeight: 120 }}>
-					<div className="flex flex-col gap-3">
+				<div key={idx} aria-hidden="true" className="graph-pulse flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-14" style={{ minHeight: 120 }}>
+					<div className="flex flex-none sm:flex-col gap-3 whitespace-nowrap">
 						{Array.from({ length: Math.max(c.producers, 1) }).map((_, i) => (
 							<div
 								key={i}

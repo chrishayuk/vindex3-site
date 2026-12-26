@@ -14,18 +14,18 @@ export default function AskPage() {
 	return (
 		<main>
 			<Hero
-				kicker="ASK VINDEX3 · THE GRAPH IS THE AUTHORITY · READ-ONLY"
-				title="ASK"
-				dek="Any answerable question about the public VINDEX3 universe — resolved against the knowledge graph, never guessed. Ask does not return chat: it returns typed VINDEX explanations — a definition, a component flow, a status report, the specification's own words — each rendered by HAUSE, each showing its interpretation, its path, and the Record line it answers to. When the graph does not establish something, Ask says exactly that."
+				kicker="ASK"
+				title="Ask about VINDEX3."
+				dek="Type a question in your own words. The answer comes from this site’s own records, and tells you where it came from. If we don’t know, it says so."
 			/>
 
 			<QueryVindex />
 
 			<Connection
-				text="Prefer to walk the structure yourself?"
+				text="Prefer to look around?"
 				links={[
-					{ href: "/explorer", label: "THE EXPLORER — ENTER A MODEL" },
-					{ href: "/ladder", label: "THE RECORD" },
+					{ href: "/explorer", label: "LOOK INSIDE A MODEL" },
+					{ href: "/ladder", label: "WHAT HAS BEEN TESTED" },
 				]}
 			/>
 		</main>

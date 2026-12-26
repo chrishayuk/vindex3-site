@@ -4,7 +4,8 @@ import { CiteThis } from "@/components/CiteThis";
 import { citeMeta } from "@/data/citation";
 import { JsonLd } from "@chrishayuk/hause/components/JsonLd";
 import { breadcrumbLd, techArticleLd } from "@chrishayuk/hause/seo";
-import { Hero } from "@chrishayuk/hause/components/forms/Hero";
+import { ChapterOpening } from "@/components/ChapterOpening";
+import { FullDetail } from "@/components/FullDetail";
 import { Answer } from "@chrishayuk/hause/components/forms/Answer";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Observation } from "@chrishayuk/hause/components/forms/Observation";
@@ -55,11 +56,8 @@ export default function RepresentationPage() {
 					{ name: "Representation", url: "https://vindex3.org/representation" },
 				])}
 			/>
-			<Hero
-				kicker="REPRESENTATION · VINDEX3 ABI §9.1–9.2"
-				title="SELECTION, NOT CONVERSION"
-				dek="A region set may carry multiple physically present variants. A profile selects a present variant. That is the only legal representation model — a profile saying a format cannot conjure bytes into it."
-			/>
+			<ChapterOpening path="/representation" />
+		<FullDetail>
 
 			<CurrentStatus />
 
@@ -193,6 +191,7 @@ export default function RepresentationPage() {
 					</ul>
 				</div>
 			</section>
-		</main>
+		</FullDetail>
+	</main>
 	);
 }

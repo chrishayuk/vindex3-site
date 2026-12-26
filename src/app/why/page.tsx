@@ -3,7 +3,8 @@ import { CiteThis } from "@/components/CiteThis";
 import { citeMeta } from "@/data/citation";
 import { JsonLd } from "@chrishayuk/hause/components/JsonLd";
 import { breadcrumbLd, techArticleLd } from "@chrishayuk/hause/seo";
-import { Hero } from "@chrishayuk/hause/components/forms/Hero";
+import { ChapterOpening } from "@/components/ChapterOpening";
+import { FullDetail } from "@/components/FullDetail";
 import { Answer } from "@chrishayuk/hause/components/forms/Answer";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Observation } from "@chrishayuk/hause/components/forms/Observation";
@@ -51,11 +52,8 @@ export default function WhyPage() {
 					{ name: "The Physics", url: "https://vindex3.org/why" },
 				])}
 			/>
-			<Hero
-				kicker="FIRST PRINCIPLES · WHY A FILE FORMAT MATTERS"
-				title="THE PHYSICS"
-				dek="What a model is made of, why it is hard to move, and why the file format — of all things — is where the battle is actually fought."
-			/>
+			<ChapterOpening path="/why" />
+		<FullDetail>
 
 			<Answer
 				id="why-does-the-format-matter"
@@ -109,21 +107,21 @@ export default function WhyPage() {
 				to="compute"
 				channelLabel="the channel — a fixed few hundred GB/s"
 				stages={[
-					{ density: "wide", caption: "16-bit weights — 1,959 MB must cross per token" },
-					{ density: "narrow", caption: "4.25-bit weights — 1,269 MB per token, same channel, tokens arrive sooner" },
+					{ density: "wide", caption: "6.56-bit expert weights — 1,959 MB must cross per token" },
+					{ density: "narrow", caption: "4.25-bit expert weights — 1,269 MB per token, same channel, tokens arrive sooner" },
 				]}
 			/>
 
 			<Observation
 				label="WHY QUANTIZE"
-				text="If moving bytes is the wall, make the bytes smaller. Quantization stores each number in fewer bits, which means fewer distinct values a number is allowed to take — dial sixteen bits down to four and tens of thousands of possible levels become sixteen. Every weight snaps to its nearest allowed level, and every bit shaved is bandwidth returned: in one measured case, 1,959 MB per token became 1,269. But snapped numbers are changed numbers, and changed numbers can change answers."
+				text="If moving bytes is the wall, make the bytes smaller. Quantization stores each number in fewer bits, which means fewer distinct values a number is allowed to take — dial sixteen bits down to four and tens of thousands of possible levels become sixteen. Every weight snaps to its nearest allowed level, and every bit shaved is bandwidth returned: in one measured case, moving gpt-oss-20b’s experts from 6.56 to 4.25 bits took expert reads from 1,959 MB per token to 1,269. But snapped numbers are changed numbers, and changed numbers can change answers."
 			/>
 
 			<Quantisation
 				phases={[
 					{ levels: 0, caption: "the numbers as trained — every value exact" },
 					{ levels: 33, caption: "16 bits — tens of thousands of levels; the error is invisible" },
-					{ levels: 9, caption: "4 bits — sixteen levels; every value moves to the nearest one" },
+					{ levels: 9, caption: "4 bits — sixteen levels at most, nine drawn here; every value moves to the nearest one" },
 				]}
 				note="small moves, compounded through every layer, can change an answer — which is why nothing ships unmeasured"
 			/>
@@ -175,6 +173,7 @@ export default function WhyPage() {
 			/>
 
 			<CiteThis slug="/why" />
-		</main>
+		</FullDetail>
+	</main>
 	);
 }

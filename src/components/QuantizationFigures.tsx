@@ -179,7 +179,7 @@ export function RepresentationSwitcher() {
 									>
 										<span>{f6(w.original)}</span>
 										<span style={{ transition: "color var(--motion-considered) var(--ease-hause)" }}>{f6(rec)}</span>
-										<span className="opacity-60">{rep === "BF16" ? "±0.000000" : f6(err)}</span>
+										<span className={collapsed ? undefined : "opacity-75"}>{rep === "BF16" ? "±0.000000" : f6(err)}</span>
 									</div>
 								);
 							})}
@@ -210,7 +210,7 @@ export function RepresentationSwitcher() {
 						<div className="flex gap-3 items-baseline">
 							<span className="voice-evidence text-[10px] tracking-[0.1em] uppercase opacity-45 w-32 shrink-0">identity</span>
 							<span className="voice-evidence text-[12px]" style={{ color: "var(--color-accent)" }}>
-								layer.0.mlp.down_proj — unchanged, in every representation
+								layer.0.mlp.<wbr />down_proj — unchanged, in every representation
 							</span>
 						</div>
 					</div>
@@ -258,7 +258,7 @@ export function BitsArithmetic() {
 				</div>
 				<p className="voice-system text-sm sm:text-base opacity-70 leading-relaxed max-w-2xl mt-6">
 					Four-bit describes the code width, not the storage cost. Sixteen weights share one eight-bit scale,
-					each picks one of sixteen slots on it, and one FP32 scale covers the whole tensor — two-level scaling,
+					each picks one of sixteen codes on it (fifteen values, since zero appears twice), and one FP32 scale covers the whole tensor — two-level scaling,
 					fully counted. Derived from the recorded 3B container&apos;s bytes, not asserted: 4.5008 bits per weight.
 				</p>
 			</div>
@@ -410,7 +410,7 @@ export function PrecisionMapFigure({ model = DEFAULT_MODEL }: { model?: QuantMod
 
 				<div className="border p-4 sm:p-6 overflow-x-auto" style={{ borderColor: "var(--color-mist)" }}>
 					{model.programmes.map((prog, pi) => {
-						const cols = `4rem repeat(${prog.columns.length}, minmax(3.2rem, 1fr))`;
+						const cols = `4rem repeat(${prog.columns.length}, minmax(4.6rem, 1fr))`;
 						return (
 							<div key={prog.label} className={pi > 0 ? "mt-8" : undefined}>
 								{hybrid && (
@@ -424,45 +424,50 @@ export function PrecisionMapFigure({ model = DEFAULT_MODEL }: { model?: QuantMod
 								>
 									<span>layer</span>
 									{prog.columns.map((c) => (
-										<span key={c.id}>{c.id}</span>
+										<span key={c.id} className="whitespace-nowrap">{c.id}</span>
 									))}
 								</div>
-								<div
-									className="grid gap-2 items-center py-2 border-t"
-									style={{ gridTemplateColumns: cols, borderColor: "var(--color-mist)" }}
-								>
-									<span className="voice-evidence text-[11px] opacity-60">{prog.span}</span>
-									{prog.columns.map((c) => {
-										// Before the map lands, every eligible operand reads
-										// 4.50 — the uniform counterfactual. After, each
-										// column shows what the programme actually chose.
-										const bits = mixed ? c.bits : 4.5;
-										const raised = bits > 4.5;
-										return (
-											<div key={c.id} className="flex flex-col gap-1">
-												<div
-													style={{
-														height: 14,
-														width: raised ? "100%" : "34%",
-														backgroundImage: hatch("var(--color-accent)", raised ? 3 : 5),
-														opacity: raised ? 0.95 : 0.55,
-														border: "1px solid var(--color-mist)",
-														transition:
-															"width var(--motion-cinematic) var(--ease-hause), opacity var(--motion-considered) var(--ease-hause)",
-													}}
-												/>
-												<span className="voice-evidence text-[10px] opacity-55">{bits.toFixed(2)}</span>
-											</div>
-										);
-									})}
-								</div>
+								{[{ span: prog.span, bits: prog.columns.map((c) => c.bits) }, ...(prog.exceptions ?? [])].map((row) => (
+									<div
+										key={row.span}
+										className="grid gap-2 items-center py-2 border-t"
+										style={{ gridTemplateColumns: cols, borderColor: "var(--color-mist)" }}
+									>
+										<span className="voice-evidence text-[11px] opacity-60">{row.span}</span>
+										{prog.columns.map((c, ci) => {
+											// Before the map lands, every eligible operand reads
+											// 4.50 — the uniform counterfactual. After, each
+											// cell shows what the programme actually chose.
+											const bits = mixed ? row.bits[ci] : 4.5;
+											const raised = bits > 4.5;
+											return (
+												<div key={c.id} className="flex flex-col gap-1">
+													<div
+														style={{
+															height: 14,
+															width: raised ? "100%" : "34%",
+															backgroundImage: hatch("var(--color-accent)", raised ? 3 : 5),
+															opacity: raised ? 0.95 : 0.55,
+															border: "1px solid var(--color-mist)",
+															transition:
+																"width var(--motion-cinematic) var(--ease-hause), opacity var(--motion-considered) var(--ease-hause)",
+														}}
+													/>
+													<span className="voice-evidence text-[10px] opacity-55">{bits.toFixed(2)}</span>
+												</div>
+											);
+										})}
+									</div>
+								))}
 							</div>
 						);
 					})}
 
 					<div className="flex flex-wrap gap-x-8 gap-y-1 mt-4 pt-3 border-t" style={{ borderColor: "var(--color-mist)" }}>
 						<span className="voice-evidence text-[11px] opacity-60">
-							stored {model.stack.bytes.toLocaleString()} bytes
+							{mixed
+								? `stored ${model.stack.bytes.toLocaleString("en-GB")} bytes`
+								: `would store about ${Math.round((model.stack.weights * 4.5) / 8 / 1e6).toLocaleString("en-GB")} million bytes`}
 						</span>
 						<span className="voice-evidence text-[11px] opacity-60">
 							weights {model.stack.weights.toLocaleString()}

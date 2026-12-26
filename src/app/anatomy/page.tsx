@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { CiteThis } from "@/components/CiteThis";
 import { citeMeta } from "@/data/citation";
-import { Hero } from "@chrishayuk/hause/components/forms/Hero";
+import { ChapterOpening } from "@/components/ChapterOpening";
+import { FullDetail } from "@/components/FullDetail";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Observation } from "@chrishayuk/hause/components/forms/Observation";
 import { Anatomy } from "@chrishayuk/hause/components/forms/Anatomy";
@@ -51,11 +52,8 @@ export default function AnatomyPage() {
 					{ name: "Anatomy", url: "https://vindex3.org/anatomy" },
 				])}
 			/>
-			<Hero
-				kicker="THE ANATOMY · BETWEEN THE PHYSICS AND THE CONTAINER"
-				title="WHAT A MODEL ACTUALLY CONTAINS"
-				dek="The addresses in this exhibition — q_proj, gate_proj, router, expert — name real machinery. This chapter is that machinery, opened, in one worked, conventional decoder shape — a pure-SSM stack, like the Mamba2 witness on the Record, carries none of the attention below: hidden 2,048 · intermediate 6,144 · 24 layers · 32 experts, top-4. No mathematics required; ten minutes, and the rest of the site reads in plain sight."
-			/>
+			<ChapterOpening path="/anatomy" />
+		<FullDetail>
 
 			<Statement text="layer.17.mlp.down_proj reads like a filename — until you know the machine it names." />
 
@@ -159,6 +157,7 @@ export default function AnatomyPage() {
 			/>
 
 			<CiteThis slug="/anatomy" />
-		</main>
+		</FullDetail>
+	</main>
 	);
 }

@@ -942,8 +942,8 @@ export function VindexTerminal() {
 
 	return (
 		<Terminal
-			kicker="THE EXPLORER — ENTER A MODEL"
-			headline="psql, for a model."
+			kicker="PRESS A COMMAND, OR TYPE ONE"
+			headline="Ask the model about itself."
 			banner={transport === "live" ? liveBanner() : snapshotBanner(model)}
 			prompt="vindex>"
 			seeds={transport === "live" ? LIVE_SEED : SEED}
@@ -951,8 +951,8 @@ export function VindexTerminal() {
 			complete={(line) => completeLine(line, transport === "live")}
 			autorun={autorun}
 			notice={notice}
-			fallback="Type from the first moment: the immutable snapshot answers instantly, and when the live endpoint wakes, a quiet ● LIVE line appears and the same grammar starts executing on a real container — the capability profile enforced in the server, after parsing, before execution. And a command need not return text: DESCRIBE a semantic address or WALK the weights and the answer arrives as a designed object — the HAUSE rendering in front, the RAW structured result one tab away, joined to the same knowledge graph Ask resolves."
-			footnote="The model is the database — as an interaction, not a metaphor. Read-only · rate-limited · nothing to drop."
+			fallback="Try SHOW LAYERS first. HELP lists every command."
+			footnote="You can look, but you can’t change anything."
 		/>
 	);
 }

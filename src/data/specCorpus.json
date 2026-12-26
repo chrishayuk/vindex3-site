@@ -1,26 +1,26 @@
 {
- "generated": "2026-09-27",
+ "generated": "2026-12-24",
  "provenance": {
-  "git_commit": "283012718a6db0a69e14dfdc4929b342ec94f93a",
+  "git_commit": "bccd97049039f058afe26eee71ce9d5ff81a6cb8",
   "dirty": false,
   "source_sha256": {
-   "docs/vindex3/status.md": "e00fdbfbacc4155d8e402e3d0a3a10bb9e4c257853b1a9eb3d37ecf21a53848d",
+   "docs/vindex3/status.md": "d793835b583915b661892c0f23577e99c50d1b13515e2946e0cbf048875ed600",
    "docs/vindex3/what-is-vindex3.md": "a1b787f3216f69e936139ca4de3890795b207b2dbce7eda4e27f6bc41d0418c3",
-   "docs/vindex3/execution.md": "46331b42f6893c548964968e9a471d81ae4cb20b30d8e7fb69d686d8dc7147c5",
+   "docs/vindex3/execution.md": "1cb691bb8bfda33ecd7c2125523ff1137dee16d7a88f78771e14bb72ea11be0a",
    "docs/vindex3/representation.md": "337401ffefac20aab343387a5ae7f5c7fe5b387de091dccae3e85e42e8e53989",
    "docs/measure-plan-2.md": "4cf0e40304158990cee540c903041a29cd90ea9f8890be7032c482976e25dea6",
    "docs/measure-plan-3.md": "9d9c74681bda3501a4711bb78d6912247eb6957f84ec9824c5c258942e9cca2a",
-   "crates/larql-kv/README.md": "51c17fd7675dafce64c44b4d83c7950ba19f928450e9335d3f6e60dd962ea0ae",
+   "crates/larql-kv/README.md": "a45dd59ccc8779880d7001252a8406ca77a2e70ec24c1667cbbf488f456cd636",
    "docs/vindex3/observation-and-intervention.md": "679f78f882ee2c8a861630d893ce55bf9698fb63dd9a72b8cba51ed6d25036d6",
    "observatory/V3-BRIDGE.md": "1ac7f8f2a86b7d44652d1e1d570ad8bfd24809a22bf84409d6270b3c06db94af",
-   "docs/vindex3/plugins.md": "8f4af81b9a54733d4504cffe8ceab7bfe97c8904ea25cbe8d101379622e3e1ea",
+   "docs/vindex3/plugins.md": "c98830bfe529be9a255889d83fde2fc906fbed27903d2982f542d586cffa431b",
    "docs/vindex3/runtime-followups.md": "5a3fe2bad744f30e2dcf765e952b2d54ba081dfdec93facfd67a911974f90345",
-   "docs/v3-obs-1-carrier-observation.md": "91729b674bca64dd4e7e2bdbbcf0cb9e9a20a33a1eac69bd41680a06be828c53",
+   "docs/v3-obs-1-carrier-observation.md": "4c4550914d332cd4fc271acf243b332aa6a85d52ad13687011a1d4b1f9a4d20d",
    "docs/adr/0027-vindex3-single-container-shape.md": "cc516ea45e86a73d52b715d67bbf27a410c6a27ce4d908c8596e85c7e6896268",
-   "docs/vindex3-format.md": "7a836de5862b5cbd7149b77029a87ceba09bd6660d598022ecafe4e1ae1f12a2",
-   "crates/larql-vindex/docs/vindex3-format-spec.md": "bc53daa7286bf769c67b994d19c0b94f99590a85b207489019a514a5d0b38204",
+   "docs/vindex3-format.md": "5d8201e9dc5dd8d1c09a3a8ce24b07c69f237a25b76a10f1368cdf5fed7795f6",
+   "crates/larql-vindex/docs/vindex3-format-spec.md": "8491526987d84a016ab9db2f05150fe71362be75cf581e7929b85c7c313fb362",
    "docs/vindex3-experiments.md": "d514f8685dfe8747ca55e3276a13f460a51167b14708db29da6bf53a75205a47",
-   "docs/vindex-generation-policy.md": "7cce0049f754a7a74fdf9bef02aed36db821878284c85e5f09ba7d0d74d41f23"
+   "docs/vindex-generation-policy.md": "d1f85298c1d4b3669fa331c693a0479f61d59818746a5b3c32e2ef5594ca79b4"
   }
  },
  "sources": {
@@ -81,17 +81,101 @@
    "source": "current implementation scope",
    "doc": "vindex3/status.md",
    "heading": "VINDEX3 status (3)",
-   "text": "import, validation, lenses and replay; importing a recording does not execute the model |\n| Heads / attribution | `observe --heads`, per-head coverage and reconstruction, measured evidence and descriptive-support contracts; softmax capture has narrower support than Standard observation |\n| Intervene | `observe --intervene` supports declared carrier changes and in-kernel CPU softmax head counterfactuals; backend/operator scope is explicit |\n| Graph walks | Active transition-support research; its prediction, attribution and executability claims have separate gates |\n| V2 / LQL | Existing extraction, query, patch and compilation surfaces remain supported; generation selection is deliberate |"
+   "text": "import, validation, lenses and replay; importing a recording does not execute the model |\n| Heads / attribution | `observe --heads`, per-head coverage and reconstruction, measured evidence and descriptive-support contracts; softmax capture has narrower support than Standard observation |\n| Intervene | `observe --intervene` supports declared carrier changes and in-kernel CPU softmax head counterfactuals; backend/operator scope is explicit |\n| Graph walks | Active transition-support research; its prediction, attribution and executability claims have separate gates |\n| Integrity | New containers record `system_graph_sha256` in `index.json` (encode, `represent`, `COMPILE`); inspection, verification and execution refuse a mismatched or malformed digest and never repair it. Containers without the field stay readable and are reported as *not covered*. The independent verifier accepts weight-edited containers with and without the digest and refuses one whose digest was dropped, changed or added (PR #944) |\n| Continuation identity | Saved server K/V state resumes only on the prepared load that wrote it; otherwise refused as `model_changed` with a fresh prefill. Per load and per process; `ExecutionIdentity` names ordered edits, the platform, the BLAS linkage and the CPU features the kernels choose between, and a backend that does not declare its settings covered is refused reuse (PRs #945, #954; [runtime §4.1](../vindex3-runtime.md#41-three-identities-and-what-each-one-settles)) |\n| V2 / LQL | Existing extraction, query, patch and compilation surfaces remain supported; generation sel"
   },
   {
    "id": "vindex3/status.md#4",
    "source": "current implementation scope",
    "doc": "vindex3/status.md",
-   "heading": "Planned capabilities",
-   "text": "Two capabilities are on the [VINDEX3 roadmap](../../ROADMAP.md#planned-v3-capabilities-added-2026-09-22)\nand are **not** part of the current surface. Both are refused explicitly rather\nthan approximated; the refusal is the truthful boundary until each has a frozen\nexecution contract and parity gates.\n\n| Planned | Current behaviour |\n|---|---|\n| **Partial execution / sharding** | CPU layer workers and dense FFN workers are supported; see the current capabilities above. Routed-expert ownership, remote Metal/KDA/MLA workers and grid placement remain open. V3 still refuses `--experts`, `--units`, `--moe-remote`, `--embed-only` and `--no-infer`. |\n| **Multimodal embedding handoff** | `larql run` refuses `--image` and `--mm-weights` on a VINDEX3 container. Perception towers can be admitted as components, but no V3 execution path accepts externally produced embeddings. Text generation is scoped so that it does not depend on the tower. |\n\nPartial execution comes first: the multimodal handoff should reuse its\nboundary, identity and provenance rules rather than add a special-case path."
+   "heading": "VINDEX3 status (4)",
+   "text": "ection is deliberate. A staged retirement of VINDEX2 is proposed, not scheduled ([VINDEX2 retirement](../vindex2-retirement.md), PR #941) |"
   },
   {
    "id": "vindex3/status.md#5",
+   "source": "current implementation scope",
+   "doc": "vindex3/status.md",
+   "heading": "Changes since v0.6.1",
+   "text": "The [v0.8.0](../releases/v0.8.0.md) and [v0.7.0](../releases/v0.7.0.md) release\nnotes carry the full list with limitations.\n\n| Change | What it means for users | PR |\n|---|---|---|\n| Interpreter Metal for GPT-1, GPT-2, GPT-Neo and Pythia | `larql run --metal` runs them; f32 checkpoints are rounded to f16 there | #973 |\n| OPT, BLOOM and GPT-J | Admitted on the CPU backends and on `larql run --metal`; GPT-J 6B has not been run | #971, #973 |\n| GPT-1 and GPT-NeoX (Pythia) | Two new block layouts, declared in the container's graph; five hosted models | #967 |\n| Metal for GPT-1, GPT-2, GPT-Neo and Pythia | `metal-lowered-f16` runs them; three f32 checkpoints are over tolerance there ([measurements](../model-qualification.md)) | #969 |\n| Raw-prompt BOS | SmolLM2 and gpt-oss prompts no longer start with BOS, as in Hugging Face | #969 |\n| Hosted containers on first use | `larql run`, `serve` and `USE` on an `hf://` VINDEX3 repo fetch the whole container; before, they failed until `larql pull` had run | v0.7.0 release pull request |\n| Container writers | Outputs are staged and published only once checked; `represent` onto its own output no longer empties the source | #966 |\n| Full review | Silent fallbacks and ignored clauses became refusals; some outputs changed on purpose | #968 |\n| Resident LQL | `--resident-memory` keeps prepared weights between statements; off by default | #955 |\n| Execution identity | Names ordered edits and the host's arithmetic; reuse it can't vouch for is refused | #954 |"
+  },
+  {
+   "id": "vindex3/status.md#6",
+   "source": "current implementation scope",
+   "doc": "vindex3/status.md",
+   "heading": "Changes since v0.5.0",
+   "text": "All merged to `main` before v0.6.0; the [release notes](../releases/v0.6.0.md)\ncarry the full list with limitations."
+  },
+  {
+   "id": "vindex3/status.md#7",
+   "source": "current implementation scope",
+   "doc": "vindex3/status.md",
+   "heading": "Changes since v0.5.0 (2)",
+   "text": "| Change | What it means for users | PR |\n|---|---|---|\n| Graph digest | See *Integrity* above. v0.5.0 ignores the digest; a v0.5.0 `represent` run on a digested container produces one this release refuses — repeat the step with this release | #944 |\n| Continuation model binding | See *Continuation identity* above | #945 |\n| FFN output cache removed | The server's FFN output cache (keyed on fired features only, ignoring activation strength and `DELETE`-only layers) is gone; the server always computes the output. `FfnL1Cache` in `larql-inference` (opt-in, demos/benchmarks) is unaffected | #943 |\n| Engine hardening | Failed steps and prefills settle like failed blocks (#929); Metal steps past K/V capacity or vocabulary are refused (#934); session edits stay with their bound model (#931); cached `DESCRIBE` answers only its own request (#932); WebSocket `INFER` off the async thread (#930); `DELETE` of a composed VINDEX3 edge removes all of it (#935); `auto-rep` reference reads stored weights (#936); random edit/failure sequence tests (#928, #933); local CI parity (#938). Open items: [hardening inventory](../engine-hardening-inventory.md) (#937) | #928–#938 |\n| Metal prompt head once | Lowered Metal prompts run final norm, vocabulary projection and argmax only for the last prompt token; outputs bit-identical on five real models (60/60 runs); `larql bench` lowered-arm prefill figures are not comparable with older runs | #927 |\n| Prefill last row | Batched CPU prefill skips the final layer's unread rows (bit-identical; observed/streaming/capture paths still compute every row) | #9"
+  },
+  {
+   "id": "vindex3/status.md#8",
+   "source": "current implementation scope",
+   "doc": "vindex3/status.md",
+   "heading": "Changes since v0.5.0 (3)",
+   "text": "25 |\n| `sysctl` memoisation | Each `sysctl` value is read once per process. No measured latency claim | #946 |\n| VINDEX2 retirement plan | Documentation only; nothing removed | #941 |"
+  },
+  {
+   "id": "vindex3/status.md#9",
+   "source": "current implementation scope",
+   "doc": "vindex3/status.md",
+   "heading": "Supported architectures and backends",
+   "text": "Recognition, admission, encoding and execution are separate gates. A family\nin this table is **recognised**: `larql-models` has a row for it in\n[`detect/registry/table.rs`](../../crates/larql-models/src/detect/registry/table.rs)\n(`larql capabilities` prints the same list). Admission is per checkpoint and\ndecided by `larql vindex3 plan`; the verdicts cited come from the\n[conformance sweep](../arch-conformance/README.md), which judged config and\ntensor headers only and carried only Qwen3-0.6B through encode and verify.\nA backend is marked only where a cited test, PR or document runs that family on\nit. \"Not established\" means no such evidence was found — not that it fails."
+  },
+  {
+   "id": "vindex3/status.md#10",
+   "source": "current implementation scope",
+   "doc": "vindex3/status.md",
+   "heading": "Supported architectures and backends (2)",
+   "text": "| Family (`model_type`) | Example checkpoints | Admission evidence | CPU (`reference`/`production`) | Metal | Sources |\n|---|---|---|---|---|---|\n| `qwen` (Qwen3 dense) | Qwen3-0.6B | Admitted; full plan → encode → verify chain; in the production registry | Runs; registry model | Lowered: bit-identical to head-every-token control, 60/60 runs | conformance README; `registry/models/qwen3-0.6b.json`; [getting started](../getting-started.md); PR #927 |\n| `gemma3` | gemma-3-270m-it, 1b-it, 4b-it, 12b-it | 4b/27b GREEN in sweep; 270m, 1b, 4b, 12b in the registry | Runs (registry models); real 4B production-CPU test | Lowered: 270m, 1b, 4b measured (PR #927) | registry; `opplan/exec/tests/i5_real.rs`; PR #927 |\n| `gemma4` | gemma-4-12b-it, gemma-4-26B-A4B | 12b in registry; 26B-A4B GREEN in sweep | Miniature on every CPU backend; registry 12b runs via `larql pull` | Not established on a real model (lowering covers its semantics in code) | `opplan/exec/tests/gemma4.rs`; getting started |\n| `granite` | granite-4.1-3b | In the registry | Runs via `larql pull` | Interpreter `metal` and `metal-lowered-f16` agree token-for-token | registry; getting started; PR #524 |\n| `llama` | Llama-3.2-1B | GREEN after wave 4 | Dense fixture only; real-model CPU run not established | Lowered: llama-3.2-1b measured | `fixtures.rs`; PR #927 |\n| `gpt2`, `gpt_neo` | gpt2, TinyStories-1M | Admitted, encoded | `reference`/`production` match HF (≤3.4e-4 GPT-2, ≤1.1e-4 GPT-Neo on PR #905's prompts; [more prompts](../model-qualification.md)) | GPT-2 Small runs on `metal-lowered-f16`: ≤3.5e-4 from the CPU when"
+  },
+  {
+   "id": "vindex3/status.md#11",
+   "source": "current implementation scope",
+   "doc": "vindex3/status.md",
+   "heading": "Supported architectures and backends (3)",
+   "text": "both hold f16-rounded weights. Its checkpoint is f32, and rounding that to f16 moves log-probabilities by up to 1.7e-1 at 300 tokens, over the 5e-2 production tolerance. TinyStories 8M and 33M stay within it; 1M is just over (5.6e-2). Every size: [model qualification](../model-qualification.md). Interpreter `metal` runs them too ([figures](../model-qualification.md)) | PR #905; `metal_lowered/tests/parity` |\n| `openai-gpt` (GPT-1), `gpt_neox` (Pythia) | openai-gpt, pythia-70m, 160m, 410m, 1b | Admitted, encoded, verified; GPT-1 and Pythia 1B in the registry ([accuracy test](../hf-f64-accuracy-gpt1-pythia.md)) | `production` matches HF f64 over the whole vocabulary at up to 2044 tokens: ≤5.5e-6 GPT-1, ≤5.9e-3 Pythia on the admission record's prompts (HF's own f32: 2.8e-5, 9.5e-3); [more prompts](../model-qualification.md) give up to 3.1e-2 (HF's own f32: 4.8e-2) | GPT-1 and Pythia 70M, 160M, 410M and 1B run on `metal-lowered-f16`: Pythia ≤2.0e-2 at 300 tokens ([model qualification](../model-qualification.md)), GPT-1 ≤7.2e-5 on f16-representable weights and ≤2.9e-2 on the f32 checkpoint (f16 rounding). Interpreter `metal` runs them too ([figures](../model-qualification.md)) | [admission](../gpt1-gptneox-admission.md); `opplan/exec/tests/block_form` |\n| `opt` | opt-125m | Admitted, encoded, verified. opt-350m too, through its projections to and from a 512-wide token table | opt-125m matches HF f64 over the whole vocabulary at 300 tokens: `production` ≤1.6e-5, `reference` ≤1.3e-4 (HF's own f32: 1.2e-4) | Interpreter `metal` ≤1.1e-5 at 300 tokens. Lowered: **refused** (no ungate"
+  },
+  {
+   "id": "vindex3/status.md#12",
+   "source": "current implementation scope",
+   "doc": "vindex3/status.md",
+   "heading": "Supported architectures and backends (4)",
+   "text": "d ReLU kernel) | [admission](../opt-bloom-gptj-admission.md); `opplan/exec/tests/block_form/opt.rs` |\n| `bloom` | bloom-560m | Admitted, encoded, verified | bloom-560m against HF f64 over the whole vocabulary at 300 tokens: `production` ≤6.9e-4. `reference` 1.7e-3, **over its 1e-3 gate** from f32 rounding (HF's own f32: 1.7e-3). Every top token agrees | Interpreter `metal` ≤6.3e-4 at 300 tokens. Lowered: **refused** (embedding LayerNorm, ALiBi) | [admission](../opt-bloom-gptj-admission.md); `opplan/exec/tests/block_form/bloom.rs` |\n| `gptj` | tiny-random-GPTJ (GPT-J 6B **not run**) | Admitted, encoded, verified | Random miniature checkpoint only: `reference` and `production` within 2.1e-7 of HF f64 at 300 tokens. Its head bias is all zeros, so only the fixture controls test that | Interpreter `metal` ≤2.4e-4 on the miniature. Lowered: **refused** (head bias, interleaved rotary) | [admission](../opt-bloom-gptj-admission.md); `opplan/exec/tests/block_form/gptj.rs` |\n| `gpt_oss` | gpt-oss-20b | GREEN in sweep | Routed-MoE miniature on every backend | Lowered `metal-lowered`/`metal-lowered-f16` measured on gpt-oss-20b | `opplan/exec/tests/routed.rs`; [head-fid-2](../head-fid-2.md) |\n| `kimi_linear` | Kimi-Linear-48B-A3B | GREEN in sweep | Real-weight stack, logits and greedy tokens (ignored tests, fixture env vars) | Interpreter: KDA and MoE on device with MLA on CPU; lowered: **refused** (non-softmax layers) | `opplan/exec/tests/{stack_real,generate_real,generate_metal}.rs`; `construct.rs` |\n| `qwen` (Qwen3.8 hybrid, Gated DeltaNet) | Qwen3.8-27B | GREEN in sweep | Gated Delta"
+  },
+  {
+   "id": "vindex3/status.md#13",
+   "source": "current implementation scope",
+   "doc": "vindex3/status.md",
+   "heading": "Supported architectures and backends (5)",
+   "text": "Net executes; HF parity test on real weights (fixture env var) | **Refused**: no DeltaNet Metal kernel; fused query/gate projection refused by the interpreter device path | `opplan/exec/tests/gated_delta_parity.rs`; `vindex3_cmd/args.rs` (`ProductionNvfp4` doc); `construct.rs`; `device_refusal.rs` |\n| `mamba2` | (miniature) | Miniature admits | Miniature on `reference` and `production` | Lowered: **refused** (non-softmax) | `opplan/tests/mamba2.rs`; `construct.rs` |\n| `qwen` (Qwen2 / Qwen2-MoE) | Qwen2.5, Qwen1.5-MoE | Cleared in sweep waves 6 / 10 | Miniature; real-model run not established | Not established | `opplan/exec/tests/qwen2_moe.rs`; conformance README |\n| `kimi_k3` | Kimi-K3 | RED in sweep | Operator closure tests only | MLA q-LoRA, MLA output gate and full-rank KDA gate refused on device | `opplan/tests/k3_*`; `device_refusal.rs` |\n| `deepseek_v4` | V4-Flash | AMBER | Hyper-connection miniature only | Not established | `fixtures_hyper_connection.rs` |\n| `gemma2`, `mistral`, `mixtral`, `olmo2`, `olmoe`, `exaone4`, `starcoder2`, `glm_moe_dsa`, `glm5_next` | various | Sweep verdicts vary by checkpoint (see conformance README) | Not established | Not established | conformance README |\n| `gemma` | gemma-2b, gemma-1.1-2b-it | Admitted, encoded, verified. `hidden_act: gelu` is read as the tanh form | gemma-2b against HF f64 running tanh: `production` ≤1.1e-4 at 300 tokens, `reference` ≤5.0e-4 at 64 (HF's own f32: 6.7e-4) | Interpreter `metal` ≤5.9e-5 at 300 tokens | [model qualification](../model-qualification.md) |\n| `lfm2`, `deepseek`, `bitnet`, `muse_glimmer`, `tin"
+  },
+  {
+   "id": "vindex3/status.md#14",
+   "source": "current implementation scope",
+   "doc": "vindex3/status.md",
+   "heading": "Supported architectures and backends (6)",
+   "text": "ymodel`, `moss_tts_realtime` | — | RED, miniature-only or not swept | Not established on a real model | Not established | `table.rs`; conformance README |\n\nRelease binaries: Metal backends exist only in the macOS archive's `larql`\n(built with `larql-cli/gpu`). Linux and Windows archives are CPU-only, and the\nrelease `larql-server` is built without `vindex3-metal`, so it serves VINDEX3 on\nCPU (`.github/workflows/release.yml`)."
+  },
+  {
+   "id": "vindex3/status.md#15",
+   "source": "current implementation scope",
+   "doc": "vindex3/status.md",
+   "heading": "In-progress research (not capabilities)",
+   "text": "These are not merged and are not part of the current surface: **REUSE-002** incremental execution, a **batched Shannon scorer**, and **QLM\ninteroperability**. The resident-execution design and its prerequisites are in\nthe [hardening inventory](../engine-hardening-inventory.md) §5.1."
+  },
+  {
+   "id": "vindex3/status.md#16",
+   "source": "current implementation scope",
+   "doc": "vindex3/status.md",
+   "heading": "Planned capabilities",
+   "text": "Two capabilities are on the [VINDEX3 roadmap](../../ROADMAP.md#planned-v3-capabilities-added-2026-09-22)\nand are **not** part of the current surface. Both are refused explicitly rather\nthan approximated; the refusal is the truthful boundary until each has a frozen\nexecution contract and parity gates.\n\n| Planned | Current behaviour |\n|---|---|\n| **Partial execution / sharding** | CPU layer workers and dense FFN workers are supported; see the current capabilities above. Routed-expert ownership, remote Metal/KDA/MLA workers and grid placement remain open. V3 still refuses `--experts`, `--units`, `--moe-remote`, `--embed-only` and `--no-infer`. |\n| **Multimodal embedding handoff** | Partly available. `larql run --image` with `--mm-weights` runs on CPU when the vision checkpoint is of the container's own family, has a fixed number of tokens per image and uses sequential positions; other cases are refused. A general handoff, with the identity and provenance of the embedding's producer, is still planned. Text generation does not depend on the tower. |\n\nPartial execution comes first: the multimodal handoff should reuse its\nboundary, identity and provenance rules rather than add a special-case path."
+  },
+  {
+   "id": "vindex3/status.md#17",
    "source": "current implementation scope",
    "doc": "vindex3/status.md",
    "heading": "Current research",
@@ -123,7 +207,14 @@
    "source": "current execution",
    "doc": "vindex3/execution.md",
    "heading": "Execute a VINDEX3 artifact (2)",
-   "text": "Opening resolves a component program and representation policy. Preparation\nbinds operands and a numerical realization; a `DecodeSession` advances\ncontinuation state. `LogitsSession` lets generation and serving consume logits\nwithout reconstructing a V2 `ModelWeights` object. Backend support and\nrepresentation compatibility are checked at their respective boundaries.\n\n`exec` runs the representation its `--backend` asks for on that backend's\nprovider. Two overrides separate those choices: `--representation <ENCODING>`\nasks for a stored representation the backend does not name, and\n`--lowering <family/vN>` executes on another registered provider. `--plugin\n<PATH>` loads codecs and providers this build does not ship; see\n[Plugins](plugins.md). Lowered Metal backends refuse both overrides.\n\n`larql bench model.vindex3 --backends cpu,metal` times the serving path's\nprefill and decode with the same statistic as a VINDEX2 bench row; see the\n[CLI reference](../cli.md#larql-bench). Its numbers describe the machine and\nbackend they ran on and do not establish behavioral fidelity.\n\nUse `larql serve model.vindex3 --port 8080` for the server surface; build\n`larql-server` as well. HTTP state and API behavior are detailed in the\n[runtime guide](../vindex3-runtime.md). To inspect execution evidence, continue\nwith [observation](observation-and-intervention.md).\n\n`larql run` also exposes exact continuation providers, CPU Gemma 3 image\nprefixes and stateless CPU layer workers. See [inputs, continuation and\nworkers](runtime-followups.md) for commands, numerical tests and limitations."
+   "text": "Opening resolves a component program and representation policy. Preparation\nbinds operands and a numerical realization; a `DecodeSession` advances\ncontinuation state. `LogitsSession` lets generation and serving consume logits\nwithout reconstructing a V2 `ModelWeights` object. Backend support and\nrepresentation compatibility are checked at their respective boundaries.\n\n`exec` runs the representation its `--backend` asks for on that backend's\nprovider. Two overrides separate those choices: `--representation <ENCODING>`\nasks for a stored representation the backend does not name, and\n`--lowering <family/vN>` executes on another registered provider. `--plugin\n<PATH>` loads codecs and providers this build does not ship; see\n[Plugins](plugins.md). Lowered Metal backends refuse both overrides.\n\n`--representation-source` says whether the runtime may manufacture a\nrepresentation at load (`auto`), must find it already stored (`stored`), or\nmust manufacture it even when a pack exists (`transient`). The `reference` and\n`production` backends name no representation and default to `stored`: they\nexecute the container's bytes and quantise nothing. Every backend that names a\nformat (`production-q8`, `metal-mxfp4`, `metal-lowered`, …) defaults to\n`auto`, so naming the format is the opt-in to quantising at load when no pack\nis compiled. `larql run`, `larql bench`, `vindex3 observe`, the `vindex3\nmeasure` reference arm and CPU serving (`larql serve`) follow the same rule."
+  },
+  {
+   "id": "vindex3/execution.md#3",
+   "source": "current execution",
+   "doc": "vindex3/execution.md",
+   "heading": "Execute a VINDEX3 artifact (3)",
+   "text": "> **Changed 2026-11.** `production` used to default to `auto`, under which its\n> CPU size policy requantised every BF16 matrix whose BF16 bytes exceed the\n> host's L2 cache to Q8 (block 64) at load. That traded a speed-up on those\n> matrices (roughly 1.16x, measured on one M3 Max, Gemma 3 4B BF16 container,\n> PR #778) for a lossy change of arithmetic that varied with the machine: on\n> Gemma 3 4B it moved logits by up to 3.0 logprob against transformers f32,\n> where the stored bytes agree within 6e-4 (PREC-DIAG-1, PR #778). To keep the\n> requantising policy, pass `--representation-source auto`. The logit dump's\n> `.meta.json` records the resolved `representation_source`, the number of\n> tensors quantised at load (`runtime_quantised`) and the projection kernels\n> that ran (`projection_plans`).\n\n`larql bench model.vindex3 --backends cpu,metal` times the serving path's\nprefill and decode with the same statistic as a VINDEX2 bench row; see the\n[CLI reference](../cli.md#larql-bench). Its numbers describe the machine and\nbackend they ran on and do not establish behavioral fidelity.\n\nUse `larql serve model.vindex3 --port 8080` for the server surface; build\n`larql-server` as well. HTTP state and API behavior are detailed in the\n[runtime guide](../vindex3-runtime.md). To inspect execution evidence, continue\nwith [observation](observation-and-intervention.md).\n\n`larql run` also exposes exact continuation providers, CPU Gemma 3 image\nprefixes and stateless CPU layer workers. See [inputs, continuation and\nworkers](runtime-followups.md) for commands, numerical tests and limitations."
   },
   {
    "id": "vindex3/representation.md#1",
@@ -417,7 +508,7 @@
    "source": "current continuation providers",
    "doc": "larql-kv/README.md",
    "heading": "larql-kv",
-   "text": "**Class: CURRENT.** [Stack architecture](../../docs/architecture-stack.md) ·\n[manifest-derived dependencies and features](../../docs/generated/workspace-facts.md).\n\nContinuation-state implementations and engine selection. This crate contains\nboth the `KvEngine` family used with model weights/V2 execution and the\nVINDEX3 providers `CanonicalKvState` (`canonical/v1`) and `WindowKvState`\n(`window/v1`, which holds only the rows the plan's attention horizon still\nneeds — CONTINUATION-WINDOW-1). They are different integration surfaces.\n\nOn `larql run` with a V3 container, `--engine standard` selects\n`CanonicalKvState`, `row` selects the interpreter's row provider,\n`--continuation window/v1` selects `WindowKvState`, and `no-cache` selects\nexact history replay in `larql-inference`. Approximate V2 engines are still\nrefused. [Details](../../docs/vindex3/runtime-followups.md)."
+   "text": "**Class: CURRENT.** [Stack architecture](../../docs/architecture-stack.md) ·\n[manifest-derived dependencies and features](../../docs/generated/workspace-facts.md).\n\nContinuation-state implementations and engine selection. This crate contains\nboth the `KvEngine` family used with model weights/V2 execution and the\nVINDEX3 providers `CanonicalKvState` (`canonical/v1`), `WindowKvState`\n(`window/v1`, which holds only the rows the plan's attention horizon still\nneeds — CONTINUATION-WINDOW-1) and `CodecKvState` (`codec/v1`, the same\nrange held TurboQuant-compressed at 3 or 4 bits and decoded one layer at a\ntime — CONTINUATION-CODEC-1; **approximate**, never bit-identical). They are\ndifferent integration surfaces.\n\nOn `larql run` with a V3 container, `--engine standard` selects\n`CanonicalKvState`, `row` selects the interpreter's row provider,\n`--continuation window/v1` selects `WindowKvState`,\n`--continuation codec/v1 --continuation-option bits=4` selects `CodecKvState`\n(the width must be named), and `no-cache` selects\nexact history replay in `larql-inference`. Approximate V2 engines are still\nrefused. [Details](../../docs/vindex3/runtime-followups.md)."
   },
   {
    "id": "larql-kv/README.md#2",
@@ -522,7 +613,7 @@
    "source": "current plugin contract",
    "doc": "vindex3/plugins.md",
    "heading": "What loading guarantees, and what it does not",
-   "text": "Rust has no stable ABI, so a plugin and the `larql` binary exchange Rust\ntrait objects only when both were compiled **by the same compiler from the\nsame `larql-vindex` commit**. Every plugin exports a C-ABI stamp,\n\n```text\nlarql-plugin/2 larql-vindex/<version> (<rustc version>) commit <sha>\n```\n\nand the host compares it with its own before calling anything Rust-typed. A\nmismatch, or either side built from an unknown commit, is refused with both\nstamps in the message. Uncommitted edits to the same commit are not detected:\nbuild the plugin and the host from one checkout.\n\n- Libraries are opened `RTLD_LOCAL` and never unloaded; registrations hold\n  their vtables and `&'static` labels for the life of the process.\n- A plugin statically links its own copy of `larql-vindex`. Process-wide\n  state inside it (a `OnceLock` registry, a ledger) is the plugin's copy, not\n  the host's, so a plugin reports through the values it returns, not globals.\n- A registered codec label or lowering identity that clashes with a shipped\n  one, or with another plugin's, is refused as a duplicate, never a\n  replacement.\n- Loading is implemented for Unix `dlopen`; elsewhere `--plugin` refuses by\n  name."
+   "text": "Rust has no stable ABI, so a plugin and the `larql` binary exchange Rust\ntrait objects only when both were compiled **by the same compiler from the\nsame `larql-vindex` commit**. Every plugin exports a C-ABI stamp,\n\n```text\nlarql-plugin/5 larql-vindex/<version> (<rustc version>) commit <sha>\n```\n\nand the host compares it with its own before calling anything Rust-typed. A\nmismatch, or either side built from an unknown commit, is refused with both\nstamps in the message. Uncommitted edits to the same commit are not detected:\nbuild the plugin and the host from one checkout.\n\n- Libraries are opened `RTLD_LOCAL` and never unloaded; registrations hold\n  their vtables and `&'static` labels for the life of the process.\n- A plugin statically links its own copy of `larql-vindex`. Process-wide\n  state inside it (a `OnceLock` registry, a ledger) is the plugin's copy, not\n  the host's, so a plugin reports through the values it returns, not globals.\n- A registered codec label or lowering identity that clashes with a shipped\n  one, or with another plugin's, is refused as a duplicate, never a\n  replacement.\n- Loading is implemented for Unix `dlopen`; elsewhere `--plugin` refuses by\n  name."
   },
   {
    "id": "vindex3/plugins.md#3",
@@ -875,6 +966,13 @@
    "text": "V3-OBS-1 is complete only when P1, P2, P3 and P4 PASS and P5 is MEASURED. Any semantic\nfailure leaves the rung incomplete. Completion unlocks V3-OBS-2 (stats and projection\nevent schema, the Observatory's actual input), then stream, record, replay and compare."
   },
   {
+   "id": "v3-obs-1-carrier-observation.md#36",
+   "source": "the dated carrier-observation evidence record",
+   "doc": "v3-obs-1-carrier-observation.md",
+   "heading": "2026-09-26 successor: the owed quiet-window P5 re-run",
+   "text": "The quiet-window re-run owed above was measured under RESIDUAL-BUS-1\n([`residual-bus-1.md`](residual-bus-1.md) §3). It used Granite 4.2 3B `.s6`,\nthe Production backend, the same harness (`carrier_write_real.rs`), and 15\ninterleaved pairs after a full quiet minute.\n\nThe stats observer costs **+1.79 ms/token median** (57.14 → 58.93 ms, ratio\n1.031). The mean is +1.62 ms and the minimum +1.53 ms: the three estimators\nagree within 0.3 ms. P1, P2, P3 and batch/decode passed in the same run. This\nsupersedes the +0.15 ms median above as the quotable figure. The original\ntable is retained."
+  },
+  {
    "id": "adr/0027-vindex3-single-container-shape.md#1",
    "source": "the single-container decision (execution pending)",
    "doc": "adr/0027-vindex3-single-container-shape.md",
@@ -1019,185 +1117,206 @@
    "source": "the living spec",
    "doc": "vindex3-format.md",
    "heading": "3.1 Position policy",
-   "text": "`PositionPolicy = Rope { theta } | None`. Absence of positional rotation\nis an intentional per-layer execution property, not a parameter value.\nThe HF `layer_rope_theta` spelling uses `0.0` as a NoPE sentinel; that\nsentinel is interpreted at **exactly one boundary**\n(`PositionPolicy::from_declared_theta`) and nowhere else. No zero theta\nmay circulate internally — `1/0^(i/d)` is degenerate, and a resolver\nstoring `0.0` where it means \"none\" has re-invented the magic value the\ntype exists to remove.\n\n---"
+   "text": "`PositionPolicy` is the per-layer rotary policy (`Rope`, `Linear`,\n`Llama3`, `Yarn`, `PartialRope`, `MRope`, `Relative`, `None` — see\n`larql_models::config::position`). Absence of positional rotation\nis an intentional per-layer execution property, not a parameter value.\nThe HF `layer_rope_theta` spelling uses `0.0` as a NoPE sentinel; that\nsentinel is interpreted at **exactly one boundary**\n(`PositionPolicy::from_declared_theta`) and nowhere else. No zero theta\nmay circulate internally — `1/0^(i/d)` is degenerate, and a resolver\nstoring `0.0` where it means \"none\" has re-invented the magic value the\ntype exists to remove.\n\n**Input position encoding is a separate, component-level fact**\n(`InputPositionEncoding`, carried as `ExecutionSurface.head.input_position`).\nGPT-2's lineage adds a learned absolute table row `table[p]` to the token\nembedding at position `p` (`LearnedAbsolute { max_positions }`, the\n`wpe` table, `n_positions` rows) and rotates nothing: its layers resolve\nto `PositionPolicy::None`. The two are never folded together — they\nhappen at different sites. A family that has a learned table\n(`TensorKeys::position_embed_key`) and declares **no** rotary key\n(`ModelConfig::declares_rotary`) is graded `None` on every layer; before\nthis rule GPT-2 resolved to `Rope { theta: 10000 }` off the parser's\ndefault base. A declared rotary base is still read as rotary."
   },
   {
    "id": "vindex3-format.md#8",
+   "source": "the living spec",
+   "doc": "vindex3-format.md",
+   "heading": "3.2 Storage-layout normalisation",
+   "text": "Some checkpoints store projections in a layout the generic operations do\nnot read: `transformers.Conv1D` (GPT-2) stores weights `[in, out]`, and\nfused projections (GPT-2's `c_attn` = `q | k | v`) hold several logical\noperands in one tensor. A family declares this as a\n`SourceLayout` (`TensorKeys::source_layout`), and the inventory applies\nit once (`inventory::derive`): every input-major weight is listed at its\ncanonical `[out, in]` shape, every fused projection is listed as its\nparts (`self_attn.{q,k,v}_proj.{weight,bias}`), and each such tensor\nrecords a `TensorDerivation` (source tensor, optional axis slice,\noptional transpose). Registered buffers the family names (GPT-2's\n`attn.bias` causal mask, `attn.masked_bias`) are moved to\n`TensorInventory.excluded` with their reason and reported by the plan —\nnever dropped silently, and never unchecked: each declares what it holds\n(`BufferKind::CausalMask` / `MaskFill`), and its stored contents are held\nto the layer's declared span (`j <= i` full, `i - window < j <= i`\nsliding; a fill at or below `-1e3`) before any container is written and\nagain at G4 (`encode::masks`). A mask the declaration does not reproduce\nrefuses the encode. Everything downstream — roles, closure, encode,\nevery backend — sees canonical operands; no executor carries a\ntransposed or fused path. Inventory schema 6.\n\n---"
+  },
+  {
+   "id": "vindex3-format.md#9",
    "source": "the living spec",
    "doc": "vindex3-format.md",
    "heading": "4. G1/G2 — the representability plan",
    "text": "`larql vindex3 plan <artifact>…` → `SystemPlan`\n(`larql-vindex/src/format/vindex3/plan/`), `PLAN_SCHEMA` (see [generated facts](generated/current-facts.md)).\nArtifacts are checkpoint dirs, saved inventory JSONs and/or `hf://` specs,\ntreated as one model system. Exit is non-zero when the plan is\ninadmissible.\n\nSince schema 4 a plan names who judged it and what it judged. `planner`\ncarries the planner crate's package version and its *semantics version*\n(`PLANNER_SEMANTICS_VERSION`), which is bumped only when a rule change can\nflip a verdict — a CLI or layout fix never bumps it — so two verdicts are\ncomparable exactly when their semantics versions agree. Each artifact\ncarries its `source`: the argument as given and, for a repo, the\nimmutable commit the facts were read at (`revision`), or the revision\n*name* it fell back to when the hub named no commit (`unpinned_revision`).\nA persisted verdict cache requires an immutable source revision:\n`SystemPlan::cache_key` yields (commits, semantics version) only when every\nartifact carries a commit, and nothing for a local path or an unpinned\nrevision — such a verdict may be shown, marked unpinned, and is never\nstored as authority, because a revision name can point at different facts\ntomorrow. `SystemPlan::parse` refuses a plan of another schema by name\nrather than reading it as an unattributed verdict.\n\nFindings are typed twice:"
   },
   {
-   "id": "vindex3-format.md#9",
+   "id": "vindex3-format.md#10",
    "source": "the living spec",
    "doc": "vindex3-format.md",
    "heading": "4. G1/G2 — the representability plan (2)",
    "text": "- **category** — `representable` / `mismatched` / `unrepresented` /\n  `interface`;\n- **semantic class** — `execution_semantic` / `tensor_semantic` /\n  `interface_semantic` / `metadata_only` / `ignored_safe` / `unknown`.\n\nRules:\n\n- `consumed` is never trusted. Comparators re-read declared values from\n  the config facts and diff them against resolution (scalar topology,\n  uniform rope θ in parser-precedence order, per-layer\n  `layer_rope_theta` against per-layer policies, `layer_types`\n  interleave). Equal → representable; different → `mismatched`, blocking.\n- Unconsumed keys are graded by a semantic registry of *known HF field\n  names*. A name the registry has never seen grades `unknown` — and\n  blocks. Keep this painful; a \"probably harmless\" bucket is exactly how\n  silent semantic loss returns.\n- `ignored_safe` ships empty. Every future entry needs a per-entry\n  justification comment.\n- Tensor/topology/interface representability comes from the graph builder\n  (§5): placed objects are representable with their graph ids as proof;\n  `unplaced` groups and `unresolved_interfaces` are blocking findings.\n- The plan embeds the built graph — the proof object G3 consumes.\n- Verdict: `admissible ⇔ blocking == 0`.\n\nStanding tripwire: a clean dense model (Llama-shaped fixture) plans\n**admissible**. Its job is to stay that way; a regression that starts\nblocking clean dense models fails there first.\n\n---"
   },
   {
-   "id": "vindex3-format.md#10",
+   "id": "vindex3-format.md#11",
    "source": "the living spec",
    "doc": "vindex3-format.md",
    "heading": "5. G2 — the system graph",
    "text": "`larql-vindex/src/format/vindex3/graph/`, `GRAPH_SCHEMA` (see [generated facts](generated/current-facts.md)).\n\n```text\nSystemGraph\n├── components: [Component]        id, role, source_artifact,\n│                                  num_layers, hidden_size,\n│                                  attention: [AttentionLayerPolicy]?\n├── objects:    [LogicalObject]    id, component, kind,\n│                                  source_bindings: [SourceBinding],\n│                                  representations: [Representation]\n└── edges:      [HiddenStateEdge]  producer_component, producer_layers,\n                                   consumer_component, consumer_object,\n                                   block_size?\n```"
   },
   {
-   "id": "vindex3-format.md#11",
+   "id": "vindex3-format.md#12",
    "source": "the living spec",
    "doc": "vindex3-format.md",
    "heading": "5.1 Components",
    "text": "Roles are **evidence-derived**: an artifact declaring `target_layer_ids`\nis a `drafter`; a nested `*_config` component is `perception`; otherwise\n`primary_text`. Ids are conceptual (`target`, `vision`, `draft`), with\nnumeric suffixes on collision — never directory names. The source\nartifact is recorded for traceability, not identity.\n\n`AttentionLayerPolicy { span: sliding|full, window, position }` per layer\nis architectural liveness information: a KV planner reading it knows that\npositions beyond `window` on a sliding layer are *architecturally* dead\nbefore any semantic analysis runs. A component without per-layer\nresolution (perception towers today) carries no table — absent is honest,\nfabricated is not."
   },
   {
-   "id": "vindex3-format.md#12",
+   "id": "vindex3-format.md#13",
    "source": "the living spec",
    "doc": "vindex3-format.md",
    "heading": "5.2 Logical objects",
    "text": "Kinds (architectural vocabulary, not familial): `embedding`,\n`decoder_stack`, `final_norm`, `output_head`, `perception_tower`,\n`perception_adapter`, `feature_projector`.\n\nIdentity is conceptual — `{component}.{kind}` — and **physical names may\nbind objects but never define identity**. That is what later allows\n\n```text\ntarget.decoder_stack\n    ├── canonical BF16\n    ├── K-quant\n    ├── Metal-native packed\n    └── future derived representations\n```\n\nwithout unwinding a single id. `SourceBinding { artifact, tensor_prefix,\ntensors, bytes }` carries the physical trace; `Representation\n{ encoding, fidelity: canonical|approximate }` carries materialisations\n(encodings are *observed* from shard headers, never invented)."
   },
   {
-   "id": "vindex3-format.md#13",
+   "id": "vindex3-format.md#14",
    "source": "the living spec",
    "doc": "vindex3-format.md",
    "heading": "5.3 Placement rules (the builder)",
    "text": "- Groups are classified by a name-fragment vocabulary (first match wins,\n  specific before generic — a vision tower has `layers` segments too) and\n  merged into `(component, kind)` objects with multi-binding.\n- **The projector claim runs before name classification.** The consumer\n  side of a declared interface is identified by shape evidence — a 2-D\n  tensor of `len(taps)·hidden × hidden` (either orientation) — and claims\n  every group sharing its first path segment by *structural adjacency*.\n  Without this ordering, the projector's own norm\n  (`encoder.output_norm_enc`) name-classifies into `final_norm`.\n- The edge's producer must be **exactly one** other component deep enough\n  to own every declared tap. Zero candidates or two candidates → the\n  interface is unresolved, and blocks. Never guessed.\n- Everything unplaced returns as data (`unplaced`,\n  `unresolved_interfaces`); the planner converts it to blocking findings."
   },
   {
-   "id": "vindex3-format.md#14",
+   "id": "vindex3-format.md#15",
    "source": "the living spec",
    "doc": "vindex3-format.md",
    "heading": "5.4 The edge is not the tensor",
    "text": "A `HiddenStateEdge` describes **logical flow** of residual states across a\ncomponent boundary. The fusion projector implementing its consumer side is\na tensor object referenced by id. Both are representable; they are\ndistinct facts and are never merged.\n\n---"
   },
   {
-   "id": "vindex3-format.md#15",
+   "id": "vindex3-format.md#16",
    "source": "the living spec",
    "doc": "vindex3-format.md",
    "heading": "6. G3 — physical encoding (pinned design)",
    "text": "> Deliberately boring, deterministic, source-independent. No layout\n> optimisation: one logical object → one canonical representation → one\n> or more simple contiguous segments. Optimised layouts arrive at G8 as\n> *additional* representations over the same logical objects.\n\n```bash\nlarql vindex3 encode <artifact>… --output <container>/\n```\n\nEvery mainline V3 producer funnels into this pipeline: `larql vindex3\nencode` directly, and `larql extract --generation v3`, LQL\n`EXTRACT … FORMAT VINDEX3` and the factory generation pin through\n`encode_checkpoint`, which wraps it and adds the capability snapshot\n(`tokenizer.json`, `tokenizer_config.json`, `special_tokens_map.json`,\n`generation_config.json`, chat template) that keeps the container\nservable (see `docs/vindex-generation-policy.md`).\n\nThe encoder consumes **the built graph** (via the plan pipeline), never a\nprivate re-interpretation of the checkpoint, and refuses to encode an\ninadmissible plan. Two semantic authorities immediately after eliminating\nthem would be a regression."
   },
   {
-   "id": "vindex3-format.md#16",
+   "id": "vindex3-format.md#17",
    "source": "the living spec",
    "doc": "vindex3-format.md",
    "heading": "6.1 Container layout",
    "text": "```text\n<container>/\n├── index.json            sole root authority: format version,\n│                         system_graph ref, object/representation\n│                         directory (representation → segment files)\n├── system_graph.json     the SystemGraph, verbatim\n└── segments/\n    ├── target.decoder_stack.bin\n    ├── target.embedding.bin\n    ├── target.output_head.bin\n    ├── vision.perception_tower.bin\n    ├── vision.perception_adapter.bin\n    ├── draft.decoder_stack.bin\n    ├── draft.feature_projector.bin\n    └── …\n```"
   },
   {
-   "id": "vindex3-format.md#17",
+   "id": "vindex3-format.md#18",
    "source": "the living spec",
    "doc": "vindex3-format.md",
    "heading": "6.1 Container layout (2)",
-   "text": "- The graph references logical object ids and representation ids; the\n  index's directory maps representation → segment bytes. Graph edges\n  never reference safetensors names: **the HF checkpoint disappears as an\n  authority once encoded.**\n- Within a segment, tensors are addressed by a per-representation tensor\n  table (name relative to the binding prefix, dtype, shape, offset,\n  length), payloads concatenated in table order. Relative names are\n  structural (`0.self_attn.q_proj.weight`), not artifact-global.\n- Every canonical representation records a **source payload hash**\n  (SHA-256, computed while copying) and the encoded segment records its\n  own hash. These are G4's byte-equivalence inputs.\n- `Vindex3Index.system_graph` is optional in the schema: absence means\n  \"no graph recorded\", never \"single-component assumed\". A container with\n  no graph but a `moe_manifest` is the other physical shape — the\n  transitional bank-import layout the candidate spec names and ranks\n  (§5.4 there). Absence of `moe_manifest` is likewise not evidence a\n  model is dense: a graph-encoded routed MoE carries none."
+   "text": "- The graph references logical object ids and representation ids; the\n  index's directory maps representation → segment bytes. Graph edges\n  never reference safetensors names: **the HF checkpoint disappears as an\n  authority once encoded.**\n- Within a segment, tensors are addressed by a per-representation tensor\n  table (name relative to the binding prefix, dtype, shape, offset,\n  length), payloads concatenated in table order. Relative names are\n  structural (`0.self_attn.q_proj.weight`), not artifact-global.\n- Every canonical representation records a **source payload hash**\n  (SHA-256, computed while copying) and the encoded segment records its\n  own hash. These are G4's byte-equivalence inputs.\n- A tensor the inventory records as **derived** (§3.2) is materialised by\n  its recorded transform — slice, then transpose, a byte permutation\n  exact for every dtype — through one function\n  (`encode::source::stream_inventory_tensor`) shared by the encoder and\n  the source-side re-hash, so its source payload hash is the hash of the\n  derived bytes and the two sides cannot disagree about them. Because that\n  agreement only proves both ends ran one transform, G4 also audits every\n  derived tensor from the CONTAINER side (`verify_system::derived`): each\n  encoded element is the stored element the declared slice/transpose maps\n  it to, by the index arithmetic alone, and the parts derived from one\n  stored tensor tile its output axis exactly once.\n- `Vindex3Index.system_graph` is optional in the schema: absence means\n  \"no graph recorded\", never \"single-component assumed\". A container"
   },
   {
-   "id": "vindex3-format.md#18",
+   "id": "vindex3-format.md#19",
+   "source": "the living spec",
+   "doc": "vindex3-format.md",
+   "heading": "6.1 Container layout (3)",
+   "text": "with\n  no graph but a `moe_manifest` is the other physical shape — the\n  transitional bank-import layout the candidate spec names and ranks\n  (§5.4 there). Absence of `moe_manifest` is likewise not evidence a\n  model is dense: a graph-encoded routed MoE carries none."
+  },
+  {
+   "id": "vindex3-format.md#20",
    "source": "the living spec",
    "doc": "vindex3-format.md",
    "heading": "6.2 The G3 gate",
    "text": "After encoding, the validation path gets **no access to the source**:\n\n```bash\nlarql vindex3 inspect <container>/\n```\n\nmust reconstruct — solely from the container, with no transformers\nconfig, no HF filenames, no safetensors headers, no architecture\nregistry —\n\n```text\ncomponents: target (52 layers, 6656, 39 sliding / 13 full-NoPE)\n            vision (50 layers, 1536)\n            draft  (5 layers, taps [1,13,25,37,49], block 16)\nedge:       target.hidden[1,13,25,37,49] → draft.feature_projector\nobjects:    …with sizes, encodings and hashes\n```\n\n---"
   },
   {
-   "id": "vindex3-format.md#19",
+   "id": "vindex3-format.md#21",
    "source": "the living spec",
    "doc": "vindex3-format.md",
    "heading": "7. G4 — verification",
    "text": "```bash\nlarql vindex3 verify <artifact>… --container <container>/\n```\n\nImplemented in `format/vindex3/verify_system/`. Four explicit authorities,\ncompared structurally and semantically:\n\n| Authority | Source |\n|---|---|\n| **Declared** | what HF said (`config.json`, shard headers) |\n| **Resolved** | what LARQL interpreted (detection + policies) |\n| **Graph** | the logical system constructed at G2 |\n| **Encoded** | what the container actually contains |\n\nInvariant: `Declared ≡ Resolved ≡ Graph ≡ Encoded` for everything\nexecution-semantic. Example instance:\n\n```text\nDeclared  layer_rope_theta[3] = 0\nResolved  PositionPolicy::None\nGraph     target.attention[3].position = none\nEncoded   target.attention[3].position = none        PASS\n```\n\nTwo equivalence claims are kept **separate**, because each can fail while\nthe other holds:"
   },
   {
-   "id": "vindex3-format.md#20",
+   "id": "vindex3-format.md#22",
    "source": "the living spec",
    "doc": "vindex3-format.md",
    "heading": "7. G4 — verification (2)",
    "text": "- **semantic equivalence** — the four-authority structural comparison,\n  checked as three pairwise links (Declared ≡ Resolved via the plan's value\n  comparators; Resolved ≡ Graph by independent re-derivation, not a call\n  into the builder's own mapping; Graph ≡ Encoded element-by-element against\n  the persisted graph) so a failure names the two authorities that disagree;\n- **byte payload equivalence** — per representation, **both ends re-hashed\n  at verify time**: the source payload hash (recomputed from the checkpoint,\n  in segment order), the encoded payload-region hash (recomputed from the\n  container) and the hash the directory recorded must all agree. A drifted\n  checkpoint therefore fails differently (`source ≠ recorded`) from a\n  corrupted container (`encoded ≠ recorded`).\n\n\"Tensor count before == after\" is not verification and does not appear in\nthis format. The tensor *table* (name, dtype, shape, offset, length) is\ncompared entry by entry instead, because a dtype or shape relabel over\nidentical bytes is invisible to every hash in the container — the gate\nincludes a mutation test for exactly that case.\n\n---"
   },
   {
-   "id": "vindex3-format.md#21",
+   "id": "vindex3-format.md#23",
    "source": "the living spec",
    "doc": "vindex3-format.md",
    "heading": "8. G5 — execution contract (5a, 5b-1, 5b-2 A–C and 5b-3 implemented)",
    "text": "Execute the system **using only semantic information present in the\ncontainer**. The executor owns *generic operations* — embedding, norms,\nattention, RoPE/NoPE, sliding/full span, FFN activations, linear,\nperception transformer, projection, drafter verification. It must not\nown architecture:\n\n- no `if family == X` branches — span/window/position come from\n  `AttentionLayerPolicy`, scaling scalars from the persisted config\n  surface;\n- no layer-pattern arithmetic (`layer % 4 == 3`) — the interleave is\n  already unrolled into the per-layer table;\n- no hardcoded tap constants — the drafter discovers\n  `target.hidden[…] → draft.feature_projector` from the\n  `HiddenStateEdge`, block size included.\n\n**The deletion invariant.** Removing the original checkpoint,\n`config.json`, HF model type and architecture name must not change\nexecution. The runtime sees `container → system graph → operation plan →\ngeneric kernels`, nothing else."
   },
   {
-   "id": "vindex3-format.md#22",
+   "id": "vindex3-format.md#24",
    "source": "the living spec",
    "doc": "vindex3-format.md",
    "heading": "8.0 The execution surface (5a — implemented)",
    "text": "`Component` answers *what part of the system this is*; its\n`ExecutionSurface` (`graph/surface.rs`, graph schema v2) answers *what\nthe generic operations need to run it* — grouped by op (`attention`,\n`ffn`, `norm`, optional `head`), every value **fully resolved** at\nbuild/judgment time: an absent `hidden_act`, a shared post-norm epsilon\nand canonical 1/√d scaling are decided once, by the same detection\nsurface the serving path runs, and persisted. An executor reads; it\nnever defaults.\n\nThe **completeness contract** derives from the operations a component's\nobjects imply, never from what any architecture declares:\n\n```text\nDecoderStack / PerceptionTower object  →  attention + ffn + norm surface\nEmbedding / OutputHead object          →  head surface\n```\n\n> Pinned for Final (candidate spec §17.4): completeness moves from\n> kind-implied surfaces to the component's declared operation program —\n> object kinds keep identity and stop implying operation sets, so a\n> stack with no attention admits by declaring what it does have."
   },
   {
-   "id": "vindex3-format.md#23",
+   "id": "vindex3-format.md#25",
    "source": "the living spec",
    "doc": "vindex3-format.md",
    "heading": "8.0 The execution surface (5a — implemented) (2)",
    "text": "It is enforced twice: at plan time an incomplete surface is a blocking\nfinding (encode refuses — a missing `intermediate_size` is a schema\nrefusal, not a mid-forward-pass discovery), and on the container\n`larql vindex3 inspect --execution-complete` re-answers the question\nfrom the persisted graph alone. Perception surfaces are derived from the\nnested config reading plus **tensor evidence** (FFN gating from the\npresence of gate weights under the tower — whoever ships them), and a\nper-layer head-geometry variation is refused as a schema gap, never\naveraged away. G4 covers the surface automatically: link 2 re-derives it\nfrom today's source, link 3 compares it element-wise against the\npersisted graph.\n\nTwo facts were moved out of family defaults by the first real\nfour-norm stack (whose generic fallback claimed `post_norms = false`\nwhile shipping four norms per layer):"
   },
   {
-   "id": "vindex3-format.md#24",
+   "id": "vindex3-format.md#26",
    "source": "the living spec",
    "doc": "vindex3-format.md",
    "heading": "8.0 The execution surface (5a — implemented) (3)",
-   "text": "- **Norm placement is operand evidence** (`graph/roles.rs`): the norm\n  roles present across a stack's layers decide `PreOnly` vs `PrePost`;\n  a mixed estate refuses. When an execution-semantic structural fact can\n  be established from unambiguous operand topology, tensor evidence\n  outranks a family/default assumption. Count is not semantics —\n  placement is: under two norms, `post_attention_layernorm` *is* the\n  pre-FFN norm; under four it normalises the attention output.\n- **Attention output gating is a generic primitive**\n  (`AttentionSurface.output_gate` + `OperandRole::AttnOutputGate`), not\n  a family feature. Its judged semantics stay `None` until a model's\n  gate behaviour is actually judged — a stack shipping the operand\n  meanwhile fails operand closure with the primitive named."
+   "text": "- **Norm placement is operand evidence** (`graph/roles.rs`): the norm\n  roles present across a stack's layers decide `PreOnly` vs `PrePost`;\n  a mixed estate refuses. When an execution-semantic structural fact can\n  be established from unambiguous operand topology, tensor evidence\n  outranks a family/default assumption. Count is not semantics —\n  placement is: under two norms, `post_attention_layernorm` *is* the\n  pre-FFN norm; under four it normalises the attention output.\n- **Norm and FFN biases are declarations, held by closure.**\n  `NormSurface.bias` (LayerNorm's affine bias at every weighted norm\n  site, the final norm included) and `FfnSurface.bias` (the dense FFN's\n  up and down biases) are judged per family — no config key states\n  either — and closure requires the bias operands when they are `true`\n  and refuses any it finds otherwise. The op plan carries them as\n  `NormOp.bias`, `FfnOp.{up,down}_bias`; the reference and production\n  backends add them (the up bias before the activation), the device and\n  Metal-lowered backends refuse them by name.\n- **The block's form is a declaration.** GPT-1 norms the residual stream\n  itself after each add (`NormPlacement::PostResidual`) and ends without a\n  final norm (`NormSurface.final_site`); GPT-NeoX runs attention and the\n  FFN off the same entering residual (`NormPlacement::PreParallel`). OPT is\n  the ordinary block with a position table that starts two rows in\n  (`InputPositionEncoding::LearnedAbsolute.row_offset`), and BLOOM the\n  ordinary block with ALiBi (`PositionPolicy::Alibi`) and a norm with\n  operands on the toke"
   },
   {
-   "id": "vindex3-format.md#25",
+   "id": "vindex3-format.md#27",
+   "source": "the living spec",
+   "doc": "vindex3-format.md",
+   "heading": "8.0 The execution surface (5a — implemented) (4)",
+   "text": "n embedding (`EmbeddingNorm.affine`). GPT-J's\n  parallel branches share one norm (`NormPlacement::PreParallelShared`).\n  The first two are not visible in the tensors, which match GPT-2's. The reference\n  and production backends run both; the Metal-lowered backend, GGUF\n  export, head replay and dense-FFN reconciliation refuse them by name.\n- **Attention biases come in three declared forms**: all four\n  projections (`attention_bias`, GPT-OSS and GPT-2), Q/K/V only\n  (`qkv_bias`, Qwen2), and the output projection only (`output_bias`,\n  GPT-Neo). Each is a surface declaration closure holds the shipped\n  operands to; declaring two forms is a contradiction, never a choice.\n- **The learned input position table is its own object**\n  (`ObjectKind::PositionEmbedding`, GPT-2's `wpe`), bound as\n  `EmbeddingOp.position` and added after the embedding's scale and norm,\n  at each row's absolute position; a position past the table's rows\n  refuses. A table with no declaration, or a declaration with no table,\n  fails closure.\n- **Attention output gating is a generic primitive**\n  (`AttentionSurface.output_gate` + `OperandRole::AttnOutputGate`), not\n  a family feature. Its judged semantics stay `None` until a model's\n  gate behaviour is actually judged — a stack shipping the operand\n  meanwhile fails operand closure with the primitive named."
+  },
+  {
+   "id": "vindex3-format.md#28",
    "source": "the living spec",
    "doc": "vindex3-format.md",
    "heading": "8.1 The G5 gate — five proofs",
    "text": "1. **Text forward from graph semantics** — the target component executes\n   from the container, output-identical to the checkpoint-driven path.\n2. **Position/span behaviour exclusively from `AttentionLayerPolicy`** —\n   NoPE/global vs RoPE/sliding per layer is a table read; mutating one\n   row of the persisted table provably changes execution (the positive\n   control), and no other source of that fact exists to consult.\n3. **Perception from the component, not family wiring** — the vision\n   tower and adapter run because a `perception` component with its\n   objects is present, not because the runtime knows Glimmer has one.\n4. **Drafter capture exclusively from the `HiddenStateEdge`** — which\n   hidden states are tapped, and the block protocol, are edge reads;\n   editing the edge redirects the capture.\n5. **Lookup by logical object id only** — operand resolution goes\n   `object id → representation → segment`; no original HF tensor name\n   appears anywhere on the execution path (they were already stripped at\n   encode).\n\nWhen the five hold, an architecture is an **instance** the container\ndescribes, not an implementation the executor contains: an architecture\nis *supported* when its execution semantics can be expressed in the\nmodel-system IR — not when its name has been added to the runtime."
   },
   {
-   "id": "vindex3-format.md#26",
+   "id": "vindex3-format.md#29",
    "source": "the living spec",
    "doc": "vindex3-format.md",
    "heading": "8.2 Operand closure and the operation plan (5b-1 — implemented)",
    "text": "G4 proves *consistency* across the four authorities; it cannot prove\n*sufficiency* — all four can faithfully agree on an under-specified\nexecution model. The physical operand estate is the independent\nstructural witness that closes that hole:\n\n```text\nconsistency  (Declared ≡ Resolved ≡ Graph ≡ Encoded)\n+ operand closure  (every executable tensor ↔ a generic op)\n= execution sufficiency\n```\n\n`larql vindex3 ops <container> --component <id>` (`format/vindex3/opplan/`)\nemits the component's **generic operation program** solely from the\ncontainer — per-layer norm sites, attention geometry/scale/span/position\n(from the policy table, never an index pattern), FFN shape, embedding\nand head ops, every operand a logical-object id plus segment-relative\ntensor. The closure gate requires, before any plan exists:\n\n- every stack tensor classifies into an [`OperandRole`] — an\n  unclassified operand blocks;\n- every operand's op is declared by the surface — an operand implying an\n  absent op blocks **naming the required primitive** (before its gate\n  was judged, the real Glimmer target refused on exactly\n  `self_attn.gate_proj` × 52 layers: `required primitive: attention\n  output gate` — the discovery that forced the primitive into the IR);\n- every op the surface implies has its operands, with the stored shapes\n  the surface's geometry states;\n- per-layer accounting is total (`N/N operands accounted`) — counts or\n  family defaults are not sufficient."
   },
   {
-   "id": "vindex3-format.md#27",
+   "id": "vindex3-format.md#30",
    "source": "the living spec",
    "doc": "vindex3-format.md",
    "heading": "8.2 Operand closure and the operation plan (5b-1 — implemented) (2)",
    "text": "**Sealed on the real pair**: the target closes at 52 layers × 12/12\nwith zero defects once its gate semantics were judged from the upstream\nreference implementation (`sigmoid(gate_proj(attention_input))`\nmultiplied into the aggregated head output before `o_proj`), and the\nassistant closes at 5 × 11/11 (two-norm placement, per-head QK-norms,\ngated FFN). The NoPE interleave reads directly off the persisted table\n— layers 3, 7, … 51 emit `Full / position None` with no layer\narithmetic anywhere.\n\nTwo judged facts arrived with the gate, both preserved unfolded because\nstrict parity is next:\n\n- **Query and score scales are separate ops** — the declared\n  `qk_scale_factor` multiplies the normalised query before position\n  encoding; the canonical `head_dim^-0.5` is a score-time multiply.\n  Folding them is algebra-equivalent but not fp-equivalent, and moving a\n  multiply across RoPE/matmul is exactly the silent normalisation 5b-2\n  would otherwise surface as a parity mystery.\n- **Parameter-free QK normalisation** is a judged semantic no tensor\n  evidence can reveal: the reference normalises Q and K while the stack\n  ships no norm weights. It lives on the surface as\n  `parameter_free_qk_norm`, distinct from weighted QK-norm."
   },
   {
-   "id": "vindex3-format.md#28",
+   "id": "vindex3-format.md#31",
    "source": "the living spec",
    "doc": "vindex3-format.md",
    "heading": "8.3 The staged proof (Stages A–C implemented)",
    "text": "**5b-2 Stage A — implemented** (`opplan/exec/`): a reference executor\nthat consumes a `ComponentOpPlan` and nothing else — naive f32 loops\n(deliberately sharing no arithmetic with `larql-compute`), operands\nloaded only through the closure-verified\n`object → representation → segment` path, every judged enum matched\nexhaustively. Gate: on a dense F32 fixture, container-driven execution\nmatches the checkpoint-driven production forward **layer by layer**\n(observed reassociation-only margins ~7e-8 hidden / ~2.4e-7 logits,\nasserted at 100× the noise floor), with a corrupted-operand negative\ncontrol and a non-degeneracy check (independent arithmetic must not\nagree bit-for-bit). The judged Glimmer program shape — gate, weighted +\nparameter-free QK norm, four norms, hybrid span, both softcaps —\nexecutes finite end to end; its numerical reference is Stage B."
   },
   {
-   "id": "vindex3-format.md#29",
+   "id": "vindex3-format.md#32",
    "source": "the living spec",
    "doc": "vindex3-format.md",
    "heading": "8.3 The staged proof (Stages A–C implemented) (2)",
    "text": "**5b-2 Stage B — implemented.** The judged semantics against an\nindependent golden implementation (`exec/tests/golden.rs`): a\ndeliberately literal oracle sharing *nothing* with the execution stack —\nits own safetensors byte reader, plain hardcoded arithmetic, no plan, no\nsurface, no shared enums — over a miniature Glimmer anatomy with\ndeliberately awkward dimensions (hidden 12, 3q/1kv, head_dim 4, ffn 20,\nvocab 29, seq 5; layer 0 Sliding+RoPE+gated, layer 1 Full+NoPE+gated).\nExecutor matches at ~5e-8 on logits; the trace checkpoints every novel\nboundary (post-pf-norm Q, post-scale Q, post-position Q, gate sigmoid,\npre/post-gate attention) and self-checks its own semantics (NoPE is\nbit-identically a positional no-op; the gate strictly gates).\n\n**5b-2 Stage C — implemented.** The three causal controls\n(`exec/tests/controls.rs`), each mutating **only the persisted graph**:\n\n```text\nC1  query_scale 3.87 → 3.5   diverges from layer 0     scalar authority\nC2  layer 1 None → Rope      layer 0 identical,        layer-policy\n                             layer 1 diverges           authority\nC3  gate judgment removed    refuses, names primitive  op-semantic\n                                                        authority\n```\n\nA hidden default is precisely a fact whose mutation changes nothing;\nthese controls are the search for hidden defaults, and they found none.\nThe ladder's engineering contract, complete:"
   },
   {
-   "id": "vindex3-format.md#30",
+   "id": "vindex3-format.md#33",
    "source": "the living spec",
    "doc": "vindex3-format.md",
    "heading": "8.3 The staged proof (Stages A–C implemented) (3)",
    "text": "```text\nfour-authority consistency + operand closure   = execution sufficiency\nexecution sufficiency + independent parity     = execution correctness\nexecution correctness + causal mutation controls = semantic authority\n```\n\nClosure proves the program is complete; parity proves the program is\ncorrect; the controls prove the IR is in charge.\n\n**5b-3 — implemented** (surfaced as `larql vindex3 exec`, rung G5b-3c).\nParity (hidden-state and logit, not argmax) against the checkpoint-driven\nfixture path, and three positive controls proving three independent\nsemantic pathways drive computation — a container fact must not merely\nsurvive serialization:\n\n```text\nscalar execution fact      mutate persisted attention scale   → output changes\nlayer policy fact          mutate one layer's None → RoPE     → output changes\noperand/op semantic fact   mutate/remove judged gate semantics → diverge or refuse\n```\n\nThe third exists because of the gate discovery: the two pieces the\ngeneric fallback failed to capture (NoPE layers, attention gating) are\nexactly the two that make the strongest controls."
   },
   {
-   "id": "vindex3-format.md#31",
+   "id": "vindex3-format.md#34",
    "source": "the living spec",
    "doc": "vindex3-format.md",
    "heading": "8.3 The staged proof (Stages A–C implemented) (4)",
    "text": "Parity runs **layer by layer**, not final-logit-only: per layer\n`max_abs` / `mean_abs` / cosine on the hidden-state trace, then\nexact/near-exact logits per what the kernels actually promise. A\ndivergence at layer N localises immediately to norm ordering, QK\nnormalisation, scale placement, RoPE/NoPE, gate placement, residual or\nFFN ordering — and because `vindex3 ops` spells the generic program\nout, the debug object and the execution object are the same semantic\nrepresentation. The bar 5b-2 enforces: **the operation plan is not\ndocumentation of execution; it is execution.**\n\n**The compiler boundary.** Some execution semantics cannot be inferred\nfrom bytes — a gate's activation, a parameter-free QK normalisation\n(there are no weights to find), the exact application point of a scale.\nSome authority must tell the *compiler* what they mean, and that\nauthority is legitimately architecture-aware. The boundary is where\nfamily knowledge is allowed to live:\n\n```text\nSOURCE COMPILER / FRONT END          EXECUTION / BACK END\nHF model_type, upstream reference    VINDEX3 IR\n        ↓                                ↓\narchitecture-specific judgment OK    generic op plan\n        ↓                                ↓\ngeneric VINDEX3 IR                   generic kernels\n                                     — no family knowledge here\n```"
   },
   {
-   "id": "vindex3-format.md#32",
+   "id": "vindex3-format.md#35",
    "source": "the living spec",
    "doc": "vindex3-format.md",
    "heading": "8.3 The staged proof (Stages A–C implemented) (5)",
    "text": "A `muse_glimmer` source decoder is fine; `if family == muse_glimmer`\nafter the vindex is produced is the violation. VINDEX3 permits\n**architecture-aware ingestion** and produces an\n**architecture-independent executable IR** — like language front ends\ncompiling to one IR for one backend, it does not need every upstream\ncheckpoint to be self-describing; it needs to *compile their semantics\naway*.\n\n**The naming-convention trap.** Dispatching on object-id *strings*\n(`if object_id.contains(\"perception_tower\")`) technically avoids a\nfamily branch but is the same defect laundered through a name: the\nconvention becomes an undeclared schema. Object ids identify; they never\nencode execution rules. Dispatch reads typed semantics only —\n`ObjectKind`, `ComponentRole`, `AttentionLayerPolicy`, `HiddenStateEdge`\nfields — so a renamed id changes nothing and a new architecture whose\ngraph carries the same kinds executes with zero runtime edits.\n\n---"
   },
   {
-   "id": "vindex3-format.md#33",
+   "id": "vindex3-format.md#36",
    "source": "the living spec",
    "doc": "vindex3-format.md",
    "heading": "9. Relationship to existing formats",
@@ -1320,490 +1439,567 @@
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "5.2 `index.json` — the envelope",
-   "text": "`index.json` is the **sole root authority**: there is no superblock, and a\nsecond root would create competing authorities. Its schema (the struct\n`Vindex3Index`) is normative:\n\n| Field | Type | Meaning |\n|---|---|---|\n| `version` | u32 | container schema — the generation discriminator (§12): V3 spans **3–4**; fresh writes stamp 4 |\n| `model`, `family` | string | identity |\n| `hidden_size`, `num_layers` | u32 | headline geometry of the primary component |\n| `system_graph` | string? | relative path of the SystemGraph (`system_graph.json`) — present on graph containers |\n| `moe_manifest` | string? | relative path of the MoE programme manifest — present on bank containers |\n| `representations` | map | representation id → entry (encoding, fidelity, segment refs, hashes) |\n| `segments` | map | segment file → declared schema/version |\n| `profiles` | array | execution profiles (§9) — **inline in the index**, not a directory |\n| `variants` | catalogue | representation-variant catalogue (§9.1) |\n| `authority` | enum | `canonical` \\| `derived` — whether this container is the source-of-truth encode or was compiled/derived from another (§20) |\n| `precision_map` | object? | the derived per-region precision map, when compiled |\n| `derived_from_model` | string? | provenance link for derived containers |\n\nReaders MUST treat `system_graph` and `moe_manifest` as independent\noptions. **Absence of `moe_manifest` is not evidence the model is dense**\n— a graph-encoded routed MoE (gpt-oss-20b) carries `moe_manifest: null`;\nread `representations` to learn what a container holds."
+   "text": "`index.json` is the **sole root authority**: there is no superblock, and a\nsecond root would create competing authorities. Its schema (the struct\n`Vindex3Index`) is normative:"
   },
   {
    "id": "vindex3-format-spec.md#18",
+   "source": "the ABI",
+   "doc": "vindex3-format-spec.md",
+   "heading": "5.2 `index.json` — the envelope (2)",
+   "text": "| Field | Type | Meaning |\n|---|---|---|\n| `version` | u32 | container schema — the generation discriminator (§12): V3 spans **3–4**; fresh writes stamp 4 |\n| `model`, `family` | string | identity |\n| `hidden_size`, `num_layers` | u32 | headline geometry of the primary component |\n| `system_graph` | string? | relative path of the SystemGraph (`system_graph.json`) — present on graph containers |\n| `system_graph_sha256` | string? | SHA-256 of the graph file's bytes as written, lowercase hex. Integrity metadata: it changes nothing a model computes, so it needs no new `version`. A writer that writes an index for a graph container MUST record it, with two exceptions that carry what their source says: `compact`, which copies the index byte for byte, and a weight edit, whose index may differ from its base only in the edited weights' digests and the ledger pointer. A reader that knows the field MUST refuse a graph that hashes to anything else, and MUST report a graph without a digest as not covered. Releases up to 0.5.0 ignore the field, so a container they accept has not been checked this way. Their `represent` rewrites the graph and keeps the old digest, so a reader that checks it refuses the result: repeat the step with a current release |\n| `moe_manifest` | string? | relative path of the MoE programme manifest — present on bank containers |\n| `representations` | map | representation id → entry (encoding, fidelity, segment refs, hashes) |\n| `segments` | map | segment file → declared schema/version |\n| `profiles` | array | execution profiles (§9) — **inline in the index**, not a"
+  },
+  {
+   "id": "vindex3-format-spec.md#19",
+   "source": "the ABI",
+   "doc": "vindex3-format-spec.md",
+   "heading": "5.2 `index.json` — the envelope (3)",
+   "text": "directory |\n| `variants` | catalogue | representation-variant catalogue (§9.1) |\n| `authority` | enum | `canonical` \\| `derived` — whether this container is the source-of-truth encode or was compiled/derived from another (§20) |\n| `precision_map` | object? | the derived per-region precision map, when compiled |\n| `derived_from_model` | string? | provenance link for derived containers |\n\nReaders MUST treat `system_graph` and `moe_manifest` as independent\noptions. **Absence of `moe_manifest` is not evidence the model is dense**\n— a graph-encoded routed MoE (gpt-oss-20b) carries `moe_manifest: null`;\nread `representations` to learn what a container holds."
+  },
+  {
+   "id": "vindex3-format-spec.md#20",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "5.3 The graph shape — canonical",
    "text": "Written by every mainline producer: `larql vindex3 encode`,\n`larql extract --generation v3`, LQL `EXTRACT … FORMAT VINDEX3`, the\nfactory pin — all one shared pipeline (`encode_checkpoint`).\n\n```text\n<container>/\n├── index.json            envelope (§5.2); system_graph set, moe_manifest null\n├── system_graph.json     the SystemGraph, verbatim\n├── segments/\n│   ├── target.decoder_stack.bin      one logical object → one canonical\n│   ├── target.embedding.bin          representation → one or more plain\n│   ├── target.output_head.bin        contiguous tensor-table segments\n│   └── …                             (perception/drafter objects likewise)\n├── tokenizer.json                    capability snapshot: tokenizer_config,\n└── …                                 special_tokens_map, generation_config,\n                                      chat_template — what keeps the\n                                      container servable, not executable\n```\n\nWithin a segment, tensors are addressed by a per-representation tensor\ntable (name relative to the binding prefix, dtype, shape, offset, length),\npayloads concatenated in table order. Every canonical representation\nrecords a source payload hash and the segment records its own hash — the\nverification inputs (§20). Segment framing:\n`[u64 LE header length][header JSON][payload bytes]`."
   },
   {
-   "id": "vindex3-format-spec.md#19",
+   "id": "vindex3-format-spec.md#21",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "5.4 The bank shape — transitional import",
    "text": "Written by exactly one production path — the expert-bank importer\n(`larql extract-index --expert-banks native --expert-banks-out DIR`) —\nand by the conformance fixtures:\n\n```text\n<container>/\n├── index.json            envelope (§5.2); moe_manifest set, system_graph null\n├── moe_manifest.json     model + MoE programme description (§8)\n└── <segment key>.lyrw    LYRW v2 bank files (§6)\n```\n\nThis shape predates the graph authority. It remains **valid input**: it\ncarries the same `index.json` schema, and `detect_generation` binds it as\nV3 like any other container. Its standing under the candidate:\n\n- **Readers MUST accept it.** A conforming reader opens both shapes and\n  reports which it found; the `vindex` reader (§18.3) does.\n- **Writers SHOULD NOT extend it.** New producer surfaces target the\n  graph shape; the bank writer exists for routed-bank import, kernel\n  bring-up and the LYRW conformance fixtures.\n- **The convergence rule (§5.6)** defines its future, and §21 gates\n  3.0 Final on executing that rule.\n\nDraft-2's five-directory layout (`control/`, `dense/`, `shared/`,\n`routed/`, `query/`, a `profiles/` directory, `weight_manifest.json`) was\nnever produced by any V3 writer and is withdrawn as a normative layout.\nThe five classes survive as classification vocabulary (§4); storage\nreferences in manifests and variant catalogues are container-relative\npaths with no mandated directory taxonomy."
   },
   {
-   "id": "vindex3-format-spec.md#20",
+   "id": "vindex3-format-spec.md#22",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "5.5 Discrimination and shape rules",
    "text": "- `index.json.version` is the **sole discriminator** — no filename\n  sniffing, no directory-shape heuristics. V3 spans schemas **3–4**\n  (§12); unknown schemas refuse by name.\n- A V3 container carries **at least one** of `system_graph` /\n  `moe_manifest`. Today's writers each set exactly one.\n- If both are present, **the graph is the semantic authority and the\n  manifest describes the routed programme the graph locates** — this is\n  the convergence configuration (§5.6), currently produced by no writer.\n  A reader MUST NOT treat the manifest as a rival root."
   },
   {
-   "id": "vindex3-format-spec.md#21",
+   "id": "vindex3-format-spec.md#23",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "5.6 The convergence rule",
    "text": "The two shapes are not two formats; they are one format observed\nmid-unification, and the direction is fixed:\n\n> **The graph/logical representation is the format; a bank layout is an\n> encoding of a representation.** LYRW v2 becomes one segment codec that\n> a representation of a routed-FFN logical object may use — its region\n> roles (`gate/up/down/bias/scales/latents`) are operand-level structure\n> *inside* an FFN object, never a substitute for logical objects. The\n> MoE programme manifest describes the routed programme; under\n> convergence the graph locates it.\n\nHonestly recorded: today no graph-shape representation emits `.lyrw`\nsegments and no bank container carries a graph — the two writers are\ndisjoint. Executing this rule (or retiring the bank writer in favour of\ngraph-native LYRW representations) is a named gate for 3.0 Final (§21),\nnot an assumption the candidate makes.\n\n**Decided 2026-09-26** ([ADR-0027](../../../docs/adr/0027-vindex3-single-container-shape.md)):\nthe second branch. The graph container is the sole normative 3.0 shape, and\nthe bank shape is legacy input that a conforming reader recognises and\neither opens or refuses by name. This section and §5.4–§5.5 are rewritten\nat the required/optional freeze (§21 gate 2)."
   },
   {
-   "id": "vindex3-format-spec.md#22",
+   "id": "vindex3-format-spec.md#24",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "5.7 Compatibility rules — what a conforming reader/writer must do",
-   "text": "For every datum, one of four fates — understood, ignored, refused,\npreserved — decided by these rules:\n\n| Encountering | A conforming implementation |\n|---|---|\n| unknown `index.json` schema (`version` ∉ its supported set) | MUST refuse by name, stating the version found and the versions supported — before reading any byte |\n| unknown fields inside a supported `index.json` schema | MUST ignore for interpretation (additive evolution within a schema number) and MUST NOT drop them when rewriting the index |\n| unknown LYRW role / format / packing / layout tags | MUST preserve at read time; refusal belongs at capability-check time (§6.5, §11): a browse-only reader must not choke on a `down` region in a codec it never touches |\n| unknown files in the container directory | MUST ignore for interpretation; maintenance operations (COMPACT, §20) MAY discard files nothing references — but only as named entries in their report, never silently. Registered capability files and every index-referenced segment are always carried |\n| a required operand absent for a requested operation | MUST refuse naming the operand, object, layer and segment — never best-effort execute (§11, §17) |\n| a cross-generation container (V2 directory to a V3 verb or vice versa) | MUST refuse naming both generations (§12.1) — no cross-loading, no silent conversion |\n\n---"
+   "text": "For every datum, one of four fates — understood, ignored, refused,\npreserved — decided by these rules:\n\n| Encountering | A conforming implementation |\n|---|---|\n| unknown `index.json` schema (`version` ∉ its supported set) | MUST refuse by name, stating the version found and the versions supported — before reading any byte |\n| unknown fields inside a supported `index.json` schema | MUST ignore for interpretation (additive evolution within a schema number) and MUST NOT drop them when rewriting the index |\n| unknown LYRW role / format / packing / layout tags | MUST preserve at read time; refusal belongs at capability-check time (§6.5, §11): a browse-only reader must not choke on a `down` region in a codec it never touches |\n| unknown files in the container directory | MUST ignore for interpretation; maintenance operations (COMPACT, §20) MAY discard files nothing references — but only as named entries in their report, never silently. Registered capability files and every index-referenced segment are always carried |\n| a required operand absent for a requested operation | MUST refuse naming the operand, object, layer and segment — never best-effort execute (§11, §17) |\n| a cross-generation container (V2 directory to a V3 verb or vice versa) | MUST refuse naming both generations (§12.1) — no cross-loading, no silent conversion |\n\n**The graph digest, by operation.** Writing a new computational artifact records\n`system_graph_sha256`. A constrained change to an existing one carries what its source\nsays, because a verifier compares the two."
   },
   {
-   "id": "vindex3-format-spec.md#23",
+   "id": "vindex3-format-spec.md#25",
+   "source": "the ABI",
+   "doc": "vindex3-format-spec.md",
+   "heading": "5.7 Compatibility rules — what a conforming reader/writer must do (2)",
+   "text": "| Operation | `system_graph_sha256` |\n|---|---|\n| encode a model; compile a representation | MUST be recorded |\n| weight edit of a container that has it | MUST be checked and kept |\n| weight edit of a container that lacks it | MUST stay absent, and the graph is reported as not covered |\n| compaction | the index is copied byte for byte, so whatever it says is kept |\n| an executable program container (index version 5) | MUST be present |\n| any digest that does not match the graph | MUST be refused, and never repaired or replaced |\n\nAdding a digest to an older container is not part of any of these. If it is ever offered, it\nis its own explicit operation.\n\n---"
+  },
+  {
+   "id": "vindex3-format-spec.md#26",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "6. LYRW v2 binary format",
    "text": "LYRW v2 is the **expert-bank segment codec**: the physical layout for\nrouted/shared/dense MoE banks, used by bank containers today and by\ngraph-container representations under convergence (§5.6). It preserves\nthe v1 magic and self-describing property, and generalises the fixed\nfour-integer offset table into banks, segments and entry-region tables."
   },
   {
-   "id": "vindex3-format-spec.md#24",
+   "id": "vindex3-format-spec.md#27",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "6.1 Header",
    "text": "```\n[header]\n  magic:            u32   0x4C595257 (\"LYRW\")\n  format_version:   u32   = 2\n  logical_layer:    u32\n  num_banks:        u16\n  num_segments:     u16   (segments described by THIS file's tables; ≥1)\n  flags:            u32   (bit 0: this file is one segment of a multi-segment layer)\n  reserved:         u32\n```\n\nAll integers little-endian. All region offsets are from the start of the\ncontaining segment file and 64-byte aligned."
   },
   {
-   "id": "vindex3-format-spec.md#25",
+   "id": "vindex3-format-spec.md#28",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "6.2 Bank descriptor (`num_banks ×`)",
    "text": "```\n  bank_id:              u16\n  bank_kind:            u16   0=dense, 1=routed, 2=shared\n  region_schema_count:  u16   number of schema records this bank owns in the\n                              schema table (§6.4) — without it a reader cannot\n                              tell where one bank's schemas end  [draft-2]\n  flags:                u16   bit 0-1: browse mode (00=none, 01=direct,\n                              10=strided) per §15.2; rest reserved  [draft-2]\n  num_entries:          u32   1 (dense) or expert count\n  input_dim:            u32\n  intermediate_dim:     u32\n  output_dim:           u32\n```\n\nBank descriptor is 24 bytes (4-byte aligned), not the 20 the draft-1 field list implied.\n\n`input_dim`/`output_dim` are the expert's own operand dims — for K3's latent bank these are 3584/3584, not the 7168 residual width. Dense v1-style layers map to one bank: `bank_kind=0, num_entries=1`.\n\n**The binary carries no programme identity.** LYRW describes storage only — banks, entries, region schemas, offsets, formats. The MoE manifest binds `bank_id → programme` (§8.4). Two authorities for the same fact (\"binary says programme 4, manifest says gpt-oss-expert-v1\") is a disagreement waiting to happen; the manifest is the single one, consistent with the layering: storage holds regions, the manifest gives them meaning."
   },
   {
-   "id": "vindex3-format-spec.md#26",
+   "id": "vindex3-format-spec.md#29",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "6.3 Segment descriptor (`num_segments ×`)",
    "text": "```\n  bank_id:          u16\n  segment_index:    u16\n  first_entry:      u32\n  entry_count:      u32\n```\n\nA single-file layer has one segment covering `[0, num_entries)`. Multi-segment layers repeat the header in every segment file with `flags` bit 0 set; `index.json` lists the segment files per logical layer so the loader never globs. **A segment file's entry table covers only that segment's entries** (`entry_count` rows, indexed from `first_entry`) — never the whole logical bank. [clarified in draft-2]"
   },
   {
-   "id": "vindex3-format-spec.md#27",
+   "id": "vindex3-format-spec.md#30",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "6.4 Region schemas and entry table",
    "text": "Expert banks are homogeneous: every entry in a bank shares the same region layout. The region schema is therefore declared **once per bank**, and each entry stores only offsets and lengths. (This is the simplification that dropping LYRW v1 binary compatibility buys — see §6.6.)\n\n```\n[bank region schemas]   region_schema_count × per bank:\n  schema_index:     u16\n  role:             u16   (§6.5)\n  format:           u16   quant enum — 0=f32 1=f16 2=bf16 3=q4_0 4=q4_k 5=q6_k\n                          6=q8_0 7=fp4_larql 8=mxfp4 9=nvfp4 10=mxfp8 ...\n  packing:          u16   0=row_major, 1=blocks_with_scales_inline,\n                          2=blocks_values / 3=blocks_scales\n  pair_id:          u16   links a blocks_values schema to its blocks_scales\n                          schema; 0xFFFF = unpaired\n  layout:           u16   region payload layout — 0=unspecified,\n                          1=contiguous_halves, 2=interleaved; unknown values\n                          preserved per §5.7. This u16 was draft-2's reserved\n                          pad; claiming it is the schema 3 → 4 bump (§12) —\n                          the record stays 20 bytes, which is exactly why the\n                          schema version had to move rather than the size\n  rows:             u32\n  cols:             u32\n\n[entry table]           entry_count × region_schema_count ×:\n  offset:           u64   (from start of containing segment file, 64-B aligned)\n  length:           u64\n```\n\nConsequences:"
   },
   {
-   "id": "vindex3-format-spec.md#28",
+   "id": "vindex3-format-spec.md#31",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "6.4 Region schemas and entry table (2)",
    "text": "- `gate_up_fused: mxfp4` + `down: q6_k` in one file, and GPT-OSS-style separate value/scale regions, without a new container.\n- Uniform expert geometry is explicit; parsing is O(schemas), not O(entries × regions).\n- Per-expert codec variation — which no grouped kernel supports — is **unrepresentable**, by construction rather than by convention.\n- `pair_id` makes values/scales pairing explicit; role tags alone are ambiguous once an entry carries more than one quantised tensor.\n- `layout` makes fused-region payload order (contiguous halves vs interleaved rows) a declared fact rather than a convention a kernel guesses.\n- Exceptional per-entry overrides are reserved behind a header flag bit, undefined in v2.0 — added only if a real model forces them."
   },
   {
-   "id": "vindex3-format-spec.md#29",
+   "id": "vindex3-format-spec.md#32",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "6.5 Region roles",
    "text": "Registered roles (extensible; new roles do not bump `format_version`):\n\n```\n0  gate\n1  up\n2  gate_up_fused\n3  down\n4  bias\n5  scales          (paired with a values region via packing=2/3)\n6  latent_in       (shared pre-projection, when bank-local storage is preferred)\n7  latent_out      (shared post-projection, likewise)\n8..255   reserved-registered\n256..    vendor/experimental\n```\n\nThe fast-path contract is unchanged from v1: known kernels may **require** exactly `gate_up_fused + down` (or `gate + up + down`) and parse them into the same structures the grouped kernels use today. Presence of other roles does not invalidate a file; absence of a role a programme requires makes the file un-executable for that programme (§11), not invalid.\n\n**Unknown role, format, packing and layout tags are preserved, not rejected, at read time.** Refusal belongs at capability-check time (§11): a browse-only reader must not choke on a `down` region encoded in a codec it never touches, and a future codec must not invalidate old readers' ability to serve the regions they do understand. The reader reports unknown tags; the capability check refuses the *operations* that need them. [clarified in draft-2]"
   },
   {
-   "id": "vindex3-format-spec.md#30",
+   "id": "vindex3-format-spec.md#33",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "6.6 Relationship to the v1 layer files — greenfield, deliberately",
    "text": "LYRW v2 owes **no binary compatibility** to the VINDEX2 `layers/*.weights` files. Those files are an internal detail of VINDEX2: they exist only inside VINDEX2 directories, are parsed only by the VINDEX2 loader path, and were never a public contract in their own right.\n\nConsequences:\n\n- **No synthesis adapter.** A LYRW v2 reader never opens a v1 layer file, and vice versa.\n- **No in-place upgrade** of multi-hundred-GB indexes. Migration is `checkpoint → VINDEX3 encode`, or an explicit importer — a standalone tool, not a loader feature.\n- **Design freedom.** The bank-level region-schema table (§6.4), explicit value/scale pairing, and segment descriptors are clean-sheet choices. The `LYRW` magic and `format_version=2` are retained purely as self-description and forensics — a v1 reader encountering a v2 file fails fast on the version field with a precise \"requires VINDEX3 loader\" error, never a parse error.\n\nThe compatibility obligation that **does** bind is one level up: larql must support VINDEX2 and VINDEX3 side by side (§12.1).\n\n---"
   },
   {
-   "id": "vindex3-format-spec.md#31",
+   "id": "vindex3-format-spec.md#34",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "7. Segmentation",
    "text": "Motivating arithmetic (K3, exact Q6_K):\n\n```\nparams per expert        = 3 × 3584 × 3072            = 33,030,144\nparams per routed layer  = 33,030,144 × 896           = 29,595,009,024\nQ6_K bytes (210/256)     ≈ 24.28 GB  =  22.61 GiB\n```\n\nThat exceeds the published 20 GiB shard cap, so `one logical layer = one physical file` cannot hold for K3 exact Q6_K. **Segment width and group width are two different scales, decided by two different measurements** — conflating them turns a 2-file layer into a 14-file layer for no read-path benefit:\n\n| Scale | Optimises | Typical size |\n| ----- | --------- | ------------ |\n| **Segment file** | file count, mmap management, shard distribution, the 20 GiB cap | as large as the cap allows — for K3 exact Q6_K, **2 segments of 448 experts** (~11.3 GiB each), not 14 of 64 |\n| **Group extent** (inside a segment) | SSD reads, prefetch units, grouped-kernel dispatch | 8/16/32 experts (E2/E3) |\n\nA K3 routed layer therefore becomes:\n\n```\nrouted/layer_037.seg00.weights   experts   0–447\n  ├── group extent  0: experts   0– 15\n  ├── group extent  1: experts  16– 31\n  └── ... (28 extents of 16)\nrouted/layer_037.seg01.weights   experts 448–895\n```\n\nAt ~92 MoE layers this is ~184 routed segment files, not ~1,288.\n\nRules:"
   },
   {
-   "id": "vindex3-format-spec.md#32",
+   "id": "vindex3-format-spec.md#35",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "7. Segmentation (2)",
    "text": "- Segment boundaries **must** fall on group-extent boundaries; group width **must** divide segment width.\n- Both widths are extraction-time storage parameters chosen by measurement (E2 sweeps them independently), not semantic commitments. They may differ per model and per layer.\n- Physical expert order within a segment need not equal logical order — the entry table is the indirection. Permuted layouts are legal but must not be adopted without the E2/E6 evidence bar."
   },
   {
-   "id": "vindex3-format-spec.md#33",
+   "id": "vindex3-format-spec.md#36",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "7.1 Group extents",
    "text": "The unit of read alignment and prefetch is the **group extent** inside a segment, sized to the grouped kernel's natural dispatch width. One grouped dispatch ≈ one group extent ≈ one read unit; the extent boundary is what the payload layout aligns to, and the entry table makes extents addressable without a separate structure. Individual-expert files are prohibited at K3 scale (896 experts × ~92 MoE layers × several roles is an operational failure, not a design).\n\n---"
   },
   {
-   "id": "vindex3-format-spec.md#34",
+   "id": "vindex3-format-spec.md#37",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "8. The MoE programme manifest",
    "text": "`moe_manifest.json` describes how regions form an MoE computation. The physical index stores tensor regions; the manifest gives them meaning; the runtime selects an optimised kernel when it recognises the programme. It is the root-adjacent authority of the **bank shape** (§5.4); under convergence the system graph locates it (§5.6)."
   },
   {
-   "id": "vindex3-format-spec.md#35",
+   "id": "vindex3-format-spec.md#38",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "8.1 Per-layer shape",
    "text": "```json\n{\n  \"moe_layer\": {\n    \"layer\": 12,\n    \"input_space\": \"residual\",\n    \"router\": {\n      \"scores\": \"layers.12.router.weight\",\n      \"selection\": { \"kind\": \"top_k\", \"k\": 16 },\n      \"normalisation\": \"k3_quantile_balanced\"\n    },\n    \"transforms\": {\n      \"routed_input\":  \"layers.12.routed_expert_down_proj\",\n      \"routed_output\": \"layers.12.routed_expert_up_proj\"\n    },\n    \"routed_bank\": {\n      \"experts\": 896,\n      \"programme\": \"latent-moe-v1\",\n      \"storage\": \"routed/layer_012\",\n      \"expert_dims\": { \"input\": 3584, \"intermediate\": 3072, \"output\": 3584 }\n    },\n    \"shared_bank\": {\n      \"experts\": 2,\n      \"programme\": \"gated-mlp-v1\",\n      \"storage\": \"shared/layer_012\"\n    },\n    \"reduction\": \"gate_weighted_sum\",\n    \"routed_output_norm\": \"layers.12.routed_out_norm\",\n    \"combine\": \"residual_add\"\n  }\n}\n```\n\nFor a conventional MoE, `transforms` are null. For GPT-OSS, `routed_bank.programme = \"gpt-oss-expert-v1\"` and `shared_bank` is absent. For Inkling, shared and routed banks coexist in residual space. Per-layer variation (hybrid dense+MoE stacks, differing expert counts) is expressed by per-layer manifests, not global fields. `storage` values are container-relative path keys (§5.4), not a mandated directory taxonomy."
   },
   {
-   "id": "vindex3-format-spec.md#36",
+   "id": "vindex3-format-spec.md#39",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "8.2 What stays model-specific (adapter-owned)",
    "text": "Router scoring/normalisation details, shared-expert participation in normalisation, activation functions, expert residual semantics, clamps/biases/scales, fusion preferences, layer-specific expert counts. The manifest names these; the adapter implements them."
   },
   {
-   "id": "vindex3-format-spec.md#37",
+   "id": "vindex3-format-spec.md#40",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "8.3 Bounded programme vocabulary",
    "text": "The declarative vocabulary is inference-shaped and closed by design:\n\n```\nlinear · fused linear · activation · clamp · multiply · add · scale ·\nnormalise · route · gather · weighted reduction · residual merge ·\npre/post transform\n```\n\nNo general graph interpreter. Known arrangements compile to specialised kernels; a generic reference executor provides correctness for everything representable."
   },
   {
-   "id": "vindex3-format-spec.md#38",
+   "id": "vindex3-format-spec.md#41",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "8.4 Programme registry",
    "text": "```\nprogramme_id  0  gated-mlp-v1\n              1  gated-mlp-fused-fc1-v1\n              2  gpt-oss-expert-v1        (clamped gated MLP + residual term)\n              3  shared-routed-mlp-v1\n              4  latent-moe-v1            (K3 SiTU-GLU latent expert)\n```\n\nEach programme declares its **required region roles**. New programmes register an id, a version, required roles, and optional opaque model metadata — region storage is untouched.\n\nThe manifest is the **only** binding of `bank_id → programme_id`; LYRW files never carry programme identity (§6.2). Kernel capability entries (§10) reference programmes by registry id.\n\n---"
   },
   {
-   "id": "vindex3-format-spec.md#39",
+   "id": "vindex3-format-spec.md#42",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "9. Execution profiles and authority",
    "text": "A profile selects inference behaviour over one extracted container. Profiles never trigger reslicing — and they never trigger conversion (§9.1). Profiles live **inline in `index.json`** (§5.2); they are policy, not payload, and are individually replaceable without touching the immutable artifact checksum set.\n\n```json\n{\n  \"profile\": \"routed-mxfp4\",\n  \"base\": \"exact\",\n  \"select\": {\n    \"routed.gate_up\": \"native-mxfp4\",\n    \"routed.down\":    \"exact-q6k\"\n  },\n  \"placement\": { \"routed\": \"local\", \"dense\": \"local\" },\n  \"runtime_policy\": {\n    \"resident_experts\": \"routing-profile-2026-08-14.json\",\n    \"prefetch_group\": 32\n  }\n}\n```\n\nThe profile carries **no `authority` claim of its own** — authority is derived (§9.2)."
   },
   {
-   "id": "vindex3-format-spec.md#40",
+   "id": "vindex3-format-spec.md#43",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "9.1 Representation variants — profiles select bytes, they don't request formats",
    "text": "A profile saying `\"format\": \"mxfp4\"` cannot turn Q6_K bytes into MXFP4 bytes by declaration. Exactly one representation model is legal: **a region set may carry multiple physically present variants; a profile selects a present variant.**\n\n```json\n{\n  \"region_set\": \"layer.12.routed.gate_up\",\n  \"variants\": {\n    \"exact-q6k\":    { \"storage\": \"routed/layer_012.q6k\",    \"fidelity\": \"source-equivalent\" },\n    \"native-mxfp4\": { \"storage\": \"routed/layer_012.mxfp4\",  \"fidelity\": \"source-exact\" }\n  },\n  \"baseline\": \"exact-q6k\"\n}\n```\n\n- **Selecting an absent variant fails closed**, naming the region set, the requested variant and the variants actually present — before any byte is read.\n- **No runtime conversion, ever.** \"No hidden decode-time repacking\" (§10) holds by construction: the bytes executed are the bytes stored.\n- **Incremental packs.** New variants are added beside the baseline as independent, checksummed segment files — the multi-terabyte baseline is never rewritten.\n- **Single-copy, clarified.** The v1 principle forbids storing the *same* bytes twice; it does not forbid deliberate alternative encodings. The `baseline` variant is the canonical authority; additional variants are opt-in, per-component, and individually removable.\n\nOn the graph shape, the same model appears as multiple `Representation`\nentries on a logical object (`canonical BF16`, `Q6_K`, `NVFP4`, …), each\nwith recorded fidelity, produced by REPRESENT / `vindex represent`\n(§18.3) — selection semantics are identical: present variants only,\nfail-closed by name."
   },
   {
-   "id": "vindex3-format-spec.md#41",
+   "id": "vindex3-format-spec.md#44",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "9.2 Authority — graded, derived, never asserted",
    "text": "**Levels** (mandatory, fail-closed):\n\n| Level | Meaning |\n| ----- | ------- |\n| `source-exact` | Decoded values bit-identical to the source checkpoint, in the checkpoint's own encoding family (e.g. native MXFP4 regions of a native-MXFP4 model) |\n| `source-equivalent` | Different encoding whose decode reproduces the source values exactly (e.g. a lossless Q6_K container of native MXFP4 values) |\n| `numerically-approximate` | Same architecture, lossy representation (e.g. Q6_K quantised from BF16) |\n| `structurally-approximate` | Components omitted or replaced (reduced top-K, shared-only layers, compiled subexperts) — must list `omitted_components` / `replacement` |\n| `analysis-only` | Incapable of complete forward execution (router/browse slices) |\n\nAuthority is **derived, not declared**: every variant carries a region-level `fidelity` set at extraction time from provenance, and a profile's authority is the weakest fidelity across its active selections, further capped by programme traversal (§11) when required operands are absent. This closes the loophole where a lossy extraction becomes \"exact\" merely by being named the baseline. A profile cannot claim above its derived level; it may voluntarily claim below it.\n\nThe container-level `authority` field (§5.2) grades the container itself: `canonical` for a source encode, `derived` for a container COMPILE produced from effective (possibly mutated or re-encoded) state — reported apart from per-representation fidelity, so a derived container never presents as the source of truth."
   },
   {
-   "id": "vindex3-format-spec.md#42",
+   "id": "vindex3-format-spec.md#45",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "9.2 Authority — graded, derived, never asserted (2)",
    "text": "Standard profile names: `exact`, `native-lowbit`, `mixed-precision`, `attn-local-ffn-remote`, `partial-residency`, `reduced-top-k`, `shared-only`, `router-browse`, `compact-approximate`.\n\n**Runtime metadata, never format:** top-K/retention %, hot/warm/cold assignment, resident experts, per-layer popularity, adaptive cache size, prefetch ordering, exact-vs-approx selection, static per-layer precision choice."
   },
   {
-   "id": "vindex3-format-spec.md#43",
+   "id": "vindex3-format-spec.md#46",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "9.3 Omission semantics (\"dropping down\")",
    "text": "The manifest distinguishes the materially different meanings:\n\n| Mode | Authority | Notes |\n| ---- | --------- | ----- |\n| Client omission (FFN remote) | inherits selection (up to source-exact) | The whole routed branch moves; the K3 latent boundary makes whole-branch RPC ~14 KB/layer f16 vs ~100 KB for projection-split — never split gate/up local from down remote absent contrary measurement |\n| Analysis/router slice | analysis-only | Retains routers, gate vectors, metadata; no decode claim |\n| Cheaper down representation | numerically-approximate | The production interpretation of \"cheap down\" |\n| Down replaced by compact approximation | structurally-approximate | Must name `replacement` |\n| Routed branch skipped (shared-only) | structurally-approximate | Dropping an expert's `w2` alone yields **no** expert output — the honest mode is skipping the expert/branch, not a half-expert |"
   },
   {
-   "id": "vindex3-format-spec.md#44",
+   "id": "vindex3-format-spec.md#47",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "9.4 Residency — contract vs plan (pinned direction)",
    "text": "Residency is the third axis of the container model: semantic identity\nsays what an object *is* (§5.1), a representation says which bytes\nimplement it (§9.1), residency says where those bytes — and execution\nstate — live at this moment of execution. The vocabulary is not yet\nstandardised; the division of responsibility is fixed now, so the wrong\nkind of fact never enters the format:"
   },
   {
-   "id": "vindex3-format-spec.md#45",
+   "id": "vindex3-format-spec.md#48",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "9.4 Residency — contract vs plan (pinned direction) (2)",
    "text": "- **The residency contract is persisted facts** — model- and\n  representation-derived properties: access class (required-every-token\n  vs demand-driven/routed), zero-copy mmap capability, an encoding's\n  direct-execution capability, evictability, co-use grouping (the\n  segment/extent granularity of §7), and state lifetimes (§17.3). All\n  additive: under §5.7 an older reader ignores them.\n- **The residency plan is runtime-derived and never persisted in the\n  container** — which representation resides where, prefetch and\n  eviction decisions, device placement. A `device = GPU0`-shaped fact\n  in the format is a defect: placement ages with the machine, never\n  with the model.\n- **Residency never changes model meaning.** The same container means\n  the same thing mmap-cold on NVMe, resident in unified memory, or\n  split across devices; the plan changes efficiency, the graph changes\n  nothing. Artifact size, resident-set size and bytes-touched-per-token\n  are three independent quantities, and the container carries enough\n  semantics to describe each.\n- **Residency is measured, not assumed.** Routing locality in real MoEs\n  is poor enough that \"sparse\" does not imply \"small resident set\" —\n  the contract describes what is possible; the plan adapts to observed\n  traffic.\n\nBecause the contract vocabulary is additive, standardising it is 3.x\nwork under the compatibility rules, not a gate for Final (§21).\n\n---"
   },
   {
-   "id": "vindex3-format-spec.md#46",
+   "id": "vindex3-format-spec.md#49",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "10. Kernel capability registry",
    "text": "Kernels advertise what they can execute:\n\n```\nprogramme_id · region roles · formats per role · grouping widths ·\ninput layout · maturity\n```\n\nMaturity ladder, matching the serving-format ledger: **Representable → Reference → Grouped → Dispatched → Production.** The loader reports, per (programme, format, grouping) combination, which rung it sits on. Mixed per-region formats are either supported by a kernel or **explicitly refused** — never silently repacked at decode time.\n\n---"
   },
   {
-   "id": "vindex3-format-spec.md#47",
+   "id": "vindex3-format-spec.md#50",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "11. Capability checking",
    "text": "The loader does not hard-code \"down weights present\" tests. It traverses the layer's MoE programme (bank shape) or the component's operand closure (graph shape, §17) and reports which required operands are absent, then:\n\n- refuses execution profiles whose authority claim exceeds what the present operands support;\n- names the missing role, bank, layer and segment precisely (`VindexError::MissingRequiredRegion { layer, bank, role, .. }`);\n- distinguishes *representable-but-no-kernel* (falls back to reference executor, flagged) from *operand-absent* (hard refusal).\n\nProgramme-derived checks give the right per-architecture answers for free: routed removal on Inkling leaves shared experts contributing; on GPT-OSS it leaves no FFN contribution; on K3, a missing `routed_output` transform invalidates even completed expert computation.\n\n---"
   },
   {
-   "id": "vindex3-format-spec.md#48",
+   "id": "vindex3-format-spec.md#51",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "12. Versioning and coexistence",
    "text": "The version surfaces, precisely:\n\n| Contract | VINDEX2 value | VINDEX3 value |\n| -------- | -------- | -------- |\n| LYRW `format_version` | 1 (VINDEX2-internal) | **2** (self-description only; no cross-reading, §6.6) — trails the container generation by one, permanently |\n| `index.json` `version` | 2 | **3–4** — the container-generation discriminator; 4 is current (the `RegionLayout` claim of §6.4's former reserved u16 — wire size unchanged, which is precisely why the bump is needed) |\n| `vindex_spec_version` | 1 | **2** (programme manifest + profiles enter the validated public contract) |\n| MoE manifest schema | — | **1** |\n| SystemGraph schema | — | **6** (v6: presence means semantic presence — attention/FFN surfaces present iff the program runs them, explicit per-layer operator; v2 first added the execution surface) |\n\n**On the numbering.** The container generation *is named for* `index.json.version` — VINDEX2 writes `version: 2`, VINDEX3 currently writes `version: 4` within the 3-generation's schema span. The generation is a **schema span, not a single number**: additive-but-load-bearing changes (like `RegionLayout`) bump the schema within the generation; readers accept the span. The FP4 additive-extension precedent is retained: new region formats, roles and programme ids are enum additions, not schema bumps — a schema bump is reserved for a reinterpretation of existing bytes or fields."
   },
   {
-   "id": "vindex3-format-spec.md#49",
+   "id": "vindex3-format-spec.md#52",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "12.1 Dual-generation support in larql — the real compatibility contract",
    "text": "The binding obligation is not between the two on-disk formats (there is none — §6.6). It is that **one larql binary supports both vindex generations, indefinitely for reading and serving**:\n\n- **Detection.** `index.json.version` is the sole **schema** discriminator, and the loader maps supported schema revisions to their owning container generation. No filename sniffing, no directory-shape heuristics. A missing or unknown version fails naming the version found and the schema sets this binary supports.\n\n  The mapping is **many-to-one, not an identity**:\n\n  | `index.json.version` | generation | note |\n  | -------------------- | ---------- | ---- |\n  | 1 | VINDEX2 | legacy schema; absent fields load with defaults |\n  | 2 | VINDEX2 | what a fresh VINDEX2 extraction writes |\n  | 3 | VINDEX3 | pre-`RegionLayout` schema; still read |\n  | 4 | VINDEX3 | what a fresh VINDEX3 encode writes |"
   },
   {
-   "id": "vindex3-format-spec.md#50",
+   "id": "vindex3-format-spec.md#53",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "12.1 Dual-generation support in larql — the real compatibility contract (2)",
    "text": "A generation is *named* for the schema family it writes, not for the only schema it can read. Treating the version as a generation identifier rather than a generation floor refuses every legacy-schema index in existence — which E0 caught in practice, not in review. Unified dispatch routes schema 1 to the VINDEX2 loader; the VINDEX3 loader still refuses it by name.\n- **One entry point.** `Vindex::open(path)` returns the generation-appropriate handle behind a common trait; `larql run / serve / verify / slice / publish / pull` all accept either generation or refuse naming the generation. Generation-specific verbs error precisely on the wrong generation rather than silently no-op.\n- **No cross-loading, no silent conversion.** The VINDEX2 loader path is frozen-but-maintained: it never opens VINDEX3 directories, never gains VINDEX3 features, and VINDEX3 code never re-implements VINDEX2 parsing. Conversion is only ever an explicit importer or re-encode.\n- **Hub and distribution.** `larql publish` stamps the container generation into the hub artifact metadata; `larql pull` selects the reader from that stamp and refuses a generation the installed binary lacks — before downloading terabytes, not after.\n- **Wire protocols are generation-agnostic.** The expert-RPC and FFN-dispatch wire contracts carry activations and results, not container bytes; a grid may therefore mix generations. A shard's container generation is a local concern of that shard's loader.\n- **Support policy.** VINDEX2 remains fully supported for read/verify/serve. The default-extraction generation is governed by `docs"
   },
   {
-   "id": "vindex3-format-spec.md#51",
+   "id": "vindex3-format-spec.md#54",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "12.1 Dual-generation support in larql — the real compatibility contract (3)",
-   "text": "/vindex-generation-policy.md`: one named constant (`DEFAULT_EXTRACTION_GENERATION`), one pinned test, flipped in one commit (the M4 rung — M1–M3 are done). Explicit requests are never downgraded; a surface that cannot produce the requested generation refuses by name. After the flip, V2 becomes the explicitly-requested compatibility generation and receives no architectural expansion.\n\n---"
+   "text": "/vindex-generation-policy.md`: one named constant (`DEFAULT_EXTRACTION_GENERATION`), one pinned test, flipped in one commit (the M4 rung — done 2026-11-06). Explicit requests are never downgraded; a surface that cannot produce the requested generation refuses by name. After the flip, V2 becomes the explicitly-requested compatibility generation and receives no architectural expansion.\n\n---"
   },
   {
-   "id": "vindex3-format-spec.md#52",
+   "id": "vindex3-format-spec.md#55",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "12b. Graph completeness — the independent-backend test",
    "text": "**A SystemGraph is complete when an independent backend can be lowered\nfrom it without returning to source-family configuration.**\n\nThis is a sharper test than \"does the graph contain the fields we\nlisted\", and it was learned rather than designed. Building a GGUF\ntarget for llama.cpp in August 2026 found a defect no inference path\nhad exposed in months of use:\n\n> `max_position_embeddings` was classified in\n> `EXECUTION_SEMANTIC_KEYS` — the encoder had judged that it changes\n> what a forward pass computes — and `inventory::components` read it.\n> It was judged, read, held, and then dropped at the graph boundary.\n> `ExecutionSurface` had no slot for it.\n\nThe reason it survived so long is instructive. A family-specific loader\nnever noticed, because it could quietly *know* the answer: a Qwen\nloader reaches for a Qwen config, so a missing graph field costs\nnothing. An independent target cannot do that. llama.cpp asked the\nartifact \"how far does this programme run?\" and the artifact — which\nclaims to be self-describing, and whose deletion invariant says the\nsource checkpoint may be removed without changing execution — had no\nanswer.\n\n**This is the defect class the test exists to catch:** a fact the\nsystem knows is execution-semantic, captures during ingestion, and then\nhas nowhere to preserve. It is invisible to every consumer that shares\nthe ingestion path's family knowledge, and fatal to every consumer that\ndoes not."
   },
   {
-   "id": "vindex3-format-spec.md#53",
+   "id": "vindex3-format-spec.md#56",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "12b. Graph completeness — the independent-backend test (2)",
    "text": "So a lowering target is a conformance instrument, not merely a feature.\nEach new backend asks the same question in its own vocabulary, and any\nfield it cannot answer from the graph alone is either a lowering bug or\na graph that has not finished being honest. When the answer is the\nsecond, the fix is a semantic slot on the graph — recorded once at\nencode, by the adapter that already reads it — never a `--source` flag\nand never a family branch in the lowering.\n\nCorollary for target authors: **semantic concepts are inputs, target\nvocabulary is output.** A lowering reads `context_length`,\n`attention.num_q_heads`, `ffn.intermediate_size`; it writes\n`qwen35.context_length`. Architecture knowledge belongs on the target\nside. The moment a lowering needs to know it is looking at Qwen in\norder to find a fact, that fact is missing from the graph."
   },
   {
-   "id": "vindex3-format-spec.md#54",
+   "id": "vindex3-format-spec.md#57",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "13. Conformance envelope",
    "text": "The MoE bank machinery freezes only after the envelope fixtures pass the generic reference executor (fixtures defined in the experiments document):\n\n| Capability | Direct | GPT-OSS | IS-276B | KL-48B | K3 |\n| ---------- | :----: | :-----: | :-----: | :----: | :-: |\n| Variable expert count / top-K | ✓ | ✓ | ✓ | ✓ | ✓ |\n| Routed experts | ✓ | ✓ | ✓ | ✓ | ✓ |\n| Shared experts | – | – | ✓ (2) | ✓ (1) | ✓ |\n| Shared-sink router (shared experts scored) | – | – | ✓ | – | – |\n| Residual-space experts | ✓ | ✓ | ✓ | ✓ | – |\n| Latent-space experts | – | – | – | – | ✓ |\n| Hybrid dense+MoE stack | – | – | ✓ (mid-stack, idx 2) | ✓ (layer 0) | ✓* |\n| Non-softmax router (sigmoid + scaling) | – | – | ✓ (+ gate bias, norm_after_topk) | ✓ | – |\n| Custom expert programme | – | ✓ | – | – | ✓ |\n| Native low-bit regions | ✓ | MXFP4 | NVFP4/MXFP8 (real releases) | – (BF16) | MXFP4 |\n| Mixed per-role format | ✓ | ✓ | ✓ (release convention: routed low-bit, rest BF16) | ✓ | ✓ |\n| Fused/decomposed tensors | ✓ | ✓ | ✓ | ✓ | ✓ |\n| Grouped dispatch | ✓ | ✓ | ✓ | ✓ | ✓ |\n| Auxiliary optional components (MTP, towers) | – | – | ✓ | – | ✓ (multimodal) |\n| Single-segment routed layer | ✓ | ✓ | ✓ (~4.9 GiB/layer Q6_K) | ✓ (~1.4 GiB/layer Q6_K) | ✓ |\n| Segmented logical layer | – | – | – | – | ✓ |\n| Exceeds-RAM residency (partial/remote non-optional) | – | – | ✓ | – | ✓ |\n| WALK/DESCRIBE (residual-space browse) | ✓ | ✓ | ✓ | ✓ | – |\n| WALK via latent transform (§15.4) | – | – | – | – | ✓ |"
   },
   {
-   "id": "vindex3-format-spec.md#55",
+   "id": "vindex3-format-spec.md#58",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "13. Conformance envelope (2)",
    "text": "\\* K3's dense/MoE layer schedule is confirmed at adapter time; KL-48B's `first_k_dense_replace=1` is confirmed from the released config.\n\nReal-model progress against the planned order **Gemma MoE → GPT-OSS → Kimi-Linear-48B-A3B → Inkling-Small → K3**: Gemma-family (Muse-Glimmer) and GPT-OSS encode, verify and execute end to end; Kimi-Linear's KDA/MLA/MoE execution operators are implemented in the reference executor (§1.1) — the adapter dress rehearsal is underway, not upcoming; Inkling-Small remains open (its admission surfaced a silent-interleave defect class the plan gate now names); K3 is extracted **once**, last, into the frozen bank ABI. Fixture C is retained purely as the tiny deterministic conformance fixture.\n\n---"
   },
   {
-   "id": "vindex3-format-spec.md#56",
+   "id": "vindex3-format-spec.md#59",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "14. What the experiments must decide",
    "text": "Only these decisions genuinely belong in the on-disk bank ABI; everything else stays runtime policy:\n\n| Decision | Experiment | Why it matters |\n| -------- | ---------- | -------------- |\n| Region granularity (fused vs split roles) | E1, E4 | mmap count, rewriting, read amplification |\n| Expert-group / segment width | E2, E3 | couples SSD reads to grouped kernels; K3 20 GiB cap |\n| Fused vs decomposed FC1 storage | E1, E7, V2-1 | checkpoint import cost, mixed precision, **and gate-only browse reads** — the serving and query answers must be reconciled here, not assumed |\n| Per-region format tags | structural (E4 gates *promotion* only) | representation is justified by native values/scales, v1's existing mixed precision, and format-neutral banks; E4 decides only whether a mixed-format **profile** reaches Production |\n| Physical expert ordering | E2, E6 | possible locality gain vs model-specific assumption risk |\n| Profile/variant-selection mechanism | E5, V2-0 | avoids reslicing per deployment; selection-not-request semantics (§9.1) |\n| Capability/authority metadata | V2-0 | approximate slices must never present as exact |"
   },
   {
-   "id": "vindex3-format-spec.md#57",
+   "id": "vindex3-format-spec.md#60",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "14. What the experiments must decide (2)",
    "text": "Registered prior (falsifiable): one file-set per routed layer (two segments for K3 Q6_K), one entry per expert, down independently addressable, locality as runtime metadata, omission = skip-the-branch, remote = whole-routed-branch RPC. Per-region format tags are in the ABI **structurally** (not gated on E4); the registered prior is that no mixed-format *profile* reaches Production before real-K3-layer evidence (E4 stage 3). Gate/up fusion is **no longer a prior** — it is a per-index extraction choice decided by E1/E7 (§15.2).\n\n---"
   },
   {
-   "id": "vindex3-format-spec.md#58",
+   "id": "vindex3-format-spec.md#61",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "15. Query contract — the model IS the database",
    "text": "The LQL browse surface (WALK, DESCRIBE, SELECT, EXPLAIN WALK) is a first-class consumer of VINDEX3, with the same single-copy contract as v1: **no query index is stored beside the weights; the weights are the query index.** The format-native `vindex` reader (§18.3) is the second first-class consumer: inspect, describe, representations, diff, precision, verify — every answer derived from the artifact alone."
   },
   {
-   "id": "vindex3-format-spec.md#59",
+   "id": "vindex3-format-spec.md#62",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "15.1 What replaces `gate_vectors.bin`",
    "text": "There is no `gate_vectors.bin` in VINDEX3. The gate rows live where the split rule puts them — as `gate` (or the gate half of `gate_up_fused`) regions inside LYRW banks, or as the gate tensors of an FFN object's representation on the graph shape. Gate KNN mmaps the segment files and walks gate regions in place:\n\n- **f16/f32 regions:** zero-copy reinterpret, exactly the v1 fast path.\n- **Block-quantised regions (FP4/FP8/Q-K):** lazy per-feature dequantisation at walk time via the existing block codecs. The v1 caveat carries over verbatim: 4-bit gate KNN is noisy; inference compensates, isolated dot products do not.\n- Untouched `up`/`down` pages cost nothing under mmap, so browse over a full-fat index reads only gate bytes even when nothing was sliced.\n\nMoE browse semantics are unchanged from v1: gate KNN selects features **across all experts, no router needed** — a bank with `num_entries = E` contributes `E × intermediate_dim` walkable features per layer. Feature numbering stays v1-flattened (`layer:feature`, experts contiguous within the layer) so `feature_labels.json` keys survive migration untouched."
   },
   {
-   "id": "vindex3-format-spec.md#60",
+   "id": "vindex3-format-spec.md#63",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "15.2 The gate-addressability rule (resolves the fusion collision)",
    "text": "A browse-enabled index requires gate rows to be readable without decoding up. Two legal ways to satisfy that:\n\n1. **Decomposed storage** (`gate` + `up` regions): clean gate-only reads; the E1/V2-1 fused-vs-decomposed parity requirement already guarantees kernels accept it.\n2. **Fused storage with strided browse** (`gate_up_fused`): legal only when the packing permits striding into the gate half without decoding up rows (row-major f16 yes; interleaved quantised blocks generally no — the §6.4 `layout` tag declares which).\n\nThe choice is recorded per bank at extraction time (a `browse: none | direct | strided` tag in the bank descriptor's flags, §6.2). **Serving-only indexes may fuse freely.** A browse-enabled index defaults to decomposed unless E1/E7 shows the fused serving advantage exceeds its own promotion bar."
   },
   {
-   "id": "vindex3-format-spec.md#61",
+   "id": "vindex3-format-spec.md#64",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "15.3 Query metadata",
    "text": "`down_meta.bin` (DMET, unchanged), `feature_labels.json` and `relation_clusters.json` are **derived metadata, not weight copies** — single-copy is not violated. Two notes:\n\n- For latent MoE banks, `down_meta` is computed at extraction through the full output path — expert `w2` → `routed_output` transform → unembed — so its top-token claims describe residual-space effect, not raw latent columns.\n- Query metadata is optional per profile; its absence downgrades DESCRIBE/SELECT label richness, never WALK correctness."
   },
   {
-   "id": "vindex3-format-spec.md#62",
+   "id": "vindex3-format-spec.md#65",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "15.4 Browsing latent-space banks (the genuinely new problem)",
    "text": "K3's gate rows live in the 3584-dim latent space; WALK queries originate in residual space. The programme manifest already carries what browse needs: `routed_input` names the residual→latent transform. WALK against a latent bank projects the query vector through that transform **once per query**, then dot-products against latent gate rows unchanged. `EXPLAIN WALK` reports the space hop. Residual-space banks walk exactly as v1."
   },
   {
-   "id": "vindex3-format-spec.md#63",
+   "id": "vindex3-format-spec.md#66",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "15.5 Browse profiles and slices",
    "text": "- **Profile:** `browse` is a standard profile at authority `analysis-only` — requires gate regions (decodable), embeddings, tokenizer; query metadata and routers optional. Capability checking (§11) derives this; no filename tests.\n- **Slice:** a published browse slice is produced by copying **only gate regions** into gate-only LYRW files (absent roles are legal, §6.5) plus embeddings + query metadata. The v1 ~3 GB browse economics are preserved; the loader reports the slice as `analysis-only` automatically because the programme's required inference operands are missing."
   },
   {
-   "id": "vindex3-format-spec.md#64",
+   "id": "vindex3-format-spec.md#67",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "15.6 Extract-level mapping",
    "text": "| v1 extract level | VINDEX3 equivalent |\n| ---------------- | ------------- |\n| Browse | `browse` profile / gate-only slice (§15.5) |\n| Inference | `exact` profile over classes 1–5 |\n| All / COMPILE | full container — `COMPILE … INTO VINDEX` materialises effective state today (§20); `COMPILE INTO MODEL` (container → checkpoint export) is specified but **not yet implemented** on V3 |\n\n---"
   },
   {
-   "id": "vindex3-format-spec.md#65",
+   "id": "vindex3-format-spec.md#68",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "16. Success criteria — \"done\" is defined here, in advance",
    "text": "VINDEX3 is a successful successor when all seven hold. Each is bound to the gate or experiment that proves it, so the bar cannot drift after the fact:\n\n| # | Criterion | Proven by |\n| - | --------- | --------- |\n| 1 | An existing VINDEX2 model loads, verifies, serves and publishes through the dual-generation binary with zero behavioural regression | E0 (continuous, CI) |\n| 2 | Gemma and GPT-OSS run through the same LYRW2 bank machinery and the same production dispatch interface | V2-3, V2-4 rungs 1–2 |\n| 3 | Routed **and** shared banks are genuinely generic — proven on a shared-expert model or fixture, not asserted | Fixture C + **KL-48B (1 shared) and Inkling-Small (2 shared, sink router)** — real, V2-4 rungs 3–4 |\n| 4 | K3 is extracted once and served with no K3-specific physical layout — only a manifest and an adapter | V2-4 rung 4 |\n| 5 | A new representation or placement is introduced via variants, profiles and kernel capabilities, without rebuilding unrelated weights | §9.1 mechanism + V2-0 profile-resolution acceptance |\n| 6 | Unsupported or approximate configurations fail closed and report exactly why — operand, bank, role, layer, segment, variant | V2-0, §11 |\n| 7 | Onboarding the **next** conventional MoE requires an importer and a programme adapter — zero format changes, zero new region roles, zero kernel-interface changes | **E8 held-out architecture** |"
   },
   {
-   "id": "vindex3-format-spec.md#66",
+   "id": "vindex3-format-spec.md#69",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "16. Success criteria — \"done\" is defined here, in advance (2)",
    "text": "Criterion 7 deserves emphasis: the conformance fixtures cannot prove it, because the ABI was designed against them. Only a held-out architecture, onboarded after freeze under a no-format-changes rule, tests generalisation rather than fit. If E8 fails, the \"portable sparse-serving substrate\" claim is downgraded honestly, in this section.\n\nThe maturity ladder governs claims throughout: **Representable → Reference → Grouped → Dispatched → Production.** No criterion is met by a representable-only demonstration.\n\n---"
   },
   {
-   "id": "vindex3-format-spec.md#67",
+   "id": "vindex3-format-spec.md#70",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "17. Execution contract",
    "text": "Normative home: living spec §8 (`docs/vindex3-format.md`) and the runtime\ndocument. The format-level obligations, stated here because an\nindependent implementation must honour them:"
   },
   {
-   "id": "vindex3-format-spec.md#68",
+   "id": "vindex3-format-spec.md#71",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "17.1 The container binds as a program",
    "text": "A VINDEX3 binding is a closed, operand-verified **operation plan**\n(`ComponentOpPlan`) plus its operand bytes — never tensors to reassemble\ninto an engine's own architecture type. Binding requires **operand\nclosure**: every executable tensor classifies into a declared operand\nrole; every operand's operation is declared by the component's execution\nsurface; every operation's operands are present with the stored shapes\nthe surface states. An unclosed program **refuses to open**, naming the\ndefects — it is never best-effort executed.\n\n```text\nfour-authority consistency + operand closure     = execution sufficiency\nexecution sufficiency + independent parity       = execution correctness\nexecution correctness + causal mutation controls = semantic authority\n```"
   },
   {
-   "id": "vindex3-format-spec.md#69",
+   "id": "vindex3-format-spec.md#72",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "17.2 The deletion invariant and the compiler boundary",
    "text": "Removing the original checkpoint, `config.json`, HF model type and\narchitecture name must not change execution. The runtime sees\n`container → system graph → operation plan → generic kernels`, nothing\nelse — no family branches, no layer-pattern arithmetic, no hardcoded tap\nconstants, no dispatch on object-id strings. Architecture-aware judgment\nis legal only in the **source compiler** (front end), which compiles\nfamily semantics away into the generic IR; after the container exists,\nfamily knowledge is a contract violation.\n\nThe execution surface carries every judged semantic execution needs,\nfully resolved — including the facts no tensor evidence can reveal\n(parameter-free QK normalisation, query-scale vs score-scale application\npoints, attention output gating). Attention families — softmax,\nlinear/Gated-DeltaNet, KDA, MLA — are first-class surfaces, present only\nwhen the model uses them, never inferred from a model name."
   },
   {
-   "id": "vindex3-format-spec.md#70",
+   "id": "vindex3-format-spec.md#73",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "17.3 State",
    "text": "Continuation state crosses the runtime as a caller-side provider whose\ngeometry derives from the plan (`KvState`, per-layer row width and\nspan/window), never from architecture inference. Recurrent-state layers\n(linear attention, KDA) carry their state through the same\nplan-declared discipline. Sessions, batch prefill, resume and the\nserving stack are specified in the runtime document; their contract\npoint here is single: **state geometry is a container fact.**"
   },
   {
-   "id": "vindex3-format-spec.md#71",
+   "id": "vindex3-format-spec.md#74",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "17.4 Pinned generalisations — both lifts landed within schema 6",
    "text": "Two abstraction lifts were pinned for 3.0 Final, recorded here so the\nfreeze does not fossilise the one Transformer-shaped remnant of the\nexecution ontology. **Both are now implemented.**\n\n**Lift 1** (2026-08-30): SystemGraph schema 6 carries the one\nintentional reinterpretation — presence means semantic presence\n(`attention` and `ffn` surface groups present iff the component's\nprogram runs those operations, the per-layer `operator` explicit with\nno absent-means-softmax default), the layer census fails closed on an\nundeclared family, and operand closure runs at encode (an encoder may\nnot leave behind a container whose operands do not close; a failing\nclosure removes the output)."
   },
   {
-   "id": "vindex3-format-spec.md#72",
+   "id": "vindex3-format-spec.md#75",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "17.4 Pinned generalisations — both lifts landed within schema 6 (2)",
    "text": "**Lift 2** (2026-08-31): the remaining state-schema facts — KDA state\nprecision, MLA latent-KV geometry, the per-op norm-epsilon override\n(drill F5/F6) — landed as **additive fields within the v6 span**\n(optional, not reinterpretations of existing bytes), consistent with\n§12's numbering rule. The continuation schema now carries three region\nspecies rather than two: sequence-indexed KV rows, a **latent cache**\n(one operator-defined row per position — MLA's compressed latent plus\nits shared rope-K, never a K/V pair), and fixed-size recurrent buffers;\n`ExecutionSurface.mla.kv_a_norm_eps` carries the one judged semantic\nthe container previously could not (`kv_a_layernorm` runs at its\nclass default, not the layer's `rms_norm_eps`), and an operand set\ncarrying none is refused rather than lent the layer's value. A\nprecision no checkpoint declares is a recorded transcription of the\noperator's own reference, held in one place, never a planner's choice.\n\nThe migration is **graph-only**, and that is the lift's own witness:\nre-encoding Kimi-Linear-48B-A3B-Instruct under lift 2 left all five\nrepresentations' `payload_sha256` **byte-identical** to the schema-6\ncontainer while the missing semantic moved into the graph. Meaning was\ncorrected without touching a single physical representation — §5's\nseparation of logical identity from stored bytes, exercised at 92 GB."
   },
   {
-   "id": "vindex3-format-spec.md#73",
+   "id": "vindex3-format-spec.md#76",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "17.4 Pinned generalisations — both lifts landed within schema 6 (3)",
    "text": "- **The operation program replaces kind-implied completeness.** Today\n  the completeness contract derives required surfaces from object kinds\n  (a `DecoderStack` or `PerceptionTower` implies attention + ffn +\n  norm; an `Embedding` or `OutputHead` implies head). The lift: a\n  component carries an **ordered program of typed operations** —\n  attention, linear-attention, KDA, MLA, SSM/convolution, MoE, norm,\n  projection, gating, future kinds — and completeness means every\n  declared operation closes over its operands. Object kinds keep\n  identity; they stop implying operation sets. A pure-SSM decoder then\n  admits by declaring its program, not by resembling attention. The\n  implementation is already most of the way there — a binding *is* a\n  `ComponentOpPlan`, and the attention families are surfaces present\n  only when a model uses them — so the lift is normative, not\n  mechanical: stop deriving the program from the kind.\n- **ContinuationState replaces KV as the base state abstraction.**\n  *(Landed 2026-08-31.)* The plan declares a **state schema** — typed\n  regions with role (`kv | latent-kv | recurrent | convolution |\n  future`), geometry, lifetime and update semantics — and KV is one\n  region kind among them. Softmax attention declares KV rows; MLA\n  declares a latent cache, one compressed row per position; KDA\n  declares recurrent state *and* its three convolution windows;\n  conv-QKV attention declares KV rows and a convolution history on the\n  same layer; a stateless operation declares none. A consumer that can\n  hold only rows refuses a layer it cannot serve rather than"
   },
   {
-   "id": "vindex3-format-spec.md#74",
+   "id": "vindex3-format-spec.md#77",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "17.4 Pinned generalisations — both lifts landed within schema 6 (4)",
    "text": "allocating\n  half of one, and every reporting surface derives its account of\n  continuation from this same declaration — a summary that classified\n  layers itself reported a hybrid's seven growing latent caches as\n  constant-size recurrent state, which is the defect this rule exists\n  to prevent. §17.3's rule is unchanged and now fully general: state\n  geometry is a container fact.\n\n**Acceptance drill (paper, before freeze).** Four deliberately awkward\narchitectures must be describable using extension points, without\nchanging the meaning of any existing field:\n\n1. a pure SSM decoder — no attention anywhere;\n2. a KDA + MLA + softmax hybrid carrying three continuation-state\n   kinds — not hypothetical: this is Kimi-Linear-48B, already\n   executing (§1.1);\n3. an audio → perception → projector → text system with a drafter —\n   components and hidden-state edges under load;\n4. an unknown low-bit sparse-MoE representation with permuted\n   experts — §5.7 preservation under a codec nothing yet reads.\n\nA failure names the field whose meaning would have to change; that\nfield is exactly what Final must fix."
   },
   {
-   "id": "vindex3-format-spec.md#75",
+   "id": "vindex3-format-spec.md#78",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "17.4 Pinned generalisations — both lifts landed within schema 6 (5)",
    "text": "**The drill ran on 2026-08-30** —\n[`docs/vindex3-ontology-drill.md`](../../../docs/vindex3-ontology-drill.md)\nrecords the evidence and the sixteen findings. Summary: every schema gap\nfound lands inside these two lifts (mandatory-and-fabricated attention\nsurfaces, the fail-open census on undeclared families, the\ninexpressible KDA/MLA state, one judged fact the container cannot carry,\none silent serde default), plus two preservation defects against §5.7\nand two scope decisions to state explicitly. Cases 3 and 4 passed —\nthe component algebra holds as scoped, and the additive-evolution claim\nthat carried residency out of these gates is real. The ontology\nquestion itself did not flinch.\n\n**The schema-6 delta, defined once.** Both lifts land in a single\nintentional semantic break — `GRAPH_SCHEMA` 5 → 6, one re-encode of the\ncorpus — never as two migrations discovering each other halfway:"
   },
   {
-   "id": "vindex3-format-spec.md#76",
+   "id": "vindex3-format-spec.md#79",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "17.4 Pinned generalisations — both lifts landed within schema 6 (6)",
    "text": "```text\noperation-program-derived surfaces   completeness from the declared\n                                     program; object kinds imply nothing\nattention absent when absent         presence means semantic presence,\n                                     not successful serialization\nContinuationState declaration        per-operation state schema\nKDA state precision                  declared, never chosen by the executor\nMLA latent-KV geometry               declared, never invented\nper-op norm-epsilon override         the MLA kv_a_layernorm fact (F6)\nexplicit per-layer operator          no absent-means-softmax default (F7)\nfail-closed layer census             undeclared families block (F3)\nclosure at encode                    encoding is the proof boundary (F4)\n```\n\nThe schema-6 acceptance test is severe by design: an encoder may not\nemit a v6 graph unless declared operations ↔ required surfaces ↔\ncomplete semantic parameters ↔ required continuation-state schema ↔\nclosed operand estate all reconcile. The Final invariant this buys:\n\n> **The encoded operation programme is the completeness authority, and\n> an encoder may not emit a programme whose required semantics or\n> operands do not close.**"
   },
   {
-   "id": "vindex3-format-spec.md#77",
+   "id": "vindex3-format-spec.md#80",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "17.4 Pinned generalisations — both lifts landed within schema 6 (7)",
    "text": "Validation witnesses (real checkpoints, in order):\n`state-spaces/mamba2-780m` — 48 Mamba2 layers, `attn_layer_idx: []`,\nzero attention: the pure case that must encode with no attention surface\nanywhere — **passed live 2026-08-30** (the `AntonV/mamba2-780m-hf`\nconversion): the 19-blocking refusal fell to `0 blocking` for semantic\nreasons (a registered Mamba2 operator judgment consuming the SSM keys;\nthe five init-only `time_step_*`/`rescale_prenorm_residual` keys graded\ndeclaration-only), the container encoded with all 434 operands closing\nat encode, carries 48 `mamba2` operators with **no attention and no FFN\nsurface anywhere**, and opens through ordinary LQL with the source\ncheckpoint deleted — `STATS` reports `0 sliding / 0 full / 48\nrecurrent`, continuation as recurrent state only. **The generic executor\nlanded the same day and paritied**: teacher-forced against the banked\nfp32 reference on three prompt lengths (one crossing the SSD chunk\nboundary), all 430 scored positions agree within 7.6e-4 max-abs — ~3.6×\nthe reference's own step-vs-scan fp bound — with argmax exact at every\nposition and all three 32-token greedy trajectories reproduced\ntoken-for-token; ordinary `INFER … GENERATE` then reproduces the\nreference continuation word-for-word with the source checkpoint hidden; `state-spaces/mamba2attn-2.7b` — six attention layers at\ndeclared indices among Mamba2 blocks: the A/B proving surfaces exist\nonly where the declared program uses them, and that KV and SSM state\ncoexist per-operation; then `tiiuae/Falcon3-Mamba-7B-Instruct` as the\nproduct-scale witness. Kimi-Linear r"
   },
   {
-   "id": "vindex3-format-spec.md#78",
+   "id": "vindex3-format-spec.md#81",
+   "source": "the ABI",
+   "doc": "vindex3-format-spec.md",
+   "heading": "17.5 Additive within schema 6 — the GPT-2 lineage (2026-11)",
+   "text": "`GPT2LMHeadModel`'s and `GPTNeoForCausalLM`'s semantics land as\n**additive fields within the v6 span**, under §12's numbering rule — new\ninformation, no existing byte or field reinterpreted, so `GRAPH_SCHEMA`\nstays 6 and every container written before reads back unchanged:\n\n```text\nExecutionSurface.head.input_position   learned absolute table, per position\nExecutionSurface.norm.bias             LayerNorm bias at every norm site\nExecutionSurface.ffn.bias              dense-FFN up/down biases\nExecutionSurface.attention.output_bias the output projection alone biased\n                                       (GPT-Neo); contradicts attention_bias\n                                       and qkv_bias, refused by closure\nObjectKind::PositionEmbedding          the table's own object (`wpe`)\nOperandRole::{Pre,Post}{Attention,Ffn}NormBias, FfnUpBias, FfnDownBias\nop plan: EmbeddingOp.position, NormOp.bias, FfnOp.{up,down}_bias\n```"
+  },
+  {
+   "id": "vindex3-format-spec.md#82",
+   "source": "the ABI",
+   "doc": "vindex3-format-spec.md",
+   "heading": "17.5 Additive within schema 6 — the GPT-2 lineage (2026-11) (2)",
+   "text": "Each optional field is absent from the serialised form when it is not\ndeclared. Two facts move outside the graph: the inventory schema goes to\n6 (storage-layout derivations — a transposed tensor keeps its stored\nname at a new shape, so a reader ignoring the derivation would misread\nbytes), and the planner semantics version goes to 24 (GPT-2 verdicts\nflip) and then 25 (GPT-Neo's). GPT-Neo reuses every GPT-2 primitive\nunchanged and adds no executor path: its `global`/`local` interleave is\nthe existing full/sliding span (`attention_types` expanded into the\n`layer_types` vocabulary at the parse boundary), its unscaled scores are\n`score_scale = 1`, and its `nn.Linear` storage derives nothing. The per-layer position policy gains no variant: a learned\nabsolute table is an input fact, and GPT-2's layers are\n`PositionPolicy::None`."
+  },
+  {
+   "id": "vindex3-format-spec.md#83",
+   "source": "the ABI",
+   "doc": "vindex3-format-spec.md",
+   "heading": "17.6 Within schema 6 — the block's own form (2026-12)",
+   "text": "GPT-1 and GPT-NeoX ship tensors whose names and shapes fit GPT-2's block\nand run a different one. The block is therefore declared, never inferred:\n\n```text\nNormPlacement::PostResidual     x = norm(x + branch(x)), at both sites\nNormPlacement::PreParallel      h = x + attn(norm_a(x)) + ffn(norm_b(x))\nExecutionSurface.norm.final_site   absent: the stack ends without a norm\nop plan: LayerPlan.sublayer_order, LayerPlan.carrier_norms\n```\n\n`final_site` is serialised only when it is `absent`, so every container\nwritten before reads back unchanged. The two placements are new values of\nan existing enum: a reader that predates them fails to parse the graph\nand so refuses the container, which is the wanted outcome — read as a\npre-norm stack, either would run to a wrong answer. Both are defined on a\nsingle-stream residual, and closure refuses them on any other. Closure\nalso refuses a final norm shipped under a declared absence.\n\nA carrier norm replaces the residual stream after each write. An\nobserver's record keeps `after` as the sum the write produced and adds\n`normalised`, the value the next operation reads.\n\nThe inventory schema goes to 7: a derivation may split an axis in strides\n(`AxisSlice.blocks`), because GPT-NeoX interleaves Q, K and V inside each\nhead. The planner semantics version goes to 26."
+  },
+  {
+   "id": "vindex3-format-spec.md#84",
+   "source": "the ABI",
+   "doc": "vindex3-format-spec.md",
+   "heading": "17.7 Within schema 6 — position-table offset (2026-12)",
+   "text": "`InputPositionEncoding::LearnedAbsolute.row_offset` counts the leading rows\nof the table that no position reads (OPT: 2). The table holds\n`max_positions + row_offset` rows, and the field is serialised only when it\nis not zero. A reader that predates it expects `max_positions` rows and\nrefuses the longer table. The planner semantics version goes to 27."
+  },
+  {
+   "id": "vindex3-format-spec.md#85",
+   "source": "the ABI",
+   "doc": "vindex3-format-spec.md",
+   "heading": "17.8 Within schema 6 — ALiBi and an affine embedding norm (2026-12)",
+   "text": "BLOOM adds three things. `PositionPolicy::Alibi` says each head's scores lose\na fixed amount per position of distance; it has no parameter, because the\nslopes follow from the head count. `EmbeddingNorm.affine`, serialised only\nwhen true, says the norm between the token table and layer 0 has a weight and\na bias. The object kind `embedding_norm` holds those two tensors. A reader\nthat predates them does not know the policy or the object kind and fails to\nparse the graph."
+  },
+  {
+   "id": "vindex3-format-spec.md#86",
+   "source": "the ABI",
+   "doc": "vindex3-format-spec.md",
+   "heading": "17.9 Within schema 6 — GPT-J's rotary, shared norm and head bias (2026-12)",
+   "text": "`PositionPolicy::InterleavedRope { theta, rotary_dim }` rotates adjacent\npairs `(2i, 2i + 1)` of the first `rotary_dim` dimensions of each head, at\n`theta^(-2i / rotary_dim)`. `NormPlacement::PreParallelShared` is\n`PreParallel` with one norm that both branches read; the op plan's\n`pre_attention_norm` and `pre_ffn_norm` then name the same tensors.\n`HeadSurface.bias`, serialised only when true, says the output head object\nholds a `[vocab]` bias beside its weight. A reader that predates the first\ntwo fails to parse the graph; one that predates the third alone finds two\ntensors where it expects one and refuses."
+  },
+  {
+   "id": "vindex3-format-spec.md#87",
+   "source": "the ABI",
+   "doc": "vindex3-format-spec.md",
+   "heading": "17.10 Within schema 6 — a reinterpreted activation word (2026-12)",
+   "text": "`FfnSurface.legacy_activation_word`, serialised only when set, holds the\ncheckpoint's own `hidden_act` word when its family reads that word as another\nactivation. Gemma 1's `gelu` is the one case: the activation is `gelu_tanh`,\nas Google's implementation runs it, and the word says the config read\notherwise. Nothing executes the field, so a reader that predates it runs the\nsame model. The planner semantics version goes to 28."
+  },
+  {
+   "id": "vindex3-format-spec.md#88",
+   "source": "the ABI",
+   "doc": "vindex3-format-spec.md",
+   "heading": "17.11 Within schema 6 — a token width of its own (2026-12)",
+   "text": "`HeadSurface.projected_width`, serialised only when set, is the width of the\ntoken table and the output head when it is not the stack's (OPT-350M: 512\nagainst 1024). Two object kinds hold the projections it requires:\n`input_projection`, `[hidden, width]`, applied to a token row before its\nposition row, and `output_projection`, `[width, hidden]`, applied to the\nstack's output before the head. A reader that predates them does not know the\nkinds and fails to parse the graph."
+  },
+  {
+   "id": "vindex3-format-spec.md#89",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "18.1 The operations surface",
    "text": "LQL operates on V3 containers with full V2 parity: `USE` (bind),\n`INFER`/`GENERATE` (execute), `WALK`/`DESCRIBE`/`SELECT` (query),\n`TRACE` (observe — on V3 bindings the observational trace runs without\nperturbing execution), overlay/patch statements (mutate), `DIFF`\n(compare), `COMPILE` (persist), `COMPACT` (maintain). Statements that a\nV3 binding cannot serve refuse explicitly, naming the generation — the\nwhole-language sweep guarantees no statement falls into an accidental\nbackend path."
   },
   {
-   "id": "vindex3-format-spec.md#79",
+   "id": "vindex3-format-spec.md#90",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "18.2 Serving",
    "text": "A served V3 container answers `/v1/completions`, `/v1/chat/completions`\n(including tools/structured output) and `/v1/responses`, sharing every\nwire shape with the V2 path so the two runtimes cannot drift in what a\nclient sees. See the runtime document §5."
   },
   {
-   "id": "vindex3-format-spec.md#80",
+   "id": "vindex3-format-spec.md#91",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "18.3 The `vindex` reader",
    "text": "The format-native tool (`crates/vindex-cli`, binary `vindex`) answers\n**from the artifact alone** — `index.json`, the system graph, the\nsegment headers — with no inference runtime attached:\n\n```\nvindex inspect          the container, reconstructed from itself\nvindex describe         one logical object, in full\nvindex representations  the physical directory, with recorded fidelity\nvindex diff             one object under two representations, value by value\nvindex represent        compile a representation beside the original\nvindex precision        bits per weight — derived, never asserted\nvindex verify           the container against its own recorded hashes\n```\n\nEvery command speaks `--json`. The doctrine: VINDEX3 is defined by its\ndocuments, not by any tool, and an artifact must not require an engine to\nbe understood. Recorded honestly: this binary is the canonical *reader*,\nnot yet an independent *implementation* — it links the `larql-vindex`\ntree; carving out a dependency-light `vindex-core` is a named gate for\nFinal (§21), because the independent-reader test only counts when the\nreader cannot inherit the writer's assumptions.\n\n---"
   },
   {
-   "id": "vindex3-format-spec.md#81",
+   "id": "vindex3-format-spec.md#92",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "19. Mutation contract",
    "text": "Mutation is **overlay, never rewrite**. Patch and overlay statements\nchange *effective* operands; the base container's files are not modified.\nEffective state is:\n\n- **observable** — TRACE and the query surface see the model as mutated;\n- **comparable** — logical DIFF operates over effective model state, not\n  file bytes (§20);\n- **durable only by COMPILE** — `COMPILE CURRENT INTO VINDEX` materialises\n  effective operands into a new standalone container, stamped\n  `authority: derived` with `derived_from_model` provenance (§5.2, §9.2).\n\nNothing is destroyed: the base container remains bit-identical, and a\ncompiled container is a sibling artifact, never an in-place upgrade.\n\n---"
   },
   {
-   "id": "vindex3-format-spec.md#82",
+   "id": "vindex3-format-spec.md#93",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "20. Equivalence contract",
    "text": "The guarantees that make transformations provable rather than asserted:\n\n- **Verification (encode-time).** `larql vindex3 verify` compares four\n  explicit authorities — Declared (HF), Resolved (detection), Graph,\n  Encoded — structurally and semantically, plus byte-payload equivalence\n  with both ends re-hashed at verify time, so a drifted checkpoint fails\n  differently (`source ≠ recorded`) from a corrupted container\n  (`encoded ≠ recorded`). \"Tensor count before == after\" is not\n  verification and does not appear in this format.\n- **Logical DIFF.** `DIFF` compares effective model state — objects,\n  representations, values — between two containers or a container and\n  `CURRENT`, deriving error rather than asserting it. `vindex diff` is\n  the artifact-only projection of the same guarantee.\n- **COMPILE equivalence.** A compiled container must answer\n  `INFER / GENERATE / TRACE / WALK` equivalently to the effective state\n  it materialised — equivalence is gated, not presumed, and the result\n  is stamped `derived`, never `canonical`.\n- **COMPACT identity.** `COMPACT` reorganises physical storage and MUST\n  preserve semantic identity — same graph, same effective values, same\n  answers. It carries byte-identically what it cannot decode, and it\n  discards unreferenced files only as named entries in its report —\n  silent discard is forbidden (§5.7).\n\n---"
   },
   {
-   "id": "vindex3-format-spec.md#83",
+   "id": "vindex3-format-spec.md#94",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "21. Toward 3.0 Final",
    "text": "What the candidate settles: one canonical container model (§5), the\ncontract stack (§0), compatibility rules (§5.7), the schema span (§12).\n\n**The architecture is closed.** Four questions that were open when this\ndocument was promoted are no longer open, and they are recorded here as\nsettled rather than as gates, so that nothing on the remaining list is\nabout what VINDEX3 *is*:\n\n| Closed | Where | What closed it |\n| ------ | ----- | -------------- |\n| **The ontology lift** | §17.4 | both halves landed inside one schema span — lift 1 at SystemGraph schema 6 (2026-08-30), lift 2 additively within it (2026-08-31); the four-architecture drill's findings F1–F16, each with what closed it, in [`docs/vindex3-ontology-drill.md`](../../../docs/vindex3-ontology-drill.md) |\n| **State semantics** | §17.3–§17.4 | continuation is a set of declared regions with three species — KV rows, a latent cache, fixed-size recurrent buffers — sized from the plan, refused where undeclared, and consumed by execution and by every surface that reports it |\n| **Schema 6** | §5, §12 | presence means semantic presence; the per-layer operator is explicit; the census fails closed; closure is enforced at encode |\n| **The witness ladder** | §16 | a pure-SSM decoder, a 250M mixed-program rehearsal, a 2.7B scale witness, and a 48B three-operator hybrid — each admitting through judgments alone and executing through the generic path, the last of them re-encoded with all five representation payload hashes unchanged |"
   },
   {
-   "id": "vindex3-format-spec.md#84",
+   "id": "vindex3-format-spec.md#95",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "21. Toward 3.0 Final (2)",
    "text": "**Execution placement is not a gate.** A backend's residency policy can\nmake a semantically complete container infeasible to run on a given\nmachine — Kimi-Linear-48B's routed-expert bank expands from 94 GB stored\nto roughly 188 GB resident under one CPU policy — and that is an\nexecution-strategy fact, not an incompleteness in the model, the\nrepresentation or the declared state. §5's separation of logical\nidentity from stored bytes, and §17.3's rule that state geometry is a\ncontainer fact, both hold across it.\n\nWhat remains before this specification drops \"candidate\" is therefore\nrelease closure — the freeze, an independent reader, the held-out test,\nthe maturity flip — each a named gate, none of them drift:"
   },
   {
-   "id": "vindex3-format-spec.md#85",
+   "id": "vindex3-format-spec.md#96",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "21. Toward 3.0 Final (3)",
-   "text": "| # | Gate | Today |\n| - | ---- | ----- |\n| 1 | **Shape convergence executed** (§5.6): LYRW banks producible as a graph-container representation's segments, or the bank writer retired to importer-only status with its output re-encodable to the graph shape | **decided 2026-09-26** ([ADR-0027](../../../docs/adr/0027-vindex3-single-container-shape.md)): the graph container is the sole normative shape, the bank shape is legacy input, LYRW v2 is an import codec. Execution open against the ADR's five closure criteria |\n| 2 | **Required/optional freeze**: an RFC-2119 pass over §5–§9 separating normative requirements from extensions | this document's tables are the input |\n| 3 | **Independent reader**: `vindex-core` carved out so the reader stops linking the writer's tree; a minimal conformance harness over published fixtures | reader exists, boundary impure (§18.3) |\n| 4 | **E8 held-out architecture** (§16 criterion 7) | not yet run |\n| 5 | **The M4 flip**: `DEFAULT_EXTRACTION_GENERATION = V3` per the generation policy | M1–M3 done, M4 open |\n| 6 | **Pre-freeze rows, re-based on the graph shape** (ADR-0027): the V2-0..V2-1 properties that are shape-independent, certified over graph containers | **closed:** profile-authority derivation (shape-independent); graph execution seam parity (runtime vs direct harness over one encoded container, bit for bit, which is not an independent-oracle claim). **Re-home:** expert count / top-K. **Open on the graph shape:** variant-selection refusal (pinned only on the bank reader; graph containers carry no variant catalogue), fused vs decomposed, sh"
+   "text": "| # | Gate | Today |\n| - | ---- | ----- |\n| 1 | **Shape convergence executed** (§5.6): LYRW banks producible as a graph-container representation's segments, or the bank writer retired to importer-only status with its output re-encodable to the graph shape | **decided 2026-09-26** ([ADR-0027](../../../docs/adr/0027-vindex3-single-container-shape.md)): the graph container is the sole normative shape, the bank shape is legacy input, LYRW v2 is an import codec. Execution open against the ADR's five closure criteria |\n| 2 | **Required/optional freeze**: an RFC-2119 pass over §5–§9 separating normative requirements from extensions | this document's tables are the input |\n| 3 | **Independent reader**: `vindex-core` carved out so the reader stops linking the writer's tree; a minimal conformance harness over published fixtures | reader exists, boundary impure (§18.3) |\n| 4 | **E8 held-out architecture** (§16 criterion 7) | not yet run |\n| 5 | **The M4 flip**: `DEFAULT_EXTRACTION_GENERATION = V3` per the generation policy | Done 2026-11-06 |\n| 6 | **Pre-freeze rows, re-based on the graph shape** (ADR-0027): the V2-0..V2-1 properties that are shape-independent, certified over graph containers | **closed:** profile-authority derivation (shape-independent); graph execution seam parity (runtime vs direct harness over one encoded container, bit for bit, which is not an independent-oracle claim). **Re-home:** expert count / top-K. **Open on the graph shape:** variant-selection refusal (pinned only on the bank reader; graph containers carry no variant catalogue), fused vs decomposed, shared"
   },
   {
-   "id": "vindex3-format-spec.md#86",
+   "id": "vindex3-format-spec.md#97",
    "source": "the ABI",
    "doc": "vindex3-format-spec.md",
    "heading": "21. Toward 3.0 Final (4)",
-   "text": "ared-bank container parity (an operator-level Kimi oracle exists but is env-gated and reads no container; no K3 dependency), WALK/DESCRIBE parity. **Leaves 3.0:** fixtures B–D, which become LYRW-importer fixtures |\n\nFeature growth is not a gate: GENERATE, TRACE, overlays, logical DIFF,\nCOMPILE and COMPACT are operations over V3 containers and do not add\nbytes to the format unless they persist state another implementation\nmust understand (§0's test) — which is exactly why the candidate can be\nstable while the engine keeps moving.\n\n---"
+   "text": "-bank container parity (an operator-level Kimi oracle exists but is env-gated and reads no container; no K3 dependency), WALK/DESCRIBE parity. **Leaves 3.0:** fixtures B–D, which become LYRW-importer fixtures |\n\nFeature growth is not a gate: GENERATE, TRACE, overlays, logical DIFF,\nCOMPILE and COMPACT are operations over V3 containers and do not add\nbytes to the format unless they persist state another implementation\nmust understand (§0's test) — which is exactly why the candidate can be\nstable while the engine keeps moving.\n\n---"
   },
   {
    "id": "vindex3-experiments.md#1",
@@ -2083,28 +2279,28 @@
    "source": "the generation policy",
    "doc": "vindex-generation-policy.md",
    "heading": "Container-generation policy: the VINDEX2 → VINDEX3 transition",
-   "text": "Status: **contract adopted; default not yet flipped.**\nThe semantic catch-up phase closed 2026-08-22: VINDEX3 reached full LQL\nparity with VINDEX2 (execution, inference, browse, mutation, patching,\ncompose + parity, COMPILE, logical DIFF, COMPACT), gated cross-platform,\nwith a real-model compose smoke green on granite-4.1-3b. VINDEX3 is the\n**candidate primary generation**; VINDEX2 is the **compatibility\ngeneration**."
+   "text": "Status: **default flipped to VINDEX3 (M4, 2026-11-06).**\nThe semantic catch-up phase closed 2026-08-22: VINDEX3 reached full LQL\nparity with VINDEX2 (execution, inference, browse, mutation, patching,\ncompose + parity, COMPILE, logical DIFF, COMPACT), gated cross-platform,\nwith a real-model compose smoke green on granite-4.1-3b. VINDEX3 is the\n**primary generation**; VINDEX2 is the **compatibility generation**."
   },
   {
    "id": "vindex-generation-policy.md#2",
    "source": "the generation policy",
    "doc": "vindex-generation-policy.md",
    "heading": "The migration contract",
-   "text": "```text\nNew extraction        → VINDEX3 by default            (after the flip)\nExisting VINDEX2      → continues to open and run\nGeneration detection  → bind once at load\nHigher layers         → never care which generation was bound\nNew semantic features → V3 only, unless compatibility requires V2\nV2                    → compatibility generation, no architectural expansion\nEscape hatch          → explicit V2 extraction/binding during the transition\n```"
+   "text": "```text\nNew extraction        → VINDEX3 by default            (since 2026-11-06)\nExisting VINDEX2      → continues to open and run\nGeneration detection  → bind once at load\nHigher layers         → never care which generation was bound\nNew semantic features → V3 only, unless compatibility requires V2\nV2                    → compatibility generation, no architectural expansion\nEscape hatch          → explicit V2 extraction/binding during the transition\n```"
   },
   {
    "id": "vindex-generation-policy.md#3",
    "source": "the generation policy",
    "doc": "vindex-generation-policy.md",
    "heading": "The default-flip gate",
-   "text": "The flip is a **named decision, made in exactly one place** — never a\nside effect of a CLI default, a recipe template, or a surface-local\nfallback:\n\n- `crates/larql-vindex/src/format/generation.rs` —\n  `DEFAULT_EXTRACTION_GENERATION` is the generation an extraction with no\n  expressed preference writes. It is `V2` today.\n- `crates/larql-vindex/src/format/generation_tests.rs` —\n  `auto_extraction_resolves_to_v2_until_the_default_flip_is_decided` pins\n  it. Flipping means changing the constant **and** this test in the same\n  commit; that pair is the decision.\n\nEvery extraction surface resolves caller intent to a `GenerationRequest`\n(`Auto` | `Explicit(generation)`) and passes it through\n`admit_extraction_generation`. `Auto` gains its meaning only there.\n\"V3 was requested and refused\" and \"V3 was never requested\" are distinct\nby construction, and an explicit request is **never downgraded** — a\nsurface that cannot produce the requested generation refuses by name."
+   "text": "The flip is a **named decision, made in exactly one place** — never a\nside effect of a CLI default, a recipe template, or a surface-local\nfallback:\n\n- `crates/larql-vindex/src/format/generation.rs` —\n  `DEFAULT_EXTRACTION_GENERATION` is the generation an extraction with no\n  expressed preference writes. It is `V3` since the M4 flip.\n- `crates/larql-vindex/src/format/generation_tests.rs` —\n  `auto_extraction_resolves_to_v3_after_the_m4_flip` pins\n  it. Flipping means changing the constant **and** this test in the same\n  commit; that pair is the decision.\n\nEvery extraction surface resolves caller intent to a `GenerationRequest`\n(`Auto` | `Explicit(generation)`) and passes it through\n`admit_extraction_generation`. `Auto` gains its meaning only there.\n\"V3 was requested and refused\" and \"V3 was never requested\" are distinct\nby construction, and an explicit request is **never downgraded** — a\nsurface that cannot produce the requested generation refuses by name."
   },
   {
    "id": "vindex-generation-policy.md#4",
    "source": "the generation policy",
    "doc": "vindex-generation-policy.md",
    "heading": "Surfaces",
-   "text": "| Surface | Request spelling | Today (`Auto` → V2) |\n|---|---|---|\n| LQL | `EXTRACT MODEL \"m\" INTO \"o\" [FORMAT VINDEX2\\|VINDEX3]` | `FORMAT VINDEX3` encodes + auto-binds; `FORMAT VINDEX2` explicit; absent = policy |\n| CLI | `larql extract --generation {v2\\|v3}` | `--generation v3` encodes; omitted = policy |\n| Factory | `extractor.options.generation: \"v2\"\\|\"v3\"` → forwarded as `--generation` | absent = tool policy; a pin participates in `build_id` |\n| V3 producer | `larql vindex3 encode <hf-artifacts>` | the multi-artifact system encoder |\n| Legacy LYRW bank facility | `larql extract-index --expert-banks native --expert-banks-out DIR` | writes a **legacy bank-shape** container (candidate spec §5.4): `moe_manifest.json` + LYRW segments, no system graph. It is the input to `run`/`bench --routed-from`, **not a VINDEX3 3.0 model** ([ADR-0027](adr/0027-vindex3-single-container-shape.md)), and it is the only production bank-shape producer, pinned by `crates/larql-vindex/tests/bank_shape_producer_closure.rs` |"
+   "text": "| Surface | Request spelling | Behaviour (`Auto` → V3) |\n|---|---|---|\n| LQL | `EXTRACT MODEL \"m\" INTO \"o\" [FORMAT VINDEX2\\|VINDEX3]` | `FORMAT VINDEX3` encodes + auto-binds; `FORMAT VINDEX2` explicit; absent = policy |\n| CLI | `larql extract --generation {v2\\|v3}` | `--generation v3` encodes; omitted = policy |\n| Factory | `extractor.options.generation: \"v2\"\\|\"v3\"` → forwarded as `--generation` | absent = tool policy; a pin participates in `build_id` |\n| V3 producer | `larql vindex3 encode <hf-artifacts>` | the multi-artifact system encoder |\n| Legacy LYRW bank facility | `larql extract-index --expert-banks native --expert-banks-out DIR` | writes a **legacy bank-shape** container (candidate spec §5.4): `moe_manifest.json` + LYRW segments, no system graph. It is the input to `run`/`bench --routed-from`, **not a VINDEX3 3.0 model** ([ADR-0027](adr/0027-vindex3-single-container-shape.md)), and it is the only production bank-shape producer, pinned by `crates/larql-vindex/tests/bank_shape_producer_closure.rs` |"
   },
   {
    "id": "vindex-generation-policy.md#5",
@@ -2124,22 +2320,43 @@
    "id": "vindex-generation-policy.md#7",
    "source": "the generation policy",
    "doc": "vindex-generation-policy.md",
-   "heading": "Consumer matrix (M3)",
-   "text": "**Acceptance criterion: no VINDEX3 artifact can enter the system and\nthen silently disappear from a consumer surface.** Every consumer is in\none of two states — *supports*, or *refuses explicitly, naming the\ngeneration*. \"Hidden\", \"not found\", and an empty listing are failures of\nthis contract, not neutral outcomes.\n\n| Consumer | V3 state | How |\n|---|---|---|\n| `USE` / binding | supports | `detect_generation`, bind-once |\n| `INFER` / `TRACE` / browse / mutation / lifecycle | supports | the V3 statement arms |\n| `EXTRACT ... FORMAT VINDEX3` | supports | M2's shared encode pipeline |\n| `SHOW MODELS` | supports | `summarize_container`, generation column |\n| `/v1/models` | supports | `generation` reported for **both** classes |\n| `larql vindex3 *` | supports | V3-native verbs |\n| `link` | supports | aliasing is generation-agnostic |\n| `run` | explicit refuse | `load_vindex_config` names the generation |\n| Vindexfile `FROM` | explicit refuse | `load_vindex_config` names the generation |\n| `publish` | explicit refuse | `load_vindex_config` names the generation |\n| `slice` | explicit refuse | `unsupported_generation(\"slice\", …)` |\n| quantisation conversion | explicit refuse | `unsupported_generation(…)` |\n\nTwo of these were genuine defects rather than gaps:"
+   "heading": "Cross-generation contract: prompt encoding (2)",
+   "text": "**One V3 raw-prompt encoder.** Every VINDEX3 surface that sends a raw\n(non-templated) prompt — `larql run --raw` and an untemplated chat turn,\n`larql vindex3 observe --prompt`, the VINDEX3 arm of `larql bench`, the\nserver's plain `/v1/completions`, and LQL (`INFER`, `TRACE`, the compose\nand balance captures) — calls `larql_inference::vindex3::encode_raw_prompt`\nwith the BOS `larql_inference::vindex3::declared_prompt_bos` resolves once\nat bind. The rule:\n\n1. the tokenizer's own encoding, post-processor included;\n2. `tokenizer_config.json` declaring `add_bos_token: false` → nothing more\n   (Granite, Qwen3: both declare a `bos_token_id` they never add);\n   - when `add_bos_token` is not declared at all, a family whose tokenizer\n     CLASS defaults it to false says so on its registry row\n     (`ConfigDefaults::tokenizer_adds_bos: Some(false)`), read through the\n     container's `index.json` family: GPT-2 and GPT-Neo (`GPT2Tokenizer`)\n     get no BOS although their configs declare 50256, matching Hugging\n     Face; so do GPT-J (the same tokenizer), GPT-NeoX (its tokenizer has the same default), GPT-1\n     (its tokenizer has no BOS) and BLOOM (its tokenizer declares one and\n     adds none). Only those six rows carry the judgment\n     (`no_other_familys_prompt_bos_changes`), so every other family\n     encodes exactly as before;\n3. otherwise a declared BOS id (`generation_config.json`, then\n   `tokenizer_config.json`) is prepended unless the encoding already starts\n   with it (`maybe_prepend_bos`) — Gemma 4, whose tokenizer omits it."
   },
   {
    "id": "vindex-generation-policy.md#8",
+   "source": "the generation policy",
+   "doc": "vindex-generation-policy.md",
+   "heading": "Cross-generation contract: prompt encoding (3)",
+   "text": "A templated prompt carries its own special tokens and is encoded without\nthe post-processor; it never goes through this encoder, so it is never\ndouble-BOSed. Before the shared encoder the surfaces disagreed in both\ndirections: LQL prepended Granite's `<|end_of_text|>` (\" is\" instead of\n\" Paris\"), and run/observe/server fed Gemma 4 no BOS (\"1111…\"). Every\nsurface is gated against one table of BOS shapes\n(`larql_inference::test_utils::BosShape`)."
+  },
+  {
+   "id": "vindex-generation-policy.md#9",
+   "source": "the generation policy",
+   "doc": "vindex-generation-policy.md",
+   "heading": "Consumer matrix (M3)",
+   "text": "**Acceptance criterion: no VINDEX3 artifact can enter the system and\nthen silently disappear from a consumer surface.** Every consumer is in\none of two states — *supports*, or *refuses explicitly, naming the\ngeneration*. \"Hidden\", \"not found\", and an empty listing are failures of\nthis contract, not neutral outcomes.\n\n| Consumer | V3 state | How |\n|---|---|---|\n| `USE` / binding | supports | `detect_generation`, bind-once |\n| `INFER` / `TRACE` / browse / mutation / lifecycle | supports | the V3 statement arms |\n| `EXTRACT ... FORMAT VINDEX3` | supports | M2's shared encode pipeline |\n| `SHOW MODELS` | supports | `summarize_container`, generation column |\n| `/v1/models` | supports | `generation` reported for **both** classes |\n| `larql vindex3 *` | supports | V3-native verbs |\n| `link` | supports | aliasing is generation-agnostic |\n| `run` / `chat` / `serve` / `bench` | supports | V3 dispatch in `run_cmd_vindex3`; verified end to end on Qwen3-0.6B, 2026-11-06 ([getting started](getting-started.md)) |\n| Vindexfile `FROM` | explicit refuse | `load_vindex_config` names the generation |\n| `publish` | explicit refuse | `load_vindex_config` names the generation |\n| `slice` | explicit refuse | `unsupported_generation(\"slice\", …)` |\n| quantisation conversion | explicit refuse | `unsupported_generation(…)` |\n\nTwo of these were genuine defects rather than gaps:"
+  },
+  {
+   "id": "vindex-generation-policy.md#10",
    "source": "the generation policy",
    "doc": "vindex-generation-policy.md",
    "heading": "Consumer matrix (M3) (2)",
    "text": "- **`SHOW MODELS` hid V3 containers.** It listed only directories whose\n  `index.json` parsed as a V2 config, so a container the user had just\n  extracted did not appear at all. It now reads the generation-neutral\n  `summarize_container`, names the generation in its own column, and\n  lists a container it cannot identify as `unreadable` rather than\n  dropping the row.\n- **`slice` and quantisation conversion would have produced wrong\n  output**, not an error: both select or parse by V2 layout, so a V3\n  container yields a copy missing its weights, or a serde error about a\n  missing field rather than about the generation. Both now refuse up\n  front through `unsupported_generation`, one wording to grep for when\n  these refusals start becoming implementations.\n\nCapability strings are part of this contract. The V3 `SUPPORTED` string\nlists `EXTRACT` and `SHOW MODELS`, which execute on a V3 binding and\npreviously went unadvertised — a binding that understates what it serves\nis the same class of problem as a listing that hides what exists."
   },
   {
-   "id": "vindex-generation-policy.md#9",
+   "id": "vindex-generation-policy.md#11",
    "source": "the generation policy",
    "doc": "vindex-generation-policy.md",
    "heading": "Rungs to the flip",
-   "text": "Three ladders touch VINDEX3 and measure different things — the crosswalk,\nso no reader mistakes one for another:\n\n- **M1–M4** (this document) — the *migration* ladder: when V3 becomes the\n  default generation.\n- **G0–G8** (`docs/vindex3-format.md` §2) — the *capability* ladder: what\n  the graph pipeline can prove, from inventory to alternate plans.\n- **V2-0..V2-4 / E-rows** (`docs/vindex3-experiments.md`) — the *bank-ABI*\n  ladder: the pre-registered gates that freeze the LYRW/manifest bytes.\n\nM4 does not wait on G8 or on the bank-ABI freeze; its evidence rows are\nnamed below.\n\n- **M1 — the seam. DONE** (PR #290): policy type, pinned default,\n  explicit request spellings on every surface, refusals instead of\n  downgrades. No behaviour change.\n- **M2 — V3 production reachable from the extraction surfaces. DONE**:\n  one shared `encode_checkpoint` pipeline behind `FORMAT VINDEX3` /\n  `--generation v3`, capability snapshot closing the tokenizer/HF\n  metadata gap on all three producers, post-extract auto-bind through\n  `USE`'s own binding block.\n- **M3 — consumer readiness. DONE**: every consumer supports V3 or\n  refuses naming the generation; see the consumer matrix above.\n- **M4 — the flip.** `DEFAULT_EXTRACTION_GENERATION = V3` + the pinned\n  test, in one commit. V2 becomes the explicitly-requested compatibility\n  generation. Evidence rows required by then: the real-model compose\n  smoke (done — granite-4.1-3b) and whatever Metal-path/scale rows the\n  release checklist names.\n\nAfter the flip, V2 receives no architectural expansion — compatibility\nfixes only."
+   "text": "Three ladders touch VINDEX3 and measure different things — the crosswalk,\nso no reader mistakes one for another:\n\n- **M1–M4** (this document) — the *migration* ladder: when V3 becomes the\n  default generation.\n- **G0–G8** (`docs/vindex3-format.md` §2) — the *capability* ladder: what\n  the graph pipeline can prove, from inventory to alternate plans.\n- **V2-0..V2-4 / E-rows** (`docs/vindex3-experiments.md`) — the *bank-ABI*\n  ladder: the pre-registered gates that freeze the LYRW/manifest bytes.\n\nM4 does not wait on G8 or on the bank-ABI freeze; its evidence rows are\nnamed below."
+  },
+  {
+   "id": "vindex-generation-policy.md#12",
+   "source": "the generation policy",
+   "doc": "vindex-generation-policy.md",
+   "heading": "Rungs to the flip (2)",
+   "text": "- **M1 — the seam. DONE** (PR #290): policy type, pinned default,\n  explicit request spellings on every surface, refusals instead of\n  downgrades. No behaviour change.\n- **M2 — V3 production reachable from the extraction surfaces. DONE**:\n  one shared `encode_checkpoint` pipeline behind `FORMAT VINDEX3` /\n  `--generation v3`, capability snapshot closing the tokenizer/HF\n  metadata gap on all three producers, post-extract auto-bind through\n  `USE`'s own binding block.\n- **M3 — consumer readiness. DONE**: every consumer supports V3 or\n  refuses naming the generation; see the consumer matrix above.\n- **M4 — the flip. DONE** (2026-11-06): `DEFAULT_EXTRACTION_GENERATION = V3` + the pinned\n  test, in one commit. V2-only transcoding flags (`--quant`, `--compact`, …)\n  and GGUF sources now need an explicit `--generation v2` / `FORMAT VINDEX2`,\n  and refuse by name without it; factory recipes that use V2 knobs must pin\n  `extractor.options.generation: \"v2\"`. V2 becomes the explicitly-requested compatibility\n  generation. Evidence rows required by then: the real-model compose\n  smoke (done — granite-4.1-3b) and whatever Metal-path/scale rows the\n  release checklist names.\n\nAfter the flip, V2 receives no architectural expansion — compatibility\nfixes only."
   }
  ]
 }

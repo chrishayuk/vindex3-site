@@ -33,7 +33,9 @@ const cases: Case[] = [
 	{ q: "Why isn't VINDEX3 just another quantised model format?", expect: "canonical", mustMention: "quantisation" },
 	{ q: "What happens if I delete the original checkpoint?", expect: "canonical", mustMention: "deleting" },
 	{ q: "How do I know a container is faithful to its source?", expect: "canonical" },
-	{ q: "Is it ready to use today?", expect: "canonical", mustMention: "default not flipped" },
+	{ q: "Is it ready to use today?", expect: "canonical", mustMention: "usable today" },
+	{ q: "Which models are supported?", expect: "canonical", mustMention: "models" },
+	{ q: "What models can I run?", expect: "canonical", mustMention: "models" },
 	{ q: "how is it different from safetensors?", expect: "canonical", mustMention: "storage" },
 	{ q: "why are there five weight classes?", expect: "canonical", mustMention: "five" },
 

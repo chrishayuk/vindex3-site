@@ -22,6 +22,7 @@
  * the open ones.
  */
 
+import { FAMILIES, MODELS } from "./models";
 import { CURRENT } from "./release";
 
 export const SNAPSHOT = { id: "3.0-candidate", date: CURRENT.reviewed };
@@ -39,6 +40,7 @@ export type GraphEdge = { from: string; rel: string; to: string };
 
 export const NODES: GraphNode[] = [
 	{ id: "current", kind: "chapter", label: "current capabilities and source provenance", href: "/status" },
+	{ id: "hosted-models", kind: "chapter", label: "the models you can run", href: "/models" },
 	{ id: "observe", kind: "concept", label: "carrier observation and scoped intervention", href: "/status#capabilities" },
 	{ id: "plugins", kind: "concept", label: "explicit Unix plugins", href: "/status#capabilities" },
 	{ id: "vindex3", kind: "concept", label: "VINDEX3", href: "/" },
@@ -99,6 +101,7 @@ export const NODES: GraphNode[] = [
 
 export const EDGES: GraphEdge[] = [
 	{ from: "vindex3", rel: "implementation_recorded_in", to: "current" },
+	{ from: "vindex3", rel: "published_as", to: "hosted-models" },
 	{ from: "execution-surface", rel: "observed_by", to: "observe" },
 	{ from: "representation", rel: "extended_by", to: "plugins" },
 	{ from: "vindex3", rel: "preserves", to: "component-identity" },
@@ -415,11 +418,21 @@ export const CANON: CanonEntry[] = [
 		explore: ["profiles", "five-classes", "physics"],
 	},
 	{
+		id: "q-models",
+		summary: "published models run with one command",
+		entities: ["models", "supported", "hugging face", "gemma", "llama", "download"],
+		intent: "what",
+		patterns: ["which models", "what models", "supported models", "models are supported", "models can i run"],
+		answer: `${MODELS.length} models are published as VINDEX3 containers at huggingface.co/larql, across these families: ${FAMILIES.join(", ")}. LARQL runs each one by name, for example: larql run hf://larql/gemma-3-1b-it. Most have been compared with the original model on the same text; the models page gives each result, and says which have not been measured. Image parts are stored where a model has them, but these containers take text only.`,
+		path: [e("vindex3", "published_as")],
+		explore: ["hosted-models", "current", "container"],
+	},
+	{
 		id: "q-k3",
 		summary: "K3 validates, never defines VINDEX3",
 		entities: ["k3", "envelope", "conformance", "models"],
 		intent: "what",
-		patterns: ["stress test", "conformance envelope", "which models"],
+		patterns: ["stress test", "conformance envelope"],
 		answer:
 			"K3 — 2.8 trillion parameters, 896 latent-space experts — is the stress test, but the conformance envelope holds five architectures precisely so that no K3-ism becomes the ABI. GPT-OSS, Kimi-Linear, Inkling-Small and a control each contribute a capability nothing else exercises. K3 validates the format; it does not define it.",
 		path: [e("k3", "validates_not_defines"), e("vindex3", "gated_by")],
@@ -439,14 +452,14 @@ export const CANON: CanonEntry[] = [
 	},
 	{
 		id: "q-status",
-		summary: "format works; default not flipped",
+		summary: "usable today; specification still a candidate",
 		entities: ["status", "frozen", "ready", "production", "default", "migration"],
 		intent: "status",
 		patterns: ["is it ready", "abi frozen", "current status", "can i use"],
 		answer:
-			"VINDEX3 remains a 3.0 Candidate, with graph schema 6, while the current checkout uses planner schema 6 and semantics 23. It supports scoped execution, representation compilation and measurement, carrier observation and intervention, Unix plugins and CPU workers. These source capabilities are distinct from release availability. ADR-0027 chooses the graph container as the normative 3.0 shape and treats LYRW banks as legacy input; overall execution is pending. Automatic extraction still writes VINDEX2: M4 has not flipped.",
+			`VINDEX3 remains a 3.0 Candidate, with graph schema 6, while the reviewed checkout uses planner schema 6 and semantics 28. LARQL 0.8.0 runs it, and ${MODELS.length} models are published ready to run. It supports scoped execution, representation compilation and measurement, carrier observation and intervention, Unix plugins and CPU workers. These source capabilities are distinct from release availability. ADR-0027 chooses the graph container as the normative 3.0 shape and treats LYRW banks as legacy input; overall execution is pending. New extraction has written VINDEX3 by default since 2026-11-06, when M4 passed; VINDEX2 containers still open and run.`,
 		path: [e("vindex3", "adopted_via"), e("vindex3", "gated_by"), e("vindex3", "verified_by")],
-		record: { status: "SUPPORTED", note: "3.0-candidate · M1–M3 passed · M4 (the flip) open · G5 sealed" },
+		record: { status: "SUPPORTED", note: "3.0-candidate · M1–M4 passed · G5 sealed" },
 		explore: ["migration", "g-ladder", "record"],
 	},
 	{
@@ -1405,7 +1418,7 @@ export const ENTITIES: Entity[] = [
 		display: "QUANTISATION",
 		five: "fewer bits, fidelity recorded",
 		role: "Storing each number in fewer bits — fewer allowed values, every weight snapped to its nearest level — trading exactness for bandwidth returned.",
-		detail: "In one measured case 1,959 MB per token became 1,269. But snapped numbers are changed numbers, and changed numbers can change answers — so in VINDEX3 a quantised copy is a named variant with recorded fidelity beside its original, never a fork, and nothing ships unmeasured.",
+		detail: "In one measured case, moving experts from 6.56 to 4.25 bits took expert reads from 1,959 MB per token to 1,269. But snapped numbers are changed numbers, and changed numbers can change answers — so in VINDEX3 a quantised copy is a named variant with recorded fidelity beside its original, never a fork, and nothing ships unmeasured.",
 		group: "format",
 		relations: [
 			{ rel: "is_a", to: "representation-e" },
@@ -1788,7 +1801,7 @@ export const GATE_NODES: GateNode[] = [
 	{ id: "G6", label: "drafter parity", status: "BUILDING", note: "G6d (GPU-lowered plan) landed; full drafter parity open" },
 	{ id: "G7", label: "performance baseline", status: "PASSED", note: "106 tok/s recorded — gpt-oss-20b, one M3 Max" },
 	{ id: "G8", label: "alternate physical plans", status: "OPEN", note: "must not contaminate G0–G5" },
-	{ id: "M4", label: "the flip to default", status: "OPEN", note: "a named decision, made in one place — not yet made" },
+	{ id: "M4", label: "the flip to default", status: "PASSED", note: "2026-11-06 · a named decision, made in one place: new extraction writes VINDEX3" },
 	{ id: "browse-parity", label: "expert-region browse parity", status: "OPEN", note: "an open pre-freeze row" },
 	{ id: "E8", label: "held-out architecture test", status: "OPEN", note: "runs after the freeze, by design" },
 	{ id: "schema-6", label: "the ontology lift, first half — surfaces follow the program", status: "PASSED", note: "graph schema 6, landed 2026-08-30 with the live pure-SSM witness" },

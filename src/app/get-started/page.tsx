@@ -1,19 +1,20 @@
 import { CurrentStatus } from "@/components/CurrentStatus";
 import type { Metadata } from "next";
-import { Hero } from "@chrishayuk/hause/components/forms/Hero";
+import { CodeBlock } from "@chrishayuk/hause/components/CodeBlock";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Observation } from "@chrishayuk/hause/components/forms/Observation";
 import { Snippet } from "@chrishayuk/hause/components/forms/Snippet";
 import { Connection } from "@chrishayuk/hause/components/forms/Connection";
 import { JsonLd } from "@chrishayuk/hause/components/JsonLd";
 import { softwareApplicationLd } from "@chrishayuk/hause/seo";
-import { RELEASE } from "@/data/release";
+import { INSTALL, RELEASE } from "@/data/release";
+import { Idea, SOLID } from "@/components/Idea";
 
 export const metadata: Metadata = {
-	title: "Get Started: Bring a Model In From Hugging Face and Run It",
+	title: "Get Started: Install LARQL and Run a Model",
 	alternates: { canonical: "/get-started" },
 	description:
-		"Three commands. vindex encode brings a model in from Hugging Face with the checkpoint never landing on disk, vindex inspect shows what it understood, larql run makes it speak — recorded runs of vindex 0.8.0.",
+		"Install LARQL and run a published model with one command. Then check it, look inside it, or convert a model of your own.",
 };
 
 /**
@@ -32,22 +33,40 @@ export default function GetStartedPage() {
 		<main>
 			<JsonLd
 				data={softwareApplicationLd({
-					name: "vindex",
+					name: "LARQL",
 					description:
-						"The format-native VINDEX3 CLI: bring a model in from Hugging Face without the checkpoint landing on disk, then inspect, describe, representations, diff, represent, precision, verify, export — every command answering from the artifact alone, every command speaking --json.",
+						"The engine that runs, checks and converts VINDEX3 model containers.",
 					url: "https://vindex3.org/get-started",
-					downloadUrl: RELEASE.cli.href,
-					operatingSystem: "macOS, Linux, Windows (build from source)",
-					version: RELEASE.cli.version,
+					downloadUrl: RELEASE.larqlCli.href,
+					operatingSystem: "macOS, Linux, Windows",
+					version: RELEASE.larqlCli.version,
 				})}
 			/>
-			<Hero
-				kicker="GET STARTED · THREE COMMANDS · RECORDED RUNS · 2026-09-02"
-				title="MODEL IN, MODEL RUNS"
-				dek="vindex brings a model in from Hugging Face — headers first, then bytes over ranges, the checkpoint never landing on your disk. vindex inspect shows what it understood. larql run makes it speak. Every line below is a recorded run of the released 0.8.0 against Qwen3-0.6B."
-			/>
+			<Idea first title="Run a model in two steps."
+				text={<>Install LARQL, then name a model. The first run downloads it. This one is 726 MB, and there are <a href="/models" className="border-b" style={{ borderColor: "var(--color-accent)" }}>36 more</a>.</>}
+				actions={<a href={RELEASE.larqlCli.href} className="voice-system text-base font-medium min-h-12 px-6 inline-flex items-center" style={SOLID}>All downloads</a>}>
+				<div className="grid gap-6">
+					<CodeBlock kind="shell" code={INSTALL.mac} name="the install commands" />
+					<CodeBlock kind="shell" code={'larql run hf://larql/smollm2-360m-instruct "What is the capital of France?"'} output="The capital of France is Paris." name="the run command" />
+					<p className="voice-system text-base opacity-75">For a Mac with Apple silicon. Linux and Windows builds are under All downloads. On Linux, install libopenblas0 first.</p>
+				</div>
+			</Idea>
+			<Idea title="Check what you downloaded." text="LARQL reads the whole model and compares every part with its fingerprint. If anything has changed, it says which part and stops." more={["/authority", "How a model proves itself"]}>
+				<CodeBlock kind="shell" code="larql vindex3 inspect hf://larql/smollm2-360m-instruct --verify" output="container coherent (payloads verified)" name="the check command" />
+			</Idea>
+			<Idea title="Convert one yourself." text="This is the longer road, and it shows how the format works. The runs below use vindex, a separate tool that only reads and writes the files." more={["/models", "Or use one that's ready"]}>
+				<CodeBlock kind="shell" code="vindex encode hf://Qwen/Qwen3-0.6B --output qwen3-0.6b" name="the convert command" />
+			</Idea>
 
-			<CurrentStatus detail="The commands and outputs below were recorded on 2 September with vindex 0.8.0 and planner schema 4. The reviewed checkout now uses planner schema 6, semantics 23; these historical outputs are preserved as recorded." />
+			<section className="hause-grid py-14 border-t" style={{ borderColor: "var(--color-mist)" }}>
+				<div className="col-span-12">
+					<h2 className="voice-editorial text-3xl sm:text-4xl mb-4">That’s it. What next?</h2>
+					<p className="voice-system text-xl leading-relaxed"><a href="/models" className="underline underline-offset-4">Pick another model</a>, or <a href="/explorer" className="underline underline-offset-4">look inside one here</a>.</p>
+				</div>
+			</section>
+			<details className="border-t" style={{ borderColor: "var(--color-mist)" }}>
+				<summary className="hause-grid cursor-pointer py-8"><span className="col-span-12 voice-system text-xl"><span aria-hidden="true" style={{ color: "var(--color-accent)" }}>+ </span>Every command, with recorded output</span></summary>
+			<CurrentStatus detail="The commands and outputs below were recorded on 2 September with vindex 0.8.0 and planner schema 4. The reviewed checkout now uses planner schema 6, semantics 28; these historical outputs are preserved as recorded." />
 
 			<Statement text="VINDEX brings a model into the system. LARQL makes it speak." />
 
@@ -168,7 +187,7 @@ tensors        280 re-encoded · 80 carried verbatim
 bytes          6291456000 → 1769882720 (3.55× smaller)
 preserved      target.embedding — wholly at BF16
 preserved      target.output_head — wholly at BF16`}
-				aside="Nothing destroyed, the canonical bytes untouched — and the compiled pack's own precision row shows the honest figure: four-bit codes costing 4.5008 bits per weight, because the scales are never free."
+				aside="Recorded in August. LARQL 0.8.0 will not run a container made this way: use larql vindex3 represent instead. Nothing destroyed, the canonical bytes untouched — and the compiled pack's own precision row shows the honest figure: four-bit codes costing 4.5008 bits per weight, because the scales are never free."
 			/>
 
 			<Snippet
@@ -225,13 +244,14 @@ written        qwen3.8-27b-vindex-nvfp4.gguf — 18.80 GB,
 				code={`$ curl localhost:8080/v1/completions -d '{"model": "Qwen3-0.6B", "prompt": "The capital of France is", "max_tokens": 16}'`}
 				aside="A served V3 container answers /v1/completions, /v1/chat/completions and /v1/responses, sharing every wire shape with the previous generation — only the token source differs. Serving, larql run and the research verb larql vindex3 exec open a container through one authority, so the same container means the same program whichever door you came in by."
 			/>
+			</details>
 
 			<Connection
-				text="The same verbs run in the browser against a hardened public container, and the same grammar reads back as designed panels. One on-ramp, three transports, one meaning."
+				text="Want to go further?"
 				links={[
-					{ href: "/explorer", label: "THE EXPLORER" },
-					{ href: "/representation", label: "SELECTION, NOT CONVERSION" },
-					{ href: "/ladder", label: "THE RECORD" },
+					{ href: "/explorer", label: "LOOK INSIDE A MODEL" },
+					{ href: "/representation", label: "SMALLER COPIES" },
+					{ href: "/ladder", label: "WHAT HAS BEEN TESTED" },
 				]}
 			/>
 		</main>

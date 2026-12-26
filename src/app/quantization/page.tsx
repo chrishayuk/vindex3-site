@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { CiteThis } from "@/components/CiteThis";
 import { citeMeta } from "@/data/citation";
 import Link from "next/link";
-import { Hero } from "@chrishayuk/hause/components/forms/Hero";
+import { ChapterOpening } from "@/components/ChapterOpening";
+import { FullDetail } from "@/components/FullDetail";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Observation } from "@chrishayuk/hause/components/forms/Observation";
 import { Decomposition } from "@chrishayuk/hause/components/forms/Decomposition";
@@ -149,11 +150,8 @@ export default async function QuantizationPage({
 					{ name: "Quantization", url: "https://vindex3.org/quantization" },
 				])}
 			/>
-			<Hero
-				kicker="QUANTIZATION · RECORDED RUNS · GRANITE-4.1-3B"
-				title="HOW MANY BITS DOES A MODEL NEED?"
-				dek="Everyone says four. The honest answers are four and a half, five point six five, and it depends which tensor you are asking about — because precision is a property of components, not a label attached to a model."
-			/>
+			<ChapterOpening path="/quantization" />
+		<FullDetail>
 
 			<Answer
 				id="what-is-llm-quantization"
@@ -296,6 +294,7 @@ export default async function QuantizationPage({
 			/>
 
 			<CiteThis slug="/quantization" />
-		</main>
+		</FullDetail>
+	</main>
 	);
 }

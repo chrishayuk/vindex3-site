@@ -1,3 +1,4 @@
+import { FullDetail } from "@/components/FullDetail";
 import type { Metadata } from "next";
 import { Hero } from "@chrishayuk/hause/components/forms/Hero";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
@@ -60,7 +61,7 @@ function Transports() {
 					</p>
 					<div className="border p-4 mb-4" style={{ borderColor: "var(--color-mist)", background: "var(--color-ink)" }}>
 						{t.lines.map((l) => (
-							<p key={l} className="voice-evidence text-[12px] leading-relaxed whitespace-pre" style={{ color: "var(--color-white)" }}>
+							<p key={l} className="voice-evidence text-[12px] leading-relaxed whitespace-pre-wrap" style={{ color: "var(--color-white)" }}>
 								{l}
 							</p>
 						))}
@@ -105,13 +106,14 @@ export default function ExplorerPage() {
 	return (
 		<main>
 			<Hero
-				kicker="THE EXPLORER · PROFILE PUBLIC_EXPLORER · READ-ONLY"
-				title="ENTER A MODEL"
-				dek="Most model sites let you download, run, chat. Here you enter, inspect, query, walk — because the model is the database, as an interaction, not a metaphor."
+				kicker="EXPLORER"
+				title="Look inside a model."
+				dek="A tiny, made-up model in a real VINDEX3 folder. Press a command. You can’t break it."
 			/>
 
 			<VindexTerminal />
 
+			<FullDetail label="Use it from your own machine">
 			<Statement text="Every interactive feature on this site demonstrates something the format itself makes possible." />
 
 			<Observation
@@ -131,6 +133,7 @@ export default function ExplorerPage() {
 					{ href: "/ladder", label: "THE RECORD" },
 				]}
 			/>
+					</FullDetail>
 		</main>
 	);
 }

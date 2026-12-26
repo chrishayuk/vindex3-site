@@ -4,7 +4,8 @@ import type { Metadata } from "next";
 import { CiteThis } from "@/components/CiteThis";
 import { citeMeta } from "@/data/citation";
 import Link from "next/link";
-import { Hero } from "@chrishayuk/hause/components/forms/Hero";
+import { ChapterOpening } from "@/components/ChapterOpening";
+import { FullDetail } from "@/components/FullDetail";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Observation } from "@chrishayuk/hause/components/forms/Observation";
 import { Evidence } from "@chrishayuk/hause/components/forms/Evidence";
@@ -54,11 +55,8 @@ export default function RepresentPage() {
 					{ name: "REPRESENT", url: "https://vindex3.org/represent" },
 				])}
 			/>
-			<Hero
-				kicker="REPRESENT · RECORDED RUNS · KIMI-LINEAR-48B-A3B"
-				title="DON'T CHOOSE A QUANTIZATION. DECLARE THE BEHAVIOUR YOU WANT TO PRESERVE."
-				dek="Quantization asks you to pick a format and hope. REPRESENT inverts it: freeze a behavioural contract, let a composition-aware search discover the cheapest physical topology that provably satisfies it — and verify the composed model, not tensor by tensor."
-			/>
+			<ChapterOpening path="/represent" />
+		<FullDetail>
 
 			<CurrentStatus />
 			<RepresentationLoop />
@@ -194,6 +192,7 @@ export default function RepresentPage() {
 			/>
 
 			<CiteThis slug="/represent" />
-		</main>
+		</FullDetail>
+	</main>
 	);
 }

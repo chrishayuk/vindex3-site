@@ -15,6 +15,7 @@
 		"archive": "tsx scripts/archive-wayback.ts",
 		"check:hause": "node node_modules/@chrishayuk/hause/scripts/consumer-sync.mjs",
 		"sync:larql": "tsx scripts/ingest-spec.ts",
+		"sync:models": "tsx scripts/sync-models.ts",
 		"check:larql": "tsx scripts/ingest-spec.ts --check",
 		"typecheck": "tsc --noEmit"
 	},

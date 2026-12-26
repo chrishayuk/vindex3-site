@@ -187,11 +187,11 @@ export function QueryVindex({ compact = false }: { compact?: boolean }) {
 		<section className="hause-grid py-16 sm:py-24">
 			<div className="col-span-12 md:col-start-2 md:col-span-9">
 				<p className="voice-evidence text-xs tracking-[0.14em] uppercase mb-3 opacity-50">
-					ASK VINDEX3 — THE DOCUMENTATION IS A DATABASE TOO
+					ASK VINDEX3
 				</p>
 				{!compact && (
 					<p className="voice-editorial text-2xl sm:text-3xl mb-8 max-w-2xl">
-						If the model is a database, the documentation should feel like one.
+						What would you like to know?
 					</p>
 				)}
 
@@ -449,14 +449,8 @@ export function QueryVindex({ compact = false }: { compact?: boolean }) {
 
 				{/* Always-present text fallback. */}
 				<p className="voice-evidence text-xs opacity-40 leading-relaxed max-w-2xl mt-10">
-					A deterministic resolver over the VINDEX knowledge graph, snapshot {SNAPSHOT.id} ({SNAPSHOT.date}):
-					question → five-word canonical form → entity and status resolution → typed explanation, rendered by HAUSE.
-					The {CANON.length} canonical answers are a warm cache and a conformance suite, not the knowledge — behind
-					them sit {ENTITIES.length} graph entities, the Record&apos;s gates as status nodes, and the specification
-					itself as a retrievable corpus. When no supported subgraph exists, Ask says so rather than guessing; the
-					graph is the authority, and the synthesis tier can only ever narrate it. The contract, in one line:
-					every answer names its source — a graph path, a spec passage, or a Record row — and when the current
-					VINDEX3 graph does not establish an answer, Ask refuses.
+					Your question is matched to the site’s own records, checked {SNAPSHOT.date}. If an AI writes any part of the answer, it can only
+					use those records. If they don’t cover your question, you’ll be told.
 				</p>
 			</div>
 		</section>

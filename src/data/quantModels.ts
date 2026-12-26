@@ -68,7 +68,7 @@ const GRANITE: QuantModel = {
 		{
 			label: "SOFTMAX ATTENTION",
 			layers: 40,
-			span: "0–39",
+			span: "0–34",
 			columns: [
 				{ id: "mlp.down", bits: 4.5 },
 				{ id: "mlp.gate", bits: 4.5 },
@@ -78,10 +78,12 @@ const GRANITE: QuantModel = {
 				{ id: "attn.q", bits: 4.5 },
 				{ id: "attn.v", bits: 4.5 },
 			],
+			// The last five layers keep their feed-forward tensors at 16 bits.
+			exceptions: [{ span: "35–39", bits: [16, 16, 16, 4.5, 4.5, 4.5, 4.5] }],
 		},
 	],
-	stack: { bytes: 2_221_671_460, weights: 3_145_728_000, effectiveBits: 4.5 },
-	throughput: "uniform ≈116 tok/s · this map ≈104 tok/s · +400 MB · 3.5× better in the tail",
+	stack: { bytes: 2_221_671_460, weights: 3_145_728_000, effectiveBits: 5.65 },
+	throughput: "uniform ≈116 tok/s · this map ≈104 tok/s · +431 MiB · 3.5× better in the tail",
 };
 
 const QWEN: QuantModel = {

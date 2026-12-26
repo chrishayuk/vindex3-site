@@ -14,6 +14,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 	const pages = [
 		"",
 		"/3.0",
+		"/models",
+		"/how-it-works",
+		"/under-the-hood",
 		"/status",
 		"/record",
 		"/why",

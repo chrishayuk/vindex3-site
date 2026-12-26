@@ -4,6 +4,9 @@ import { breadcrumbLd, techArticleLd } from "@chrishayuk/hause/seo";
 import Link from "next/link";
 import { ENTITIES } from "@/data/vindexGraph";
 import { conceptSlug } from "@/data/legibility";
+import { PLAIN_WORDS } from "@/data/plainWords";
+
+const START = ["layer", "attention", "expert", "container-dir", "system-graph-e", "quantisation-e"];
 
 export const metadata: Metadata = {
 	title: "LLM Concepts, Defined: The VINDEX Knowledge Graph",
@@ -13,12 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default function ConceptsIndexPage() {
-	const groups = new Map<string, typeof ENTITIES>();
-	for (const e of ENTITIES) {
-		const g = groups.get(e.group) ?? [];
-		g.push(e);
-		groups.set(e.group, g);
-	}
+	const rest = ENTITIES.filter((e) => !START.includes(e.id)).sort((a, b) => PLAIN_WORDS[a.id].name.localeCompare(PLAIN_WORDS[b.id].name));
 	return (
 		<main>
 			<JsonLd
@@ -39,38 +37,18 @@ export default function ConceptsIndexPage() {
 					{ name: "The Concepts", url: "https://vindex3.org/concepts" },
 				])}
 			/>
-			<section className="hause-grid pt-20 pb-8">
-				<div className="col-span-12 md:col-start-2 md:col-span-9">
-					<p className="voice-evidence text-xs tracking-[0.14em] uppercase opacity-50 mb-4">
-						THE VINDEX KNOWLEDGE GRAPH · {ENTITIES.length} ENTITIES
-					</p>
-					<h1 className="voice-editorial text-4xl sm:text-6xl leading-[1.02] m-0">ONE GRAPH, EVERY SURFACE</h1>
-					<p className="voice-system text-sm sm:text-base opacity-70 leading-relaxed max-w-2xl mt-6 m-0">
-						These are not glossary entries anyone maintains. Each page is a projection of one knowledge-graph
-						entity — the same record Ask answers from, the Anatomy renders, and the Explorer&apos;s DESCRIBE
-						reaches. Definitions cannot drift, because there is one set of them.
-					</p>
-				</div>
+			<section className="hause-grid pt-8 pb-20 sm:pt-12 sm:pb-28">
+				<h1 className="col-span-12 voice-editorial text-5xl sm:text-7xl leading-[1]">Words, explained.</h1>
+				<ul className="col-span-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10 list-none p-0 mt-12 sm:mt-16">
+					{START.map((id) => <li key={id}><Link href={`/concepts/${conceptSlug(id)}`} className="group block"><span className="voice-editorial block text-3xl group-hover:underline underline-offset-4 decoration-1">{PLAIN_WORDS[id].name}</span><span className="voice-system block text-lg leading-relaxed opacity-80 mt-3">{PLAIN_WORDS[id].says}</span></Link></li>)}
+				</ul>
 			</section>
-			{[...groups.entries()].map(([group, entities]) => (
-				<section key={group} className="hause-grid py-6">
-					<div className="col-span-12 md:col-start-2 md:col-span-9">
-						<p className="voice-evidence text-xs tracking-[0.14em] uppercase opacity-50 mb-3">{group}</p>
-						<div className="flex flex-wrap gap-2">
-							{entities.map((e) => (
-								<Link
-									key={e.id}
-									href={`/concepts/${conceptSlug(e.id)}`}
-									className="voice-evidence text-[11px] px-3 py-1.5 border opacity-80 hover:opacity-100"
-									style={{ borderColor: "var(--color-mist)" }}
-								>
-									{e.display}
-								</Link>
-							))}
-						</div>
-					</div>
-				</section>
-			))}
+			<section className="hause-grid border-t py-16 sm:py-20" style={{ borderColor: "var(--color-mist)" }}>
+				<h2 className="col-span-12 lg:col-span-3 voice-editorial text-3xl">More words</h2>
+				<ul className="col-span-12 lg:col-span-9 flex flex-wrap gap-x-7 gap-y-3 list-none p-0 mt-8 lg:mt-0">
+					{rest.map((e) => <li key={e.id}><Link href={`/concepts/${conceptSlug(e.id)}`} className="voice-system text-lg hover:underline underline-offset-4">{PLAIN_WORDS[e.id].name}</Link></li>)}
+				</ul>
+			</section>
 		</main>
 	);
 }

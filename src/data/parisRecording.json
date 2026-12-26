@@ -1,6 +1,6 @@
 {
   "source": "observatory/public/recordings/gemma-paris-v3.jsonl",
-  "commit": "283012718a6db0a69e14dfdc4929b342ec94f93a",
+  "commit": "bccd97049039f058afe26eee71ce9d5ff81a6cb8",
   "sha256": "12cdf4d9d06f5675233d71556c2158702cff88dd89efe42af72ab9dfb345dbd4",
   "identity": {
     "run_id": "gemma3-4b-france-lens",

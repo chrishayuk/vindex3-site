@@ -3,7 +3,8 @@ import { CiteThis } from "@/components/CiteThis";
 import { citeMeta } from "@/data/citation";
 import { JsonLd } from "@chrishayuk/hause/components/JsonLd";
 import { breadcrumbLd, techArticleLd } from "@chrishayuk/hause/seo";
-import { Hero } from "@chrishayuk/hause/components/forms/Hero";
+import { ChapterOpening } from "@/components/ChapterOpening";
+import { FullDetail } from "@/components/FullDetail";
 import { Answer } from "@chrishayuk/hause/components/forms/Answer";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Observation } from "@chrishayuk/hause/components/forms/Observation";
@@ -54,11 +55,8 @@ export default function LifecyclePage() {
 					{ name: "The Lifecycle", url: "https://vindex3.org/lifecycle" },
 				])}
 			/>
-			<Hero
-				kicker="THE LIFECYCLE · CANDIDATE SPEC §18–20 · LQL"
-				title="A CONTAINER HAS A LIFE"
-				dek="Encoding is where a container is born, not where the story ends. The same artifact is bound, questioned, executed, watched, changed, compared, made durable, and maintained — each verb with a stated guarantee."
-			/>
+			<ChapterOpening path="/lifecycle" />
+		<FullDetail>
 
 			<Answer
 				id="what-is-the-lifecycle"
@@ -196,6 +194,7 @@ export default function LifecyclePage() {
 					</ul>
 				</div>
 			</section>
-		</main>
+		</FullDetail>
+	</main>
 	);
 }

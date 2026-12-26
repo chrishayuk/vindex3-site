@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Hero } from "@chrishayuk/hause/components/forms/Hero";
+import { ChapterOpening } from "@/components/ChapterOpening";
+import { FullDetail } from "@/components/FullDetail";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Connection } from "@chrishayuk/hause/components/forms/Connection";
 import { StudyRoom, StudySequence } from "@chrishayuk/hause/components/exhibition/Study";
@@ -13,18 +14,18 @@ export const metadata: Metadata = {
 
 const capabilities = [
 	{ name: "Encode & inspect", detail: "Admit local checkpoints or Hugging Face sources, build the system graph, encode and inspect a container. Admission and operand closure determine support.", boundary: "A recognized model family is not a guarantee that every checkpoint is admissible.", source: "docs/vindex3/what-is-vindex3.md" },
-	{ name: "Run & distribute", detail: "Execute the canonical component program on CPU or scoped Metal backends, maintain sessions and serve HTTP. CPU dense FFN workers and stateless softmax-prefix layer workers are implemented.", boundary: "Remote KV, grid placement and remote Metal/KDA/MLA workers remain outside that scope. Multimodal embedding handoff is still refused.", source: "docs/vindex3/runtime-followups.md" },
+	{ name: "Run & distribute", detail: "Execute the canonical component program on CPU or scoped Metal backends, maintain sessions and serve HTTP. CPU dense FFN workers and stateless softmax-prefix layer workers are implemented.", boundary: "Remote KV, grid placement and remote Metal/KDA/MLA workers remain outside that scope. Image input works for some models through larql run --image on the CPU, given matching vision weights from the same family; anything else is refused.", source: "docs/vindex3/runtime-followups.md" },
 	{ name: "Represent & measure", detail: "Compile NVFP4, K-quants or plugin encodings with role policies and protected projections. Keep canonical bytes in an archival container or emit a derived deployment image. Measure a candidate against a reference over a sealed token bank.", boundary: "A smaller pack is not behavioral approval. Receipts establish measurement admissibility; a separate declared decision governs acceptance.", source: "docs/vindex3/representation.md" },
 	{ name: "Observe & read", detail: "Record carrier writes from the canonical decode traversal with provenance and receipts. Optional logit lenses and per-head capture expose declared views. The Observatory validates and replays recordings.", boundary: "Replaying a recording does not execute a model. A projection or additive head decomposition is descriptive evidence, not a causal result.", source: "docs/vindex3/observation-and-intervention.md" },
 	{ name: "Intervene & compare", detail: "Use observe --intervene for declared carrier changes and in-kernel head counterfactuals. Record the manipulation, vector provenance and intervention firings alongside the run.", boundary: "Head intervention currently covers CPU softmax decode. MLA, conv-QKV, batch prefill and Metal head intervention remain outside it. There is no separate intervene command.", source: "docs/vindex3/observation-and-intervention.md" },
-	{ name: "Extend & query", detail: "Unix plugins can register codecs, encoders, lowering providers and continuation providers. LQL retains extraction, query, patch and compilation surfaces across the supported generations.", boundary: "Plugins must be explicitly named and match the host compiler and larql-vindex commit. Generation selection remains deliberate; automatic extraction still chooses VINDEX2.", source: "docs/vindex3/plugins.md" },
+	{ name: "Extend & query", detail: "Unix plugins can register codecs, encoders, lowering providers and continuation providers. LQL retains extraction, query, patch and compilation surfaces across the supported generations.", boundary: "Plugins must be explicitly named and match the host compiler and larql-vindex commit. New extraction writes VINDEX3 by default since 6 November 2026; VINDEX2 containers still open and run, and can be asked for by name.", source: "docs/vindex3/plugins.md" },
 ];
 
 export default function StatusPage() {
 	const facts = CURRENT.facts;
 	return <main className="current-status">
-		<Hero kicker={`CURRENT IMPLEMENTATION · REVIEWED ${CURRENT.reviewed}`} title="A MODEL CAN LEAVE A RECORD"
-			dek="Encode its structure. Run its program. Change its representation. Observe what it writes, then test what changes when you intervene. Each capability carries its own boundary." />
+		<ChapterOpening path="/status" />
+		<FullDetail>
 		<StudyRoom label={`${CURRENT.label} · ${CURRENT.commit.slice(0, 8)}`} title="The version and the implementation have different clocks."
 			description="These facts come from the LARQL checkout linked below. The published CLI and the candidate format keep their own versions; neither promises every capability in this checkout.">
 			<dl className="current-facts">
@@ -34,10 +35,11 @@ export default function StatusPage() {
 					["Planner schema", facts.constants.PLAN_SCHEMA],
 					["Planner semantics", facts.constants.PLANNER_SEMANTICS_VERSION],
 					["Automatic extraction", facts.constants.DEFAULT_EXTRACTION_GENERATION],
-					["Published CLI", `vindex ${RELEASE.cli.version}`],
+					["Published engine", `larql ${RELEASE.larqlCli.version}`],
+					["Published format CLI", `vindex ${RELEASE.cli.version}`],
 				].map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}
 			</dl>
-			<p><a href={sourceLink("docs/generated/current-facts.md")}>Machine-derived checkout facts →</a> · <a href={RELEASE.cli.href}>Published release →</a></p>
+			<p><a href={sourceLink("docs/generated/current-facts.md")}>Machine-derived checkout facts →</a> · <a href={RELEASE.larqlCli.href}>Published release →</a></p>
 			{facts.provenance.dirty && <p>This snapshot includes local, uncommitted work. The linked commit alone does not reproduce those edits; the export retains source hashes.</p>}
 		</StudyRoom>
 		<Statement presentation="room" text="Observation makes a record." continuation="Intervention tests a consequence." />
@@ -72,5 +74,6 @@ export default function StatusPage() {
 		</StudyRoom>
 		<Connection text="The August and September measurements retain their original dates and scope. The current implementation adds capabilities; it does not retroactively strengthen an older experiment."
 			links={[{ href: "/get-started", label: "THE RECORDED ON-RAMP" }, { href: "/ladder", label: "THE EVIDENCE RECORD" }, { href: "/3.0", label: "THE CANDIDATE FORMAT" }]} />
+	</FullDetail>
 	</main>;
 }

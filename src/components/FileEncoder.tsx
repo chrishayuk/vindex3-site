@@ -175,7 +175,7 @@ export function FileEncoder() {
 								transition: "opacity var(--motion-considered) var(--ease-hause)",
 							}}
 						>
-							<span className="voice-evidence text-[9px] tracking-[0.06em] uppercase whitespace-nowrap px-1 opacity-60">
+							<span className="hidden sm:inline voice-evidence text-[9px] tracking-[0.06em] uppercase whitespace-nowrap px-1 opacity-60">
 								{s.name}
 							</span>
 						</div>
@@ -193,6 +193,7 @@ export function FileEncoder() {
 					</div>
 				</div>
 				<p className="voice-evidence text-[10px] opacity-40 mb-6">
+					<span className="sm:hidden">{tableStructures.map((s) => s.name).join(", ")}. </span>
 					tables drawn magnified — {fmtBytes(tablesBytes)} of structure ahead of {fmtBytes(payloadBytes)} of weights
 				</p>
 
