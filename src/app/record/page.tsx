@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Hero } from "@chrishayuk/hause/components/forms/Hero";
+import { ChapterOpening } from "@/components/ChapterOpening";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Connection } from "@chrishayuk/hause/components/forms/Connection";
 import { StudyRoom, StudySequence } from "@chrishayuk/hause/components/exhibition/Study";
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function RecordPage() {
 	return <main>
-		<Hero kicker="III · THE EVIDENCE" title="THE EXECUTION IS A RECORD." dek="A computation should survive the computation. A canonical recording preserves what the execution wrote, where it wrote it and which declared reader inspected it. No model needs to be running to inspect those values again." />
+		<ChapterOpening path="/record" />
 		<section className="hause-grid py-16"><div className="col-span-12 md:col-start-2 md:col-span-9"><RecordExhibit /></div></section>
 		<StudyRoom id="observe" label="OBSERVE → RECORD → REPLAY" title="Every write has an address.">
 			<StudySequence label="THE SAME EXECUTION, MADE INSPECTABLE" steps={[

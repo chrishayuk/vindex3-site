@@ -105,9 +105,9 @@ export default function ExplorerPage() {
 	return (
 		<main>
 			<Hero
-				kicker="THE EXPLORER · PROFILE PUBLIC_EXPLORER · READ-ONLY"
-				title="ENTER A MODEL"
-				dek="Most model sites let you download, run, chat. Here you enter, inspect, query, walk — because the model is the database, as an interaction, not a metaphor."
+				kicker="EXPLORER"
+				title="Look inside a model."
+				dek="This is a real VINDEX3 folder with a tiny, made-up model in it. Press a command to see its layers and parts. You can’t break anything."
 			/>
 
 			<VindexTerminal />

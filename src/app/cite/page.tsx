@@ -51,9 +51,9 @@ export default function CitePage() {
 			/>
 
 			<Hero
-				kicker="THE REFERENCE DESK · 3.0 CANDIDATE"
-				title="CITE THE VERSION, NOT THE SITE"
-				dek="A specification that changes underneath you is a specification nobody can cite. The version is the object: it has an author, a date, a canonical URL, and a status only the Record can move. Take the reference below, in whichever form your bibliography speaks."
+				kicker="HOW TO CITE"
+				title="Quote it properly."
+				dek="Copy a ready-made reference below. Cite the version, not the website, so readers can find exactly what you read."
 			/>
 
 			<Answer

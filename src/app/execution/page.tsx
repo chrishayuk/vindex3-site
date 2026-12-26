@@ -6,7 +6,7 @@ import { CiteThis } from "@/components/CiteThis";
 import { citeMeta } from "@/data/citation";
 import { JsonLd } from "@chrishayuk/hause/components/JsonLd";
 import { breadcrumbLd, techArticleLd } from "@chrishayuk/hause/seo";
-import { Hero } from "@chrishayuk/hause/components/forms/Hero";
+import { ChapterOpening } from "@/components/ChapterOpening";
 import { Answer } from "@chrishayuk/hause/components/forms/Answer";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Observation } from "@chrishayuk/hause/components/forms/Observation";
@@ -55,11 +55,7 @@ export default function ExecutionPage() {
 					{ name: "Execution", url: "https://vindex3.org/execution" },
 				])}
 			/>
-			<Hero
-				kicker="EXECUTION · LIVING SPEC §8 · ABI §8.3"
-				title="FROM DESCRIPTION TO COMPUTATION"
-				dek="A component says what part of the system it is. Its execution surface says what the generic operations need to run it — every value fully resolved when the container was built."
-			/>
+			<ChapterOpening path="/execution" />
 
 			<CurrentStatus />
 

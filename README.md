@@ -6,7 +6,7 @@ This site keeps those different kinds of evidence visible.
 
 ## Current review
 
-Reviewed 2026-09-27 against LARQL `283012718a6db0a69e14dfdc4929b342ec94f93a`
+Reviewed 2026-12-26 against LARQL `bccd97049039f058afe26eee71ce9d5ff81a6cb8`
 (a clean snapshot of GitHub `main`) and HAUSE
 `60efcd6555bb688676944f891da1076f888ccda0`, the same library revision as the
 local hause.design checkout. The original LARQL working branch was not changed.

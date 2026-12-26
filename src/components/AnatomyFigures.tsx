@@ -64,7 +64,7 @@ function Box({
 	return (
 		<Tag
 			onClick={onClick}
-			className={`border text-center ${small ? "px-5 py-3 min-w-32" : "px-6 py-4 w-full max-w-md"}`}
+			className={`border text-center ${small ? "px-3 sm:px-5 py-3 min-w-24 sm:min-w-32" : "px-6 py-4 w-full max-w-md"}`}
 			style={{
 				borderColor: lit ? "var(--color-accent)" : "var(--color-mist)",
 				background: "var(--bg)",

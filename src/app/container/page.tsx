@@ -4,7 +4,7 @@ import { CiteThis } from "@/components/CiteThis";
 import { citeMeta } from "@/data/citation";
 import { JsonLd } from "@chrishayuk/hause/components/JsonLd";
 import { breadcrumbLd, techArticleLd } from "@chrishayuk/hause/seo";
-import { Hero } from "@chrishayuk/hause/components/forms/Hero";
+import { ChapterOpening } from "@/components/ChapterOpening";
 import { Answer } from "@chrishayuk/hause/components/forms/Answer";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Observation } from "@chrishayuk/hause/components/forms/Observation";
@@ -57,11 +57,7 @@ export default function ContainerPage() {
 					{ name: "The Container", url: "https://vindex3.org/container" },
 				])}
 			/>
-			<Hero
-				kicker="THE CONTAINER · CANDIDATE SPEC §4–5"
-				title="ONE DIRECTORY, ONE ROOT"
-				dek="A VINDEX3 container is not a single blob. It is a directory whose every part is named, addressable, and explained — this page walks all of them."
-			/>
+			<ChapterOpening path="/container" />
 
 			<CurrentStatus />
 

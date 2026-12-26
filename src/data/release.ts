@@ -28,6 +28,12 @@ export const RELEASE = {
 		released: "2026-09-02",
 		href: `${LARQL_REPO}/releases/tag/vindex-v0.8.0`,
 	},
+	/** The published `larql` engine: runs, checks and serves containers. */
+	larqlCli: {
+		version: "0.8.0",
+		released: "2026-12-24",
+		href: `${LARQL_REPO}/releases/tag/v0.8.0`,
+	},
 	/** The specification the site documents. */
 	spec: {
 		status: "Candidate",
@@ -44,6 +50,12 @@ export const RELEASE = {
 	},
 } as const;
 
+const LATEST = `${LARQL_REPO}/releases/latest/download`;
+/** The asset names are the ones on the v0.8.0 release. */
+export const INSTALL = {
+	mac: `curl -L ${LATEST}/larql-aarch64-apple-darwin.tar.gz | tar xz\nsudo mv larql-aarch64-apple-darwin/larql* /usr/local/bin/`,
+} as const;
+
 /** "V0.8.0 · RELEASED" — the Explorer's transport badge. */
 export function cliBadge(): string {
 	return `V${RELEASE.cli.version} · RELEASED`;
@@ -52,15 +64,15 @@ export function cliBadge(): string {
 /** "The release" link, pointed at the version that actually is current. */
 export function releaseLink(): { href: string; label: string; external: true } {
 	return {
-		href: RELEASE.cli.href,
-		label: `The release · vindex ${RELEASE.cli.version}`,
+		href: RELEASE.larqlCli.href,
+		label: `The release · LARQL ${RELEASE.larqlCli.version}`,
 		external: true,
 	};
 }
 
 /** Repository capabilities are not a claim about published binary availability. */
 export const CURRENT = {
- reviewed: "2026-09-27",
+ reviewed: "2026-12-26",
  facts,
  commit: facts.provenance.git_commit,
  label: facts.provenance.dirty ? "LOCAL WORK · DIRTY CHECKOUT" : "SOURCE CHECKOUT",

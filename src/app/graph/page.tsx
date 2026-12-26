@@ -3,7 +3,7 @@ import { CiteThis } from "@/components/CiteThis";
 import { citeMeta } from "@/data/citation";
 import { JsonLd } from "@chrishayuk/hause/components/JsonLd";
 import { breadcrumbLd, techArticleLd } from "@chrishayuk/hause/seo";
-import { Hero } from "@chrishayuk/hause/components/forms/Hero";
+import { ChapterOpening } from "@/components/ChapterOpening";
 import { Answer } from "@chrishayuk/hause/components/forms/Answer";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Observation } from "@chrishayuk/hause/components/forms/Observation";
@@ -55,11 +55,7 @@ export default function GraphPage() {
 					{ name: "The System Graph", url: "https://vindex3.org/graph" },
 				])}
 			/>
-			<Hero
-				kicker="THE SYSTEM GRAPH · LIVING SPEC §5–6 · GRAPH_SCHEMA 6"
-				title="COMPONENTS, OBJECTS, EDGES"
-				dek="Everything VINDEX3 knows about a model, it knows as a graph — judged once when the container is built, stored verbatim inside it, and read by everything downstream."
-			/>
+			<ChapterOpening path="/graph" />
 
 			<Answer
 				id="what-is-the-system-graph"

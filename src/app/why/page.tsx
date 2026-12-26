@@ -3,7 +3,7 @@ import { CiteThis } from "@/components/CiteThis";
 import { citeMeta } from "@/data/citation";
 import { JsonLd } from "@chrishayuk/hause/components/JsonLd";
 import { breadcrumbLd, techArticleLd } from "@chrishayuk/hause/seo";
-import { Hero } from "@chrishayuk/hause/components/forms/Hero";
+import { ChapterOpening } from "@/components/ChapterOpening";
 import { Answer } from "@chrishayuk/hause/components/forms/Answer";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Observation } from "@chrishayuk/hause/components/forms/Observation";
@@ -51,11 +51,7 @@ export default function WhyPage() {
 					{ name: "The Physics", url: "https://vindex3.org/why" },
 				])}
 			/>
-			<Hero
-				kicker="FIRST PRINCIPLES · WHY A FILE FORMAT MATTERS"
-				title="THE PHYSICS"
-				dek="What a model is made of, why it is hard to move, and why the file format — of all things — is where the battle is actually fought."
-			/>
+			<ChapterOpening path="/why" />
 
 			<Answer
 				id="why-does-the-format-matter"

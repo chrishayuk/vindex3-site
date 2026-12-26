@@ -2,7 +2,7 @@ import { CurrentStatus } from "@/components/CurrentStatus";
 import type { Metadata } from "next";
 import { CiteThis } from "@/components/CiteThis";
 import { citeMeta } from "@/data/citation";
-import { Hero } from "@chrishayuk/hause/components/forms/Hero";
+import { ChapterOpening } from "@/components/ChapterOpening";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Observation } from "@chrishayuk/hause/components/forms/Observation";
 import { Connection } from "@chrishayuk/hause/components/forms/Connection";
@@ -50,11 +50,7 @@ export default function DiscoveryPage() {
 					{ name: "Discovering the Map", url: "https://vindex3.org/discovery" },
 				])}
 			/>
-			<Hero
-				kicker="DISCOVERING THE MAP · SENSITIVITY-1A/1B/1B′/1C · RECORDED · GRANITE-4.1-3B"
-				title="WE CAN STORE A PRECISION MAP. BUT WHO WRITES IT?"
-				dek="The quantization chapter ends at the map — representation decisions over components, held to evidence. This is the harder question underneath it: can anything cheap discover those decisions automatically? Four attempts, each measured against ground truth. Four instructive failures."
-			/>
+			<ChapterOpening path="/discovery" />
 
 			<CurrentStatus />
 

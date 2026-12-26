@@ -4,7 +4,7 @@ import { CiteThis } from "@/components/CiteThis";
 import { citeMeta } from "@/data/citation";
 import { JsonLd } from "@chrishayuk/hause/components/JsonLd";
 import { breadcrumbLd, techArticleLd } from "@chrishayuk/hause/seo";
-import { Hero } from "@chrishayuk/hause/components/forms/Hero";
+import { ChapterOpening } from "@/components/ChapterOpening";
 import { Answer } from "@chrishayuk/hause/components/forms/Answer";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Observation } from "@chrishayuk/hause/components/forms/Observation";
@@ -56,11 +56,7 @@ export default function BytesPage() {
 					{ name: "The Bytes", url: "https://vindex3.org/bytes" },
 				])}
 			/>
-			<Hero
-				kicker="THE BYTES · LEGACY IMPORT / INTERCHANGE · LYRW v2"
-				title="DOWN TO THE BYTE"
-				dek="LYRW v2 is the legacy expert-bank import/interchange layout — a binary format simple enough to read with a ruler. This page preserves its anatomy; the normative graph container uses tensor-table segments."
-			/>
+			<ChapterOpening path="/bytes" />
 
 			<CurrentStatus detail="This exhibit describes the legacy LYRW v2 bank layout. ADR-0027 places it outside the normative VINDEX3 3.0 graph-container contract; graph representations currently use tensor-table segments." />
 

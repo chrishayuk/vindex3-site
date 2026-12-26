@@ -6,7 +6,7 @@ import { citationMeta } from "@chrishayuk/hause/cite";
 import { Provenance } from "@chrishayuk/hause/components/forms/Provenance";
 import { Citation } from "@chrishayuk/hause/components/forms/Citation";
 import { SPEC, SPEC_HISTORY } from "@/data/citation";
-import { Hero } from "@chrishayuk/hause/components/forms/Hero";
+import { ChapterOpening } from "@/components/ChapterOpening";
 import { Answer } from "@chrishayuk/hause/components/forms/Answer";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Ladder } from "@chrishayuk/hause/components/forms/Ladder";
@@ -40,11 +40,7 @@ export default function VersionPage() {
 				])}
 			/>
 
-			<Hero
-				kicker="THE VERSION · 3.0 CANDIDATE · GRAPH SCHEMA 6 · 2026-08-30"
-				title="VINDEX3 3.0"
-				dek="One page, one answer: what 3.0 claims, what already holds each claim up, and exactly what remains before Candidate becomes Final. When the named gates pass, this page flips — same URL, same six claims."
-			/>
+			<ChapterOpening path="/3.0" />
 
 			<CurrentStatus />
 
@@ -108,7 +104,7 @@ export default function VersionPage() {
 
 			<Observation
 				label="WHAT REMAINS BEFORE FINAL"
-				text="The ontology and typed-state lifts remain closed within graph schema 6. ADR-0027 (2026-09-26) has now chosen the shape-convergence direction: a normative graph container and legacy-only LYRW bank input. Its full execution is pending. The required/optional freeze, independent reader and conformance harness, held-out architecture test, default flip and remaining shape-independent evidence rows remain work toward Final. Bank-only ABI fixtures no longer automatically count as 3.0 conformance evidence."
+				text="The ontology and typed-state lifts remain closed within graph schema 6. ADR-0027 (2026-09-26) has now chosen the shape-convergence direction: a normative graph container and legacy-only LYRW bank input. Its full execution is pending. The required/optional freeze, independent reader and conformance harness, held-out architecture test and remaining shape-independent evidence rows remain work toward Final. Bank-only ABI fixtures no longer automatically count as 3.0 conformance evidence."
 			/>
 
 			<Observation
