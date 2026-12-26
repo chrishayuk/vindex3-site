@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { CiteThis } from "@/components/CiteThis";
 import { citeMeta } from "@/data/citation";
 import { ChapterOpening } from "@/components/ChapterOpening";
+import { FullDetail } from "@/components/FullDetail";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Observation } from "@chrishayuk/hause/components/forms/Observation";
 import { Connection } from "@chrishayuk/hause/components/forms/Connection";
@@ -51,6 +52,7 @@ export default function DiscoveryPage() {
 				])}
 			/>
 			<ChapterOpening path="/discovery" />
+		<FullDetail>
 
 			<CurrentStatus />
 
@@ -97,6 +99,7 @@ export default function DiscoveryPage() {
 			/>
 
 			<CiteThis slug="/discovery" />
-		</main>
+		</FullDetail>
+	</main>
 	);
 }

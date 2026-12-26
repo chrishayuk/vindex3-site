@@ -1,3 +1,4 @@
+import { PLAIN_WORDS } from "@/data/plainWords";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -54,60 +55,22 @@ export default async function AskAnswerPage({ params }: { params: Promise<{ slug
 					{ name: titleCase(c.summary), url },
 				])}
 			/>
-			<section className="hause-grid pt-20 pb-8">
-				<div className="col-span-12 md:col-start-2 md:col-span-9">
-					<p className="voice-evidence text-xs tracking-[0.14em] uppercase opacity-50 mb-4">
-						A CANONICAL ANSWER · FROM THE VINDEX KNOWLEDGE GRAPH
+			<section className="hause-grid pt-8 pb-16 sm:pt-16 sm:pb-24">
+				<div className="col-span-12 lg:col-span-8">
+					<h1 className="voice-editorial text-4xl sm:text-6xl leading-[1.05]">{titleCase(c.summary)}</h1>
+					<p className="voice-system text-lg sm:text-xl leading-relaxed mt-8 opacity-90">{c.answer}</p>
+					{c.record && <p className="voice-system text-base mt-5" style={{ color: "var(--color-accent)" }}>{c.record.note}</p>}
+					<p className="flex flex-wrap gap-x-8 gap-y-2 mt-10 voice-system text-lg">
+						<Link href="/ask" className="underline underline-offset-4">Ask something else</Link>
+						<Link href="/explorer" className="underline underline-offset-4">Look inside a model</Link>
 					</p>
-					<h1 className="voice-editorial text-3xl sm:text-5xl leading-[1.05] m-0">{titleCase(c.summary)}</h1>
 				</div>
-			</section>
-			<section className="hause-grid py-8">
-				<div className="col-span-12 md:col-start-2 md:col-span-8">
-					<p className="voice-system text-base sm:text-lg leading-relaxed m-0 opacity-90">{c.answer}</p>
-					{c.record && (
-						<p className="voice-evidence text-[11px] mt-4 m-0" style={{ color: "var(--color-accent)" }}>
-							{c.record.status} · {c.record.note}
-						</p>
-					)}
-				</div>
-			</section>
-			{related.length > 0 && (
-				<section className="hause-grid py-8">
-					<div className="col-span-12 md:col-start-2 md:col-span-9">
-						<p className="voice-evidence text-xs tracking-[0.14em] uppercase opacity-50 mb-3">RELATED</p>
-						<div className="flex flex-wrap gap-2">
-							{related.map((e) => (
-								<Link
-									key={e.id}
-									href={`/concepts/${conceptSlug(e.id)}`}
-									className="voice-evidence text-[11px] px-3 py-1.5 border opacity-80 hover:opacity-100"
-									style={{ borderColor: "var(--color-mist)" }}
-								>
-									{e.display}
-								</Link>
-							))}
-						</div>
-					</div>
-				</section>
-			)}
-			<section className="hause-grid py-10">
-				<div className="col-span-12 md:col-start-2 md:col-span-9 flex flex-wrap gap-x-6 gap-y-2">
-					<Link
-						href="/ask"
-						className="voice-evidence text-[11px] tracking-[0.1em] uppercase border-b pb-0.5 opacity-70 hover:opacity-100"
-						style={{ borderColor: "var(--color-accent)" }}
-					>
-						ASK IT LIVE — THE INTERACTIVE SURFACE →
-					</Link>
-					<Link
-						href="/explorer"
-						className="voice-evidence text-[11px] tracking-[0.1em] uppercase border-b pb-0.5 opacity-70 hover:opacity-100"
-						style={{ borderColor: "var(--color-accent)" }}
-					>
-						INTERROGATE A REAL CONTAINER →
-					</Link>
-				</div>
+				{related.length > 0 && (
+					<nav aria-label="Words used here" className="col-span-12 lg:col-start-10 lg:col-span-3 mt-12 lg:mt-3">
+						<h2 className="voice-system text-lg opacity-75">Words used here</h2>
+						<ul className="list-none p-0 mt-4">{related.map((e) => <li key={e.id} className="mt-2"><Link href={`/concepts/${conceptSlug(e.id)}`} className="voice-editorial text-xl underline decoration-1 underline-offset-4">{PLAIN_WORDS[e.id].name}</Link></li>)}</ul>
+					</nav>
+				)}
 			</section>
 		</main>
 	);

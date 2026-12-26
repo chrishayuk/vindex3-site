@@ -3,6 +3,7 @@ import { CiteThis } from "@/components/CiteThis";
 import { citeMeta } from "@/data/citation";
 import Link from "next/link";
 import { ChapterOpening } from "@/components/ChapterOpening";
+import { FullDetail } from "@/components/FullDetail";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Observation } from "@chrishayuk/hause/components/forms/Observation";
 import { Decomposition } from "@chrishayuk/hause/components/forms/Decomposition";
@@ -150,6 +151,7 @@ export default async function QuantizationPage({
 				])}
 			/>
 			<ChapterOpening path="/quantization" />
+		<FullDetail>
 
 			<Answer
 				id="what-is-llm-quantization"
@@ -292,6 +294,7 @@ export default async function QuantizationPage({
 			/>
 
 			<CiteThis slug="/quantization" />
-		</main>
+		</FullDetail>
+	</main>
 	);
 }

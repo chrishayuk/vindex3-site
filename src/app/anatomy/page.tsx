@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CiteThis } from "@/components/CiteThis";
 import { citeMeta } from "@/data/citation";
 import { ChapterOpening } from "@/components/ChapterOpening";
+import { FullDetail } from "@/components/FullDetail";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Observation } from "@chrishayuk/hause/components/forms/Observation";
 import { Anatomy } from "@chrishayuk/hause/components/forms/Anatomy";
@@ -52,6 +53,7 @@ export default function AnatomyPage() {
 				])}
 			/>
 			<ChapterOpening path="/anatomy" />
+		<FullDetail>
 
 			<Statement text="layer.17.mlp.down_proj reads like a filename — until you know the machine it names." />
 
@@ -155,6 +157,7 @@ export default function AnatomyPage() {
 			/>
 
 			<CiteThis slug="/anatomy" />
-		</main>
+		</FullDetail>
+	</main>
 	);
 }

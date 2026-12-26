@@ -7,6 +7,7 @@ import { Provenance } from "@chrishayuk/hause/components/forms/Provenance";
 import { Citation } from "@chrishayuk/hause/components/forms/Citation";
 import { SPEC, SPEC_HISTORY } from "@/data/citation";
 import { ChapterOpening } from "@/components/ChapterOpening";
+import { FullDetail } from "@/components/FullDetail";
 import { Answer } from "@chrishayuk/hause/components/forms/Answer";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Ladder } from "@chrishayuk/hause/components/forms/Ladder";
@@ -41,6 +42,7 @@ export default function VersionPage() {
 			/>
 
 			<ChapterOpening path="/3.0" />
+		<FullDetail>
 
 			<CurrentStatus />
 
@@ -128,6 +130,7 @@ export default function VersionPage() {
 				kicker="CITE THE SPECIFICATION"
 				note="Cite the version, not the website: this URL is durable, and 3.1 will be a different object rather than a silent edit of this one. No DOI appears above because none has been registered — a reference carrying an author, a date, a version and a canonical URL is complete without one."
 			/>
-		</main>
+		</FullDetail>
+	</main>
 	);
 }

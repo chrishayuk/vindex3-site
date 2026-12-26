@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ChapterOpening } from "@/components/ChapterOpening";
+import { FullDetail } from "@/components/FullDetail";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Connection } from "@chrishayuk/hause/components/forms/Connection";
 import { StudyRoom, StudySequence } from "@chrishayuk/hause/components/exhibition/Study";
@@ -24,6 +25,7 @@ export default function StatusPage() {
 	const facts = CURRENT.facts;
 	return <main className="current-status">
 		<ChapterOpening path="/status" />
+		<FullDetail>
 		<StudyRoom label={`${CURRENT.label} · ${CURRENT.commit.slice(0, 8)}`} title="The version and the implementation have different clocks."
 			description="These facts come from the LARQL checkout linked below. The published CLI and the candidate format keep their own versions; neither promises every capability in this checkout.">
 			<dl className="current-facts">
@@ -72,5 +74,6 @@ export default function StatusPage() {
 		</StudyRoom>
 		<Connection text="The August and September measurements retain their original dates and scope. The current implementation adds capabilities; it does not retroactively strengthen an older experiment."
 			links={[{ href: "/get-started", label: "THE RECORDED ON-RAMP" }, { href: "/ladder", label: "THE EVIDENCE RECORD" }, { href: "/3.0", label: "THE CANDIDATE FORMAT" }]} />
+	</FullDetail>
 	</main>;
 }

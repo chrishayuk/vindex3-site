@@ -1,3 +1,4 @@
+import { FullDetail } from "@/components/FullDetail";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@chrishayuk/hause/components/JsonLd";
@@ -56,6 +57,12 @@ export default function CitePage() {
 				dek="Copy a ready-made reference below. Cite the version, not the website, so readers can find exactly what you read."
 			/>
 
+			<Citation
+				record={SPEC}
+				kicker="THE CANONICAL REFERENCE"
+			/>
+
+			<FullDetail label="Cite one chapter, or check the history">
 			<Answer
 				id="how-do-i-cite-vindex3"
 				question="How do I cite VINDEX3?"
@@ -63,12 +70,6 @@ export default function CitePage() {
 			/>
 
 			<Provenance record={SPEC} history={SPEC_HISTORY} citeHref="#cite" />
-
-			<Citation
-				record={SPEC}
-				kicker="THE CANONICAL REFERENCE"
-				note="Four surfaces, one record. What you copy here is what this site declares in its head tags and in its structured data — the reference cannot drift from the page, because neither of them is written by hand."
-			/>
 
 			<Statement text="A claim that cannot be dated is a claim that cannot be defended." />
 
@@ -129,6 +130,7 @@ export default function CitePage() {
 					{ href: "/get-started", label: "RUN IT YOURSELF" },
 				]}
 			/>
+					</FullDetail>
 		</main>
 	);
 }

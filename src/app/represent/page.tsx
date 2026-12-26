@@ -5,6 +5,7 @@ import { CiteThis } from "@/components/CiteThis";
 import { citeMeta } from "@/data/citation";
 import Link from "next/link";
 import { ChapterOpening } from "@/components/ChapterOpening";
+import { FullDetail } from "@/components/FullDetail";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Observation } from "@chrishayuk/hause/components/forms/Observation";
 import { Evidence } from "@chrishayuk/hause/components/forms/Evidence";
@@ -55,6 +56,7 @@ export default function RepresentPage() {
 				])}
 			/>
 			<ChapterOpening path="/represent" />
+		<FullDetail>
 
 			<CurrentStatus />
 			<RepresentationLoop />
@@ -190,6 +192,7 @@ export default function RepresentPage() {
 			/>
 
 			<CiteThis slug="/represent" />
-		</main>
+		</FullDetail>
+	</main>
 	);
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CodeBlock } from "@chrishayuk/hause/components/CodeBlock";
-import { ContainerPicture, DamagePicture, DriftPicture, ParisPicture, ProblemPicture } from "@/components/HomePictures";
+import { ContainerPicture, DamagePicture, ParisPicture, ProblemPicture } from "@/components/HomePictures";
 import { Idea, SOLID } from "@/components/Idea";
 import { LookAround } from "@/components/LookAround";
 import { ModelPicker } from "@/components/ModelPicker";
@@ -14,13 +14,13 @@ export default function Home() {
 	return (
 		<main>
 			<Idea first title="The model is the database."
-				text="An AI model is usually a heap of numbers that one program knows how to load. VINDEX3 is an open format that keeps the numbers and says what each one is for. So you can run a model, question it and check it, all from the same files."
+				text="VINDEX3 is an open format for AI models. It keeps a model’s numbers and says what each part is for. So you can run a model, question it and check it."
 				actions={<><Link href="/get-started" className={BUTTON} style={SOLID}>Run a model</Link><Link href="/models" className={`${BUTTON} border`} style={{ borderColor: "var(--color-mist)" }}>See the models</Link></>}>
 				<ContainerPicture />
 			</Idea>
 			<Idea title="Most model files can't explain themselves."
-				text="They hold names and sizes. What each part does lives somewhere else, in the code that loads it. VINDEX3 writes it down next to the numbers."
-				more={["/why", "Why the format matters"]}>
+				text="They hold names and sizes, but not what each part does. VINDEX3 writes that down too."
+				more={["/graph", "How it knows"]}>
 				<ProblemPicture />
 			</Idea>
 			<Idea id="models" title={`${MODELS.length} models, ready to run.`}
@@ -29,19 +29,14 @@ export default function Home() {
 				<ModelPicker />
 			</Idea>
 			<Idea title="Change one bit and it knows."
-				text="Every part carries a fingerprint. We flipped a single bit in a 724 MB model and asked LARQL to check it. It named the damaged file and refused."
+				text="We flipped a single bit in a 724 MB model. LARQL found the damaged file and refused it."
 				more={["/authority", "How a model proves itself"]}>
 				<DamagePicture />
 			</Idea>
 			<Idea title="Watch an answer form."
-				text="Ask what the capital of France is, and look inside after every layer. For most of the way, Paris is nowhere. Then, in a few layers, it wins."
+				text="What is the capital of France? For most of the way, Paris is nowhere. Then, in a few layers, it wins."
 				more={["/record", "Open the recording"]}>
 				<ParisPicture layers={paris.layers.map(({ rank, logprob }) => ({ rank, p: Math.exp(logprob) }))} />
-			</Idea>
-			<Idea title="Smaller has to earn its place."
-				text="You can keep a smaller copy beside the original. Set how far the answers may drift, then measure. If a copy goes past the limit, it isn't used."
-				more={["/represent", "See the whole search"]}>
-				<DriftPicture />
 			</Idea>
 			<Idea title="Two steps to a running model."
 				text={<>Install LARQL, the engine that runs VINDEX3. Then name a model. This one is 726 MB. The answer shown is what it printed for us.</>}

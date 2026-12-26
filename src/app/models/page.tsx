@@ -1,3 +1,4 @@
+import { FullDetail } from "@/components/FullDetail";
 import type { Metadata } from "next";
 import { CodeBlock } from "@chrishayuk/hause/components/CodeBlock";
 import { Idea, SOLID } from "@/components/Idea";
@@ -39,15 +40,17 @@ function Row({ m }: { m: Model }) {
 
 /** Read from LARQL's docs/vindex3/status.md and the v0.8.0 release notes, 2026-12-26. */
 const LIMITS: [string, string][] = [
-	["Pictures", "Some of these models can see. Their image parts are stored, but these containers answer text only."],
-	["GPT-J", "The code runs a tiny test model. The real 6B model has not been run, so it isn't listed."],
-	["Kimi K3 and DeepSeek V4", "Neither has been run in full. They are test targets, not supported models."],
-	["Pythia 70M, 160M and 410M", "They run, but miss LARQL's stricter accuracy test, which compares against 64-bit arithmetic."],
-	["GPT-2 small and medium", "Use the CPU. On a Mac GPU their weights are rounded, and the answers drift further than we allow."],
+	["Pictures", "Some of these models can see, but for now they only answer text."],
+	["GPT-J", "Only a tiny test version has been run, so it isn’t listed."],
+	["Kimi K3 and DeepSeek V4", "Neither has been run in full."],
+	["Pythia 70M, 160M and 410M", "They run, but miss our stricter accuracy test."],
+	["GPT-2 small and medium", "Use the CPU. On a Mac GPU the answers drift too far."],
 ];
 
 export default function ModelsPage() {
 	const measured = MODELS.filter((m) => m.cpu).length;
+	const within = MODELS.filter((m) => m.cpu?.state === "within").length;
+	const tally: [number, string, string | undefined][] = [[within, "match on a CPU", "var(--color-accent)"], [measured - within, "tested, but don’t match or don’t run", undefined], [MODELS.length - measured, "not tested yet", undefined]];
 	return (
 		<main>
 			<Idea first title={`${MODELS.length} models, ready to run.`}
@@ -57,7 +60,11 @@ export default function ModelsPage() {
 			</Idea>
 			<section className="hause-grid py-20 sm:py-28 border-t" style={LINE}>
 				<h2 className="col-span-12 lg:col-span-7 voice-editorial text-4xl sm:text-6xl leading-none">Does it still give the same answers?</h2>
-				<p className="col-span-12 lg:col-span-7 voice-system text-lg sm:text-xl leading-relaxed opacity-85 mt-6">We ran the original model and the VINDEX3 copy on the same text and compared every prediction. “Matches” means the difference stayed inside a limit set in advance. {measured} of the {MODELS.length} have been through this test. <a href={sourceLink("docs/model-qualification.md")} className="border-b" style={{ borderColor: "var(--color-accent)" }}>How it is measured</a></p>
+				<p className="col-span-12 lg:col-span-7 voice-system text-lg sm:text-xl leading-relaxed opacity-85 mt-6">We gave the original and the copy the same text and compared them. {measured} of the {MODELS.length} have been tested so far.</p>
+				<div className="col-span-12 mt-10 grid grid-cols-3 gap-6 max-w-3xl">{tally.filter(([n]) => n > 0).map(([n, label, colour]) => <p key={label}><span className="voice-editorial block text-6xl sm:text-8xl leading-none" style={{ color: colour }}>{n}</span><span className="voice-system block text-base sm:text-lg opacity-85 mt-3">{label}</span></p>)}</div>
+			</section>
+			<FullDetail label="Every model, with its result">
+				<section className="hause-grid pb-16">
 				<div className="col-span-12 mt-12 overflow-x-auto" tabIndex={0} role="region" aria-label="Models and test results">
 					<table className="w-full min-w-[44rem] border-collapse">
 						<thead><tr className="voice-system text-base text-left">{["Model", "Download", "On a CPU", "On a Mac GPU"].map((h) => <th key={h} scope="col" className="font-medium pb-4 pr-6">{h}</th>)}</tr></thead>
@@ -69,8 +76,9 @@ export default function ModelsPage() {
 						))}
 					</table>
 				</div>
-				<p className="col-span-12 voice-system text-base opacity-75 mt-8">Read from Hugging Face and LARQL on {SYNCED}. {MODELS.filter(onMac).length} are known to run on a Mac GPU. Each model keeps its own licence. Llama models are Built with Llama.</p>
-			</section>
+				<p className="col-span-12 voice-system text-base opacity-75 mt-8">“Matches” means the difference stayed inside a limit set in advance. <a href={sourceLink("docs/model-qualification.md")} className="underline underline-offset-4">How it is measured</a>. Read from Hugging Face and LARQL on {SYNCED}. {MODELS.filter(onMac).length} are known to run on a Mac GPU. Each model keeps its own licence. Llama models are Built with Llama.</p>
+				</section>
+			</FullDetail>
 			<section className="hause-grid py-20 sm:py-28 border-t" style={LINE}>
 				<h2 className="col-span-12 lg:col-span-5 voice-editorial text-4xl sm:text-6xl leading-none">What doesn&apos;t work yet.</h2>
 				<dl className="col-span-12 lg:col-start-7 lg:col-span-6 mt-10 lg:mt-0">
@@ -78,7 +86,7 @@ export default function ModelsPage() {
 				</dl>
 			</section>
 			<Idea title="Bring your own."
-				text="LARQL can convert other models from Hugging Face. Ask for a plan first. It reads only the model's description and tells you what it can't handle, before the big download."
+				text="Ask for a plan first. It tells you if LARQL can handle the model, before the big download."
 				more={["/get-started", "Get started"]}>
 				<div className="grid gap-6">
 					<CodeBlock kind="shell" code="larql vindex3 plan hf://Qwen/Qwen3-0.6B" name="the plan command" />
@@ -86,7 +94,7 @@ export default function ModelsPage() {
 					<CodeBlock kind="shell" code={'larql run qwen3.vindex3 "The capital of France is"'} name="the run command" />
 				</div>
 			</Idea>
-			<Idea title="One model, opened up." text="Qwen3.8 27B isn't in the list to download. It's here to look inside. See every layer, what each one weighs, and what shrinking it changed." more={["/models/qwen3.8-27b", "Open Qwen3.8 27B"]}>
+			<Idea title="One model, opened up." text="Look inside Qwen3.8 27B. See every layer, and what shrinking it changed." more={["/models/qwen3.8-27b", "Open Qwen3.8 27B"]}>
 				<svg viewBox="0 0 600 220" className="w-full h-auto" role="img" aria-label="64 layers of a model, one in four highlighted">
 					{Array.from({ length: 64 }, (_, k) => <rect key={k} x={k * 9.4} y={k % 4 === 3 ? 10 : 50} width={6} height={k % 4 === 3 ? 200 : 120} fill={k % 4 === 3 ? "var(--color-accent)" : "var(--color-mist)"} />)}
 				</svg>

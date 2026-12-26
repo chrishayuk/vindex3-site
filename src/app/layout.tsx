@@ -70,7 +70,7 @@ export default function RootLayout({
 				{children}
 				<SiteFooter
 					brand="VINDEX3"
-					tagline="The model is the database. The execution is a record. The claim can be tested."
+					tagline="An open format for AI models."
 					note={`VINDEX3 · 3.0 CANDIDATE · GRAPH SCHEMA ${RELEASE.spec.graphSchema} · ${CURRENT.label.toLowerCase()} ${CURRENT.commit.slice(0, 8)} · reviewed ${CURRENT.reviewed}${buildNote()} · every metric on this site names its model, hardware and date, and answers to the Record.`}
 					groups={[
 						{

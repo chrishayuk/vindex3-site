@@ -5,6 +5,7 @@ import { citeMeta } from "@/data/citation";
 import { JsonLd } from "@chrishayuk/hause/components/JsonLd";
 import { breadcrumbLd, techArticleLd } from "@chrishayuk/hause/seo";
 import { ChapterOpening } from "@/components/ChapterOpening";
+import { FullDetail } from "@/components/FullDetail";
 import { Answer } from "@chrishayuk/hause/components/forms/Answer";
 import { Ladder } from "@chrishayuk/hause/components/forms/Ladder";
 import { Question } from "@chrishayuk/hause/components/forms/Question";
@@ -53,6 +54,7 @@ export default function LadderPage() {
 				])}
 			/>
 			<ChapterOpening path="/ladder" />
+		<FullDetail>
 
 			<CurrentStatus />
 
@@ -596,6 +598,7 @@ HYBRID 2.7B   mamba2attn-2.7b    430/430   0 schema changes`}
 					</ul>
 				</div>
 			</section>
-		</main>
+		</FullDetail>
+	</main>
 	);
 }

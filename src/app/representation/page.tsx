@@ -5,6 +5,7 @@ import { citeMeta } from "@/data/citation";
 import { JsonLd } from "@chrishayuk/hause/components/JsonLd";
 import { breadcrumbLd, techArticleLd } from "@chrishayuk/hause/seo";
 import { ChapterOpening } from "@/components/ChapterOpening";
+import { FullDetail } from "@/components/FullDetail";
 import { Answer } from "@chrishayuk/hause/components/forms/Answer";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Observation } from "@chrishayuk/hause/components/forms/Observation";
@@ -56,6 +57,7 @@ export default function RepresentationPage() {
 				])}
 			/>
 			<ChapterOpening path="/representation" />
+		<FullDetail>
 
 			<CurrentStatus />
 
@@ -189,6 +191,7 @@ export default function RepresentationPage() {
 					</ul>
 				</div>
 			</section>
-		</main>
+		</FullDetail>
+	</main>
 	);
 }

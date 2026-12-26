@@ -1,3 +1,4 @@
+import { FullDetail } from "@/components/FullDetail";
 import type { Metadata } from "next";
 import { Hero } from "@chrishayuk/hause/components/forms/Hero";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
@@ -107,11 +108,12 @@ export default function ExplorerPage() {
 			<Hero
 				kicker="EXPLORER"
 				title="Look inside a model."
-				dek="This is a real VINDEX3 folder with a tiny, made-up model in it. Press a command to see its layers and parts. You can’t break anything."
+				dek="A tiny, made-up model in a real VINDEX3 folder. Press a command. You can’t break it."
 			/>
 
 			<VindexTerminal />
 
+			<FullDetail label="Use it from your own machine">
 			<Statement text="Every interactive feature on this site demonstrates something the format itself makes possible." />
 
 			<Observation
@@ -131,6 +133,7 @@ export default function ExplorerPage() {
 					{ href: "/ladder", label: "THE RECORD" },
 				]}
 			/>
+					</FullDetail>
 		</main>
 	);
 }

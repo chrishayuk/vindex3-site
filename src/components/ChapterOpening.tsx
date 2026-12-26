@@ -1,23 +1,44 @@
 import Link from "next/link";
-import { CHAPTERS_PLAIN, type ChapterPath } from "@/data/chapters";
+import type { ReactNode } from "react";
+import { CHAPTERS_PLAIN, chapterTitle, type ChapterPath } from "@/data/chapters";
+import paris from "@/data/parisRecording.json";
+import { Idea } from "./Idea";
+import { AnatomyPicture, BytesPicture, Checklist, CopiesPicture, DiscoveryPicture, LifecyclePicture, RoundPicture, SpeedPicture, StatusPicture, StepsPicture } from "./ChapterPictures";
+import { ContainerPicture, DamagePicture, DriftPicture, ParisPicture, ProblemPicture } from "./HomePictures";
 
-/** A deep page starts in plain words: what it is about, and the three things to take away. */
+const PICTURES: Record<ChapterPath, () => ReactNode> = {
+	"/why": () => <SpeedPicture />,
+	"/anatomy": () => <AnatomyPicture />,
+	"/container": () => <ContainerPicture />,
+	"/graph": () => <ProblemPicture />,
+	"/bytes": () => <BytesPicture />,
+	"/execution": () => <StepsPicture />,
+	"/quantization": () => <RoundPicture />,
+	"/discovery": () => <DiscoveryPicture />,
+	"/representation": () => <CopiesPicture />,
+	"/represent": () => <DriftPicture />,
+	"/record": () => <ParisPicture layers={paris.layers.map(({ rank, logprob }) => ({ rank, p: Math.exp(logprob) }))} />,
+	"/authority": () => <DamagePicture />,
+	"/lifecycle": () => <LifecyclePicture />,
+	"/ladder": () => <Checklist done={["Describe a model", "Rebuild it", "Run it", "Write text", "Answer questions about it", "Watch it run", "Change it", "Save the change", "Prove what changed"]} />,
+	"/3.0": () => <Checklist done={["Runs without the original files", "Follows the steps written in the file", "Keeps copies tied to the original", "Refuses what it doesn’t know"]} open={["Settle which parts are required", "Let someone else’s program check it", "Try a design it has never seen", "Finish the move to one folder layout"]} />,
+	"/status": () => <StatusPicture />,
+};
+
+export const ChapterPicture = ({ path }: { path: string }) => (PICTURES[path as ChapterPath] ?? PICTURES["/container"])();
+
+/** A deep page opens with a line, a picture and a way on. */
 export function ChapterOpening({ path }: { path: ChapterPath }) {
 	const c = CHAPTERS_PLAIN[path];
 	return (
-		<section className="hause-grid gap-y-10 pt-8 pb-16 sm:pt-16 sm:pb-24 border-b" style={{ borderColor: "var(--color-mist)" }}>
-			<div className="col-span-12 lg:col-span-7">
-				<p className="voice-system text-base opacity-75 mb-5"><Link href="/how-it-works" className="underline underline-offset-4">How it works</Link> / {c.name}</p>
-				<h1 className="voice-editorial text-5xl sm:text-7xl leading-[1]">{c.title}</h1>
-				<p className="voice-system text-lg sm:text-xl leading-relaxed opacity-85 mt-6 max-w-xl">{c.text}</p>
-			</div>
-			<div className="col-span-12 lg:col-start-9 lg:col-span-4 mt-10 lg:mt-0">
-				<h2 className="voice-editorial text-2xl mb-4">In short</h2>
-				<ul className="list-none p-0 m-0">
-					{c.points.map((p) => <li key={p} className="voice-system text-lg leading-relaxed py-4 border-t" style={{ borderColor: "var(--color-mist)" }}>{p}</li>)}
+		<>
+			<Idea first title={c.title} text={c.text} more={["/how-it-works", "How it works"]}>{PICTURES[path]()}</Idea>
+			<nav aria-label="Read next" className="hause-grid border-t py-10" style={{ borderColor: "var(--color-mist)" }}>
+				<p className="col-span-12 lg:col-span-3 voice-system text-lg opacity-75">Next</p>
+				<ul className="col-span-12 lg:col-span-9 list-none p-0 m-0 flex flex-wrap gap-x-10 gap-y-4">
+					{c.more.map((to) => <li key={to}><Link href={to} className="voice-editorial text-xl sm:text-2xl underline decoration-1 underline-offset-4">{chapterTitle(to).replace(/\.$/, "")}</Link></li>)}
 				</ul>
-				<p className="voice-system text-base opacity-75 mt-4">The rest of this page is the full detail, for programmers and researchers.</p>
-			</div>
-		</section>
+			</nav>
+		</>
 	);
 }

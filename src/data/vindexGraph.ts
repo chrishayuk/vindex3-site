@@ -1418,7 +1418,7 @@ export const ENTITIES: Entity[] = [
 		display: "QUANTISATION",
 		five: "fewer bits, fidelity recorded",
 		role: "Storing each number in fewer bits — fewer allowed values, every weight snapped to its nearest level — trading exactness for bandwidth returned.",
-		detail: "In one measured case 1,959 MB per token became 1,269. But snapped numbers are changed numbers, and changed numbers can change answers — so in VINDEX3 a quantised copy is a named variant with recorded fidelity beside its original, never a fork, and nothing ships unmeasured.",
+		detail: "In one measured case, moving experts from 6.56 to 4.25 bits took expert reads from 1,959 MB per token to 1,269. But snapped numbers are changed numbers, and changed numbers can change answers — so in VINDEX3 a quantised copy is a named variant with recorded fidelity beside its original, never a fork, and nothing ships unmeasured.",
 		group: "format",
 		relations: [
 			{ rel: "is_a", to: "representation-e" },

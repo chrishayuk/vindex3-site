@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ChapterOpening } from "@/components/ChapterOpening";
+import { FullDetail } from "@/components/FullDetail";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Connection } from "@chrishayuk/hause/components/forms/Connection";
 import { StudyRoom, StudySequence } from "@chrishayuk/hause/components/exhibition/Study";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
 export default function RecordPage() {
 	return <main>
 		<ChapterOpening path="/record" />
+		<FullDetail>
 		<section className="hause-grid py-16"><div className="col-span-12 md:col-start-2 md:col-span-9"><RecordExhibit /></div></section>
 		<StudyRoom id="observe" label="OBSERVE → RECORD → REPLAY" title="Every write has an address.">
 			<StudySequence label="THE SAME EXECUTION, MADE INSPECTABLE" steps={[
@@ -40,5 +42,6 @@ export default function RecordPage() {
 		<Statement text="THE CLAIM CAN BE TESTED." />
 		<EvidenceSequence />
 		<Connection text="The recording preserves an execution. The evidence ledger preserves the scope of what was learned from it." links={[{ href: "/ladder", label: "THE EVIDENCE LEDGER" }, { href: "/authority", label: "WHO GETS TO SAY WHAT IS TRUE?" }, { href: "/status", label: "CURRENT IMPLEMENTATION" }]} />
+	</FullDetail>
 	</main>;
 }

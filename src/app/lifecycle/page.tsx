@@ -4,6 +4,7 @@ import { citeMeta } from "@/data/citation";
 import { JsonLd } from "@chrishayuk/hause/components/JsonLd";
 import { breadcrumbLd, techArticleLd } from "@chrishayuk/hause/seo";
 import { ChapterOpening } from "@/components/ChapterOpening";
+import { FullDetail } from "@/components/FullDetail";
 import { Answer } from "@chrishayuk/hause/components/forms/Answer";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Observation } from "@chrishayuk/hause/components/forms/Observation";
@@ -55,6 +56,7 @@ export default function LifecyclePage() {
 				])}
 			/>
 			<ChapterOpening path="/lifecycle" />
+		<FullDetail>
 
 			<Answer
 				id="what-is-the-lifecycle"
@@ -192,6 +194,7 @@ export default function LifecyclePage() {
 					</ul>
 				</div>
 			</section>
-		</main>
+		</FullDetail>
+	</main>
 	);
 }

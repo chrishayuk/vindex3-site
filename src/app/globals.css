@@ -79,3 +79,10 @@ main { overflow-wrap: anywhere; }
 
 /* The open mark is ink in the library, which disappears on the dark ground. */
 main { --color-status-open: var(--fg); }
+
+/* The folded detail: one line across the page grid, plus or minus. */
+.full-detail > summary { list-style: none; }
+.full-detail > summary::-webkit-details-marker { display: none; }
+.full-detail > summary span::before { content: "+"; display: inline-block; width: 1.4em; color: var(--color-accent); }
+.full-detail[open] > summary span::before { content: "–"; }
+main:has(> .full-detail:last-child) + footer { margin-top: 0; }

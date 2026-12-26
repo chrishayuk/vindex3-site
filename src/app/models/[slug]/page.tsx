@@ -1,9 +1,11 @@
+import { FullDetail } from "@/components/FullDetail";
+import { Idea } from "@/components/Idea";
+import { QwenPicture } from "@/components/QwenPicture";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@chrishayuk/hause/components/JsonLd";
 import { breadcrumbLd, techArticleLd } from "@chrishayuk/hause/seo";
-import { Hero } from "@chrishayuk/hause/components/forms/Hero";
 import { Answer } from "@chrishayuk/hause/components/forms/Answer";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Observation } from "@chrishayuk/hause/components/forms/Observation";
@@ -136,12 +138,10 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
 				])}
 			/>
 
-			<Hero
-				kicker={`MODEL · SCHEMA ${QWEN.schema} · AUTHORITY ${QWEN.authority.toUpperCase()}`}
-				title="QWEN3.8-27B"
-				dek={`${QWEN.layers} language layers that do not all run the same programme, compiled to a precision map rather than a bit-width. Open it.`}
-			/>
-
+			<Idea first title="Qwen3.8 27B, opened up." text="It has 64 layers. Three in every four keep a running summary of what came before. The fourth looks back at the words themselves." more={["/models", "Models you can run"]}>
+				<QwenPicture before={COMPILE.original} after={COMPILE.deployable} ratio={1 / parseFloat(COMPILE.ratio)} same={FIDELITY.top1} />
+			</Idea>
+			<FullDetail>
 			<Answer
 				id="what-is-qwen38"
 				question="What is inside Qwen3.8-27B?"
@@ -273,6 +273,7 @@ export default async function ModelPage({ params }: { params: Promise<{ slug: st
 					</Link>
 				</div>
 			</section>
+					</FullDetail>
 		</main>
 	);
 }
