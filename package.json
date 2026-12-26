@@ -19,7 +19,7 @@
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
-		"@chrishayuk/hause": "github:chrishayuk/hause#60efcd6555bb688676944f891da1076f888ccda0",
+		"@chrishayuk/hause": "github:chrishayuk/hause#be124045c31d8b0419d584793f0c8b9ab05d34e3",
 		"@opennextjs/cloudflare": "^1.20.3",
 		"next": "16.3.3",
 		"react": "^19.1.7",

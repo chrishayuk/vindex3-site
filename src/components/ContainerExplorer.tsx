@@ -1,5 +1,6 @@
 "use client";
 
+import { CodeBlock } from "@chrishayuk/hause/components/CodeBlock";
 import { useState } from "react";
 import Link from "next/link";
 import { tick } from "@chrishayuk/hause/sound";
@@ -117,13 +118,7 @@ export function ContainerExplorer() {
 	);
 
 	const pre = (text: string) => (
-		<pre
-			key={text.slice(0, 24)}
-			className="graph-pulse voice-evidence text-xs sm:text-sm leading-relaxed whitespace-pre overflow-x-auto m-0 border px-5 py-4 sm:px-7 sm:py-6"
-			style={{ borderColor: "var(--color-mist)" }}
-		>
-			{text}
-		</pre>
+		<CodeBlock key={text.slice(0, 24)} className="graph-pulse" name="this part of the container" code={text} />
 	);
 
 	const note = (text: string) => (

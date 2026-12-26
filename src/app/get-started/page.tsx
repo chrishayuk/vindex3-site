@@ -53,21 +53,22 @@ export default function GetStartedPage() {
 
 			<Snippet
 				label="INSTALL — VINDEX PREBUILT (MACOS ARM64, LINUX X86_64) OR FROM SOURCE · LARQL FROM SOURCE"
-				code={`$ curl -L https://github.com/chrishayuk/larql/releases/download/\\
-    vindex-v0.8.0/vindex-0.8.0-macos-arm64.tar.gz | tar xz
+				kind="shell"
+				code={`$ curl -L https://github.com/chrishayuk/larql/releases/download/vindex-v0.8.0/vindex-0.8.0-macos-arm64.tar.gz | tar xz
 
 $ cargo install --git https://github.com/chrishayuk/larql vindex-cli
 $ cargo install --git https://github.com/chrishayuk/larql larql-cli
 
-$ vindex --version
-vindex 0.8.0`}
+$ vindex --version`}
+				output="vindex 0.8.0"
 				aside="Two tools, split by job. vindex brings a model in and reads the artifact — no inference runtime attached, because an artifact should not require an engine to be understood. larql is the engine: it runs and serves what vindex encoded. Every vindex command takes --json; vindex update keeps you current, explicitly, and nothing phones home."
 			/>
 
 			<Snippet
 				label="ENCODE — A MODEL COMES IN FROM HUGGING FACE · THE CHECKPOINT NEVER TOUCHES THE DISK"
-				code={`$ vindex encode hf://Qwen/Qwen3-0.6B --output qwen3-0.6b
-staged         11.47 MB (0.04 MB of headers over 1 shard(s), 11.43 MB of metadata)
+				kind="shell"
+				code={`$ vindex encode hf://Qwen/Qwen3-0.6B --output qwen3-0.6b`}
+				output={`staged         11.47 MB (0.04 MB of headers over 1 shard(s), 11.43 MB of metadata)
 standing in for 1.50 GB (1.40 GiB) of tensor payload
 pinned at      c1899de289a04d12100db370d81485cdf75e47ca
 
@@ -82,8 +83,9 @@ container      qwen3-0.6b`}
 
 			<Snippet
 				label="INSPECT — IDENTITY, GEOMETRY, COHERENCE, FROM THE ARTIFACT ALONE"
-				code={`$ vindex inspect qwen3-0.6b
-model          Qwen3-0.6B
+				kind="shell"
+				code={`$ vindex inspect qwen3-0.6b`}
+				output={`model          Qwen3-0.6B
 family         qwen3
 generation     3
 geometry       28 layers · hidden 1024
@@ -98,8 +100,9 @@ graph          4 object(s) · 0 edge(s) · coherent`}
 
 			<Snippet
 				label="RUN — THE CONTAINER SPEAKS · 43.7 TOKENS/S ON THE CPU OF AN M3 MAX"
-				code={`$ larql run qwen3-0.6b "The capital of France is"
- Paris. The capital of Italy is Rome. The capital of Spain is Madrid.
+				kind="shell"
+				code={`$ larql run qwen3-0.6b "The capital of France is"`}
+				output={` Paris. The capital of Italy is Rome. The capital of Spain is Madrid.
  The capital of China is Beijing. The`}
 				aside="Text in, text out, from the container's own program: its tokenizer encodes the prompt, the same interpreter larql vindex3 exec reports on runs the plan, and the text streams as it is produced. Greedy on purpose, so a run doubles as a fixture. Recorded with --verbose: weights resident in 1.4 s, 5 prompt tokens, 24 generated, 23 ms per token. The same command with --metal answered identically at 28 ms per token — a 0.6B model is small enough that the CPU kernels win."
 			/>
@@ -113,8 +116,9 @@ graph          4 object(s) · 0 edge(s) · coherent`}
 
 			<Snippet
 				label="PLAN — WHAT VINDEX UNDERSTANDS ABOUT A MODEL, BEFORE MOVING ITS WEIGHTS · SCHEMA 4"
-				code={`$ vindex plan hf://Qwen/Qwen3-0.6B
-staged         11.47 MB (0.04 MB of headers over 1 shard(s), 11.43 MB of metadata)
+				kind="shell"
+				code={`$ vindex plan hf://Qwen/Qwen3-0.6B`}
+				output={`staged         11.47 MB (0.04 MB of headers over 1 shard(s), 11.43 MB of metadata)
 standing in for 1.50 GB (1.40 GiB) of tensor payload
 pinned at      c1899de289a04d12100db370d81485cdf75e47ca
 
@@ -122,10 +126,14 @@ representable  40
 mismatched     0
 unrepresented  0
 blocking       0
-admissible     yes — every declaration has a home
+admissible     yes — every declaration has a home`}
+			/>
 
-$ vindex plan hf://Qwen/Qwen3-0.6B --json | jq '{schema, planner, source: .artifacts[0].source}'
-{
+			<Snippet
+				label="PLAN — THE SAME VERDICT AS JSON, NAMING ITS SUBJECT AND ITS JUDGE"
+				kind="shell"
+				code={`$ vindex plan hf://Qwen/Qwen3-0.6B --json | jq '{schema, planner, source: .artifacts[0].source}'`}
+				output={`{
   "schema": 4,
   "planner": { "package": "larql-vindex", "package_version": "0.2.0", "semantics_version": 1 },
   "source":  { "path": "hf://Qwen/Qwen3-0.6B",
@@ -143,8 +151,9 @@ $ vindex plan hf://Qwen/Qwen3-0.6B --json | jq '{schema, planner, source: .artif
 
 			<Snippet
 				label="PRECISION — BITS PER WEIGHT, DERIVED, NEVER A LABEL READ OFF A FILENAME"
-				code={`$ vindex precision granite-3b.vindex3
-REPRESENTATION               ENCODING     WEIGHTS        BYTES   BITS/W
+				kind="shell"
+				code={`$ vindex precision granite-3b.vindex3`}
+				output={`REPRESENTATION               ENCODING     WEIGHTS        BYTES   BITS/W
 target.decoder_stack@BF16    BF16      3145932800   6291865600  16.0000
 target.embedding@BF16        BF16       256901120    513802240  16.0000
 target.output_head@BF16      BF16       256901120    513802240  16.0000`}
@@ -152,8 +161,9 @@ target.output_head@BF16      BF16       256901120    513802240  16.0000`}
 
 			<Snippet
 				label="REPRESENT — COMPILE A REPRESENTATION BESIDE THE ORIGINAL · 12.6 S ON AN M3 MAX"
-				code={`$ vindex represent granite-3b.vindex3 granite-r0.vindex3
-compiled       target.decoder_stack
+				kind="shell"
+				code={`$ vindex represent granite-3b.vindex3 granite-r0.vindex3`}
+				output={`compiled       target.decoder_stack
 tensors        280 re-encoded · 80 carried verbatim
 bytes          6291456000 → 1769882720 (3.55× smaller)
 preserved      target.embedding — wholly at BF16
@@ -163,10 +173,10 @@ preserved      target.output_head — wholly at BF16`}
 
 			<Snippet
 				label="DIFF — 3.1 BILLION WEIGHTS, VALUE BY VALUE, IN 8.6 SECONDS"
+				kind="shell"
 				code={`$ vindex diff granite-r0.vindex3 BF16 NVFP4 decoder_stack \\
-    --tensor 0.mlp.down_proj.weight
-
-0.mlp.down_proj.weight — first values
+    --tensor 0.mlp.down_proj.weight`}
+				output={`0.mlp.down_proj.weight — first values
         A             B         ERROR
  -0.003464     -0.003226      0.000238
  -0.000748     -0.000538      0.000210
@@ -179,8 +189,9 @@ result   3138112816 of 3145932800 values differ
 
 			<Snippet
 				label="VERIFY — THE ARTIFACT AGAINST ITS OWN RECORDED HASHES"
-				code={`$ vindex verify granite-r0.vindex3
-target.decoder_stack@BF16          ok
+				kind="shell"
+				code={`$ vindex verify granite-r0.vindex3`}
+				output={`target.decoder_stack@BF16          ok
 target.decoder_stack@NVFP4         ok
 target.embedding@BF16              ok
 target.output_head@BF16            ok
@@ -191,8 +202,9 @@ verified   yes — the artifact agrees with its own record`}
 
 			<Snippet
 				label="EXPORT — THE SELECTED REPRESENTATION, COMPILED TO GGUF FOR AN INDEPENDENT RUNTIME"
-				code={`$ vindex export qwen3.8-nvfp4.vindex3 qwen3.8-27b-vindex-nvfp4.gguf
-selected       NVFP4
+				kind="shell"
+				code={`$ vindex export qwen3.8-nvfp4.vindex3 qwen3.8-27b-vindex-nvfp4.gguf`}
+				output={`selected       NVFP4
 walk           851 tensors · geometry 851/851 · 496 scale siblings
 vocab          248077 tokens + 243 pad · 247587 merges
 verified       1347 tensors (496 NVFP4 · 496 scale siblings) · 32 metadata keys
@@ -203,11 +215,14 @@ written        qwen3.8-27b-vindex-nvfp4.gguf — 18.80 GB,
 
 			<Snippet
 				label="SERVE — THE STANDARD SURFACES, FROM THE SAME CONTAINER · A SHAPE, NOT A RECORDED RUN"
-				code={`$ larql serve qwen3-0.6b
+				kind="shell"
+				code={`$ larql serve qwen3-0.6b`}
+			/>
 
-$ curl localhost:8080/v1/completions -d '{
-    "model": "Qwen3-0.6B", "prompt": "The capital of France is",
-    "max_tokens": 16 }'`}
+			<Snippet
+				label="ASK IT — FROM A SECOND TERMINAL · A SHAPE, NOT A RECORDED RUN"
+				kind="shell"
+				code={`$ curl localhost:8080/v1/completions -d '{"model": "Qwen3-0.6B", "prompt": "The capital of France is", "max_tokens": 16}'`}
 				aside="A served V3 container answers /v1/completions, /v1/chat/completions and /v1/responses, sharing every wire shape with the previous generation — only the token source differs. Serving, larql run and the research verb larql vindex3 exec open a container through one authority, so the same container means the same program whichever door you came in by."
 			/>
 
