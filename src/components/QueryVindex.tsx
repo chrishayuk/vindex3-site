@@ -1,5 +1,6 @@
 "use client";
 
+import { CodeBlock } from "@chrishayuk/hause/components/CodeBlock";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { SNAPSHOT, CANON, ENTITIES, SUGGESTIONS } from "@/data/vindexGraph";
@@ -255,12 +256,7 @@ export function QueryVindex({ compact = false }: { compact?: boolean }) {
 					)}
 
 					{r && view === "raw" && (
-						<pre
-							className="voice-evidence text-[11px] leading-relaxed border p-4 overflow-x-auto max-w-3xl"
-							style={{ borderColor: "var(--color-mist)" }}
-						>
-							{JSON.stringify(r, null, 2)}
-						</pre>
+						<CodeBlock className="max-w-3xl" name="the raw answer" code={JSON.stringify(r, null, 2)} />
 					)}
 
 					{r && view === "designed" && r.answer_type !== "unsupported" && r.answer_type !== "refusal" && r.answer_type !== "related" && (
