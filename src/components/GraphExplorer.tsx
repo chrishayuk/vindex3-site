@@ -139,6 +139,24 @@ export function GraphExplorer() {
 		);
 	}
 
+	/** The same press for a mouse, a finger and a keyboard. */
+	const press = (next: NonNullable<Selection>, label: string) => {
+		const choose = () => { setSel(next); tick(); };
+		return {
+			role: "button",
+			tabIndex: 0,
+			"aria-label": label,
+			"aria-pressed": sel?.kind === next.kind && sel.id === next.id,
+			className: "cursor-pointer",
+			onClick: choose,
+			onKeyDown: (e: React.KeyboardEvent) => {
+				if (e.key !== "Enter" && e.key !== " ") return;
+				e.preventDefault();
+				choose();
+			},
+		};
+	};
+
 	return (
 		<section className="hause-grid py-20 sm:py-28">
 			<div className="col-span-12 md:col-start-2 md:col-span-10 lg:col-span-9">
@@ -148,10 +166,10 @@ export function GraphExplorer() {
 				<p className="voice-editorial text-2xl sm:text-3xl mb-10">Three components. Six objects. Two edges.</p>
 
 				<div className="overflow-x-auto">
-					<svg viewBox="0 0 720 400" className="w-full min-w-[560px]" role="img" aria-label="A worked system graph: a vision component feeding a target text model, and a drafter tapping the target's later layers">
+					<svg viewBox="0 0 720 400" className="w-full min-w-[560px]" role="group" aria-label="A worked system graph: a vision component feeding a target text model, and a drafter tapping the target's later layers">
 						{/* Component frames */}
 						{Object.entries(FRAMES).map(([id, f]) => (
-							<g key={id} onClick={() => { setSel({ kind: "component", id }); tick(); }} className="cursor-pointer">
+							<g key={id} {...press({ kind: "component", id }, `Component ${id}`)}>
 								<rect
 									x={f.x} y={f.y} width={f.w} height={f.h}
 									fill="none"
@@ -189,17 +207,17 @@ export function GraphExplorer() {
 						})}
 
 						{/* The two HiddenStateEdges */}
-						<g onClick={() => { setSel({ kind: "edge", id: "vision→target" }); tick(); }} className="cursor-pointer">
+						<g {...press({ kind: "edge", id: "vision→target" }, "Edge from vision to target")}>
 							<line x1={200} y1={143} x2={290} y2={155} stroke="transparent" strokeWidth={16} />
 							<line x1={200} y1={143} x2={290} y2={155} stroke={edgeStroke("vision→target")} strokeWidth={1.5} />
 							<circle cx={290} cy={155} r={3} fill={edgeStroke("vision→target")} />
 						</g>
-						<g onClick={() => { setSel({ kind: "edge", id: "target→draft" }); tick(); }} className="cursor-pointer">
+						<g {...press({ kind: "edge", id: "target→draft" }, "Edge from target to draft")}>
 							<line x1={450} y1={160} x2={530} y2={163} stroke="transparent" strokeWidth={16} />
 							<line x1={450} y1={160} x2={530} y2={163} stroke={edgeStroke("target→draft")} strokeWidth={1.5} />
 							<circle cx={530} cy={163} r={3} fill={edgeStroke("target→draft")} />
-							<text x={455} y={150} className="voice-evidence" style={{ fontSize: 9 }} fill="var(--fg)" opacity={0.5}>
-								layers 12..23
+							<text x={610} y={224} textAnchor="middle" className="voice-evidence" style={{ fontSize: 11 }} fill="var(--fg)" opacity={0.75}>
+								reads layers 12..23
 							</text>
 						</g>
 
@@ -207,7 +225,7 @@ export function GraphExplorer() {
 						{Object.entries(NODE_POS).map(([id, p], i) => {
 							const selected = isSel("object", id);
 							return (
-								<g key={id} onClick={() => { setSel({ kind: "object", id }); tick(); }} className="cursor-pointer graph-pulse" style={{ animationDelay: `${i * 90}ms` }}>
+								<g key={id} {...press({ kind: "object", id }, `Object ${id}`)} className="cursor-pointer graph-pulse" style={{ animationDelay: `${i * 90}ms` }}>
 									<rect
 										x={p.x} y={p.y} width={p.w} height={p.h}
 										fill="var(--bg)"

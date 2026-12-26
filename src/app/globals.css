@@ -66,7 +66,16 @@
 
 /* A reading floor for the inner pages: small mono text stays small, never faint. */
 main :is(.text-xs, .text-\[10px\], .text-\[11px\]) { font-size: .8125rem; line-height: 1.5; }
-:is(.opacity-30, .opacity-40, .opacity-45, .opacity-50, .opacity-55, .opacity-60):where(p, span, dt, dd, li, a, figcaption, time, summary, div):not(:hover) { opacity: .72; }
+:is(.opacity-30, .opacity-35, .opacity-40, .opacity-45, .opacity-50, .opacity-55, .opacity-60):where(p, span, dt, dd, li, a, figcaption, time, summary, div, button):not(:hover) { opacity: .72; }
+/* Faint text inside faint text is faint once, not twice. */
+main button[style*="opacity"] :is(span, p)[class*="opacity-"] { opacity: 1; }
+main button[style*="opacity:0.45"], main button[style*="opacity: 0.45"], main button[style*="opacity:0.6"], main button[style*="opacity: 0.6"] { opacity: .78 !important; }
+
+/* The library's marks are drawn for dots. As words they need more contrast,
+   and which way depends on the ground. */
+:root { --on-accent: var(--color-ink); --color-status-refuted: #d9705a; --color-status-supported: #74a883; }
+:root[data-mode="light"] { --on-accent: var(--color-white); --color-accent: #95500f; --color-status-refuted: #a3432f; --color-status-supported: #3f6a4b; }
+
 
 /* Long names and long capitals stay inside a phone. */
 main { overflow-wrap: anywhere; }
@@ -96,7 +105,7 @@ main:has(> .full-detail:last-child) + footer { margin-top: 0; }
 .hood-cmd { margin-bottom: 1rem; color: var(--color-accent); }
 .hood-output button { font: inherit; white-space: pre; text-align: left; cursor: pointer; padding-block: .2rem; box-shadow: inset 3px 0 var(--color-accent); }
 .hood-output button:hover { background: color-mix(in srgb, var(--color-accent) 18%, transparent); }
-.hood-output button[aria-pressed="true"] { background: var(--color-accent); color: var(--color-ink); }
+.hood-output button[aria-pressed="true"] { background: var(--color-accent); color: var(--on-accent); }
 .hood-step { min-width: 2.75rem; min-height: 2.75rem; border: 1px solid var(--color-mist); cursor: pointer; }
 @media (max-width: 1023px) {
 	.hood-note { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--color-mist); padding-block: 1.25rem; }
@@ -105,3 +114,20 @@ main:has(> .full-detail:last-child) + footer { margin-top: 0; }
 	.hood-run { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 3rem; }
 	.hood-note { position: sticky; top: 6rem; align-self: start; }
 }
+
+/* Words set faint by an inline style get the same floor as the classes above. */
+main .voice-evidence:is([style*="opacity:0.4"], [style*="opacity: 0.4"], [style*="opacity:0.5"], [style*="opacity: 0.5"]) { opacity: .72 !important; }
+main div:is([style*="opacity: 0.28"], [style*="opacity:0.28"]):has(> .voice-evidence) { opacity: .6 !important; }
+main { --muted: color-mix(in srgb, var(--fg) 74%, transparent); }
+:root[data-mode="light"] main .exhibition-authored-statement .voice-editorial > em { color: var(--color-accent); }
+/* A terminal stays dark in both modes, so its colours do too. */
+:root[data-mode="light"] main :is([style*="background: var(--color-ink)"], [style*="background:var(--color-ink)"]) { --color-accent: #c9752b; --color-status-supported: #74a883; --color-status-refuted: #d9705a; }
+
+/* The footer index: the name on one line, then the four lists side by side. */
+@media (min-width: 768px) {
+	footer .flex:has(> nav) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+	footer .flex:has(> nav) > div:first-child { grid-column: 1 / -1; }
+}
+
+/* Labels inside figures wrap; a cut-off label explains nothing. */
+main .truncate { white-space: normal; overflow: visible; }

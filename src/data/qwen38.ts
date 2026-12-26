@@ -185,6 +185,8 @@ export type Programme = {
 	layers: number;
 	span: string;
 	columns: { id: string; bits: number }[];
+	/** Layers the map treats differently from `span`, bits in column order. */
+	exceptions?: { span: string; bits: number[] }[];
 };
 
 export const PRECISION_MAP: Programme[] = [

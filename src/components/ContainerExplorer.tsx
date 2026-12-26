@@ -352,7 +352,7 @@ chat_template            when the source shipped one`)}
 				<div key={path.map((p) => p.view).join("/") || "root"}>{body}</div>
 
 				<p className="voice-evidence text-xs opacity-40 leading-relaxed max-w-2xl mt-10">
-					A worked example — the same geometry as the encoder below on the Bytes page, not a specific model. Every
+					A worked example — the same geometry as the encoder on the Bytes page, not a specific model. Every
 					size is computed with the spec&apos;s own arithmetic. Nothing here is a screenshot.
 				</p>
 			</div>

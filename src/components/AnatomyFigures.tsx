@@ -64,6 +64,7 @@ function Box({
 	return (
 		<Tag
 			onClick={onClick}
+			aria-pressed={onClick && active !== undefined ? active : undefined}
 			className={`border text-center ${small ? "px-3 sm:px-5 py-3 min-w-24 sm:min-w-32" : "px-6 py-4 w-full max-w-md"}`}
 			style={{
 				borderColor: lit ? "var(--color-accent)" : "var(--color-mist)",
@@ -436,7 +437,7 @@ export function MoeFigure() {
 					Each small square is an expert — and in the gated-MLP form shown here, an expert is nothing exotic:
 					another gate–up–down triple, the three bars of its glyph. (Other expert programmes exist; the manifest
 					names which one a bank runs.) A mixture-of-experts layer keeps thirty-two of them and lets a router pick four per
-					token. Which is why the Physics chapter could say the routing is the model&apos;s and the residency is
+					token. Which is why the page on speed can say the routing is the model&apos;s and the residency is
 					yours — now you know what those resident bytes <em>are</em>.
 				</p>
 			</div>

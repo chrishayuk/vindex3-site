@@ -7,7 +7,7 @@ import { DAMAGE, DRIFT, PARTS } from "@/data/homeRecord";
 import { size } from "@/data/models";
 
 /** The home page's pictures. Each is one drawing, one line of text and one thing to press. */
-const ACCENT = "var(--color-accent)", QUIET = "var(--color-mist)", INK = "var(--color-ink)";
+const ACCENT = "var(--color-accent)", QUIET = "var(--color-mist)", INK = "var(--on-accent)";
 const SOFT = "color-mix(in srgb, var(--color-accent) 16%, var(--bg))";
 const EASE = "var(--motion-considered) var(--ease-hause)";
 

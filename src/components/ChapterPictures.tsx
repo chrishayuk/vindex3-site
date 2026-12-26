@@ -5,7 +5,7 @@ import { refuse, settle, swap, tick } from "@chrishayuk/hause/sound";
 import { Choices, Press } from "./HomePictures";
 
 /** One picture per chapter. Numbers are recorded unless the caption says it is a drawing. */
-const ACCENT = "var(--color-accent)", QUIET = "var(--color-mist)", INK = "var(--color-ink)", BAD = "var(--color-status-refuted)";
+const ACCENT = "var(--color-accent)", QUIET = "var(--color-mist)", INK = "var(--on-accent)", BAD = "var(--color-status-refuted)";
 const EASE = "var(--motion-considered) var(--ease-hause)";
 const Caption = ({ children }: { children: React.ReactNode }) => <p className="voice-system text-base opacity-75 mt-6">{children}</p>;
 

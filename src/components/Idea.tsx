@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 const LINE = { borderColor: "var(--color-mist)" };
-export const SOLID = { background: "var(--color-accent)", color: "var(--color-ink)" };
+export const SOLID = { background: "var(--color-accent)", color: "var(--on-accent)" };
 
 /** One idea, one picture. Anything longer belongs on another page. */
 export function Idea({ title, text, more, children, actions, first = false, id }: { title: string; text: ReactNode; more?: [href: string, label: string]; children: ReactNode; actions?: ReactNode; first?: boolean; id?: string }) {

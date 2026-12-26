@@ -61,7 +61,7 @@ function Transports() {
 					</p>
 					<div className="border p-4 mb-4" style={{ borderColor: "var(--color-mist)", background: "var(--color-ink)" }}>
 						{t.lines.map((l) => (
-							<p key={l} className="voice-evidence text-[12px] leading-relaxed whitespace-pre" style={{ color: "var(--color-white)" }}>
+							<p key={l} className="voice-evidence text-[12px] leading-relaxed whitespace-pre-wrap" style={{ color: "var(--color-white)" }}>
 								{l}
 							</p>
 						))}

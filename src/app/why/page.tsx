@@ -121,7 +121,7 @@ export default function WhyPage() {
 				phases={[
 					{ levels: 0, caption: "the numbers as trained — every value exact" },
 					{ levels: 33, caption: "16 bits — tens of thousands of levels; the error is invisible" },
-					{ levels: 9, caption: "4 bits — sixteen levels; every value moves to the nearest one" },
+					{ levels: 9, caption: "4 bits — sixteen levels at most, nine drawn here; every value moves to the nearest one" },
 				]}
 				note="small moves, compounded through every layer, can change an answer — which is why nothing ships unmeasured"
 			/>

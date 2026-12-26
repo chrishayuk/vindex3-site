@@ -26,9 +26,11 @@ export function HoodRun({ cmd, lines }: { cmd: string; lines: HoodLine[] }) {
 					<p className="voice-system text-lg leading-relaxed mt-4">{note.says}</p>
 				</div>
 				<p className="voice-system text-base flex flex-wrap items-center gap-x-6 gap-y-3 mt-6">
-					<button type="button" className="hood-step" onClick={() => step(-1)} aria-label="Previous marked line">←</button>
-					<span className="opacity-75">{marked.indexOf(at) + 1} of {marked.length}</span>
-					<button type="button" className="hood-step" onClick={() => step(1)} aria-label="Next marked line">→</button>
+					{marked.length > 1 && <>
+						<button type="button" className="hood-step" onClick={() => step(-1)} aria-label="Previous marked line">←</button>
+						<span className="opacity-75">{marked.indexOf(at) + 1} of {marked.length}</span>
+						<button type="button" className="hood-step" onClick={() => step(1)} aria-label="Next marked line">→</button>
+					</>}
 					{note.href && <Link href={note.href} className="underline underline-offset-4">Definition</Link>}
 				</p>
 			</div>
